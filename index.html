@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI拆素材 · Wendy</title>
+<title>超级无敌AI拆拆乐</title>
 <style>
 /* ============ 产拍拆解工作台-Wendy · Apple 风格（简约 / 白灰 / 蓝） ============ */
 :root{
@@ -238,6 +238,8 @@ select.inp.slim{padding:4px 10px;border-radius:999px;font-size:11px;width:auto}
 .seg button{flex:1;min-width:0;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 8px;font-size:11.5px;cursor:pointer;transition:.15s;white-space:nowrap}
 .seg button:hover{border-color:var(--faint)}
 .seg button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.seg.s2-mode{flex:none;margin-left:12px;gap:4px;align-items:center}
+.seg.s2-mode button{flex:none;padding:4px 12px;font-size:11px;font-weight:500}
 .ai-tip{font-size:11px;line-height:1.7;color:var(--muted);margin:-2px 0 10px}
 .ai-tip code{font-family:var(--mono);font-size:10.5px;background:var(--soft);padding:1px 5px;border-radius:5px;color:var(--ink)}
 .ai-tip a{color:var(--blue);text-decoration:none}
@@ -549,10 +551,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 <div class="shell">
   <!-- ============ 左侧三个工作台页面 ============ -->
   <aside class="side">
-    <div class="side-brand"><span class="dot"></span><div><b>AI拆素材</b><em>Wendy</em></div></div>
+    <div class="side-brand"><span class="dot"></span><div><b>超级无敌AI拆拆乐</b><em>Wendy</em></div></div>
     <nav class="side-nav" id="sideNav" aria-label="工作台页面">
       <button class="side-item on" data-view="arch" title="读档：选择之前保存的项目"><i>01</i><div><b>读档</b><span>选择项目</span></div></button>
-      <button class="side-item" data-view="work" title="操作台：拆关键帧 · 产品 · 提示词 · 出图出视频"><i>02</i><div><b>操作台</b><span>拆帧 · 提示词 · 出图</span></div></button>
+      <button class="side-item" data-view="work" title="操作台：拆产品 / 人像关键帧 · 替换产品 / 替换人像 · 提示词 · 出图出视频"><i>02</i><div><b>操作台</b><span>拆帧 · 提示词 · 出图</span></div></button>
       <button class="side-item" data-view="lib" title="成片存档：操作台确认存入的图片和视频"><i>03</i><div><b>成片存档</b><span>已确认存入的图片 / 视频</span></div><b class="side-count" id="libCount">0</b></button>
       <button class="side-item" data-view="prod" title="产品库：录入产品与多种拍摄角度，一键转白底图，质感视频 → 质感提示词"><i>04</i><div><b>产品库</b><span>多角度 · 白底图 · 质感库</span></div><b class="side-count" id="prodCountNav">0</b></button>
     </nav>
@@ -576,9 +578,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <section class="view on" id="homePage" aria-hidden="false">
       <div class="home-main">
         <section class="home-hero">
-          <p class="eyebrow">读档 · 拆素材 · 关键帧 · 提示词 · 成片</p>
-          <h1>把素材，拆成关键帧与提示词。</h1>
-          <p class="home-lead">每次拆解都会自动存档在这台电脑的浏览器里：刷新、关页面再打开都不会丢，从下面选择存档继续做。</p>
+          <p class="eyebrow">读档 · 拆产品和人像关键帧 · 提示词 · 成片</p>
+          <h1>把素材，拆成产品与人像关键帧。</h1>
+          <p class="home-lead">上传产拍或人像素材：一次拆出产品关键帧和人像关键帧；再到操作台选「替换产品」或「替换人像」，自动写好图片 / 视频提示词。每次拆解都会自动存档在这台电脑的浏览器里：刷新、关页面再打开都不会丢，从下面选择存档继续做。</p>
           <div class="home-actions">
             <button class="pill-btn ink" id="homeNew">＋ 新建拆解项目</button>
             <button class="pill-btn line" id="homeContinue" style="display:none">继续上次</button>
@@ -590,7 +592,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
           <div class="home-empty" id="homeEmpty">
             <div class="big">◫</div>
             <b>还没有存档</b>
-            点上面「新建拆解项目」开始：上传视频、上传产品图、生成提示词，关键帧、提示词和产品图都会自动保存。
+            点上面「新建拆解项目」开始：上传视频 → 拆出产品和人像关键帧 → 选「替换产品 / 替换人像」上传参考图 → 生成提示词；关键帧、参考图和提示词都会自动保存。
           </div>
         </section>
       </div>
@@ -603,7 +605,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
           <span class="mini-brand">操作台</span>
           <nav class="pillnav" id="stepNav" aria-label="步骤">
             <a href="#s1" class="on"><i>01</i>素材</a>
-            <a href="#s2"><i>02</i>产品</a>
+            <a href="#s2" id="navS2"><i>02</i>产品</a>
             <a href="#s3"><i>03</i>提示词</a>
             <a href="#s4"><i>04</i>导出</a>
           </nav>
@@ -612,10 +614,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
         <section class="hero">
           <div class="hero-left">
-            <p class="eyebrow">产拍素材 · 关键帧 · 提示词</p>
+            <p class="eyebrow">产品 / 人像 · 关键帧 · 提示词</p>
             <h1>把素材，拆成关键帧与提示词。</h1>
           </div>
-          <p class="lead">上传产拍素材，自动拆出非人像关键帧；再上传你的产品，自动写好图片提示词与视频提示词。</p>
+          <p class="lead">上传产拍或人像素材，自动拆出产品和人像关键帧；在 02 选「替换产品」或「替换人像」，自动写好图片提示词与视频提示词。</p>
           <div class="proj-line">
             <label for="projName">项目</label>
             <input id="projName" type="text" placeholder="给这次拆解起个名字" autocomplete="off">
@@ -625,10 +627,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         <main class="workspace">
 
           <!-- STEP 1 -->
-          <section id="s1" class="step" title="支持多个角度、多条视频；浏览器本地切镜取帧，人物出镜自动识别或一键排除">
+          <section id="s1" class="step" title="支持多个角度、多条视频；浏览器本地切镜取帧，产品镜头和人像镜头都会拆出来，人像镜头自动标出疑似人像">
             <div class="sec-head">
               <div class="sec-no">01</div>
-              <div class="sec-txt"><h2>拆出非人像关键帧</h2></div>
+              <div class="sec-txt"><h2>拆出产品和人像关键帧</h2></div>
             </div>
             <div class="cols">
               <div class="glass pad">
@@ -659,8 +661,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
                   <button class="chip" data-filter="exclude"><span class="dot" style="background:#c3c7da"></span>已排除 <b id="cEx">0</b></button>
                   <button class="chip" data-filter="suspect"><span class="dot" style="background:#e3b25a"></span>疑似人像 <b id="cSus">0</b></button>
                   <span style="flex:1"></span>
-                  <button class="tlink" id="btnPortraitAI" title="需要连接 AI；自动判断人像并排除">AI 预筛人像</button>
-                  <button class="tlink" id="btnExcludeSuspect">排除疑似</button>
+                  <button class="tlink" id="btnPortraitAI" title="需要连接 AI；用 Gemini 判断哪些镜头出现人物，只标为「疑似人像」不自动排除；做替换产品时再点右边「排除疑似」一键排除">AI 标记人像</button>
+                  <button class="tlink" id="btnExcludeSuspect" title="把标为疑似人像的保留镜头改为排除（做替换产品、不想看到人像镜头时用）">排除疑似</button>
                   <button class="tlink" id="btnKeepAll">全部保留</button>
                 </div>
                 <div id="shotStatus" class="hint" style="padding:8px 12px 0;display:none"></div>
@@ -668,30 +670,34 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
                 <div class="empty" id="emptyShots">
                   <div class="big">◌</div>
                   <b>这里会出现拆出来的关键帧</b>
-                  上传左侧视频后自动切镜、取帧并标出疑似人像。
+                  上传左侧视频后自动切镜、取帧：产品镜头和人像镜头都会保留，人像镜头会标出「疑似人像 · 请确认」。
                 </div>
               </div>
             </div>
           </section>
 
           <!-- STEP 2 -->
-          <section id="s2" class="step" title="上传新品参考图后 AI 会先写产品锚点，再和保留的关键帧一起生成提示词">
+          <section id="s2" class="step" title="选择替换产品 / 替换人像：上传对应参考图后 AI 会先写锚点，再和保留的关键帧一起生成提示词">
             <div class="sec-head">
               <div class="sec-no">02</div>
-              <div class="sec-txt"><h2>上传替换产品</h2></div>
+              <div class="sec-txt"><h2 id="s2Title">上传替换产品</h2></div>
+              <div class="seg s2-mode" id="s2Mode" role="tablist" aria-label="替换类型">
+                <button type="button" class="on" data-mode="product" title="拆产拍：把画面里的原产品替换成你的新品">替换产品</button>
+                <button type="button" data-mode="person" title="换角色：把画面里出镜的人替换成你的人像参考图（原片产品与场景保持原样）">替换人像</button>
+              </div>
             </div>
             <div class="cols2">
               <div class="glass pad">
                 <div class="row between">
-                  <b class="card-title">产品 / 道具参考图</b>
+                  <b class="card-title" id="refTitle">产品 / 道具参考图</b>
                   <span class="row" style="gap:6px;flex-wrap:nowrap">
                     <button class="pill-btn line" id="btnPickProd" title="从左侧「04 产品库」选一个产品，一次带入它所有拍摄角度" style="padding:4px 11px;font-size:11px">从产品库提取</button>
                   </span>
                 </div>
-                <div class="hint" style="margin:4px 0 2px">可从产品库直接提取已录入的产品角度图；也可手动上传。</div>
+                <div class="hint" id="refHint" style="margin:4px 0 2px">可从产品库直接提取已录入的产品角度图；也可手动上传。</div>
                 <label class="drop compact" id="dropProd">
                   <span class="ico">＋</span>
-                  <b>上传产品参考图</b>
+                  <b id="dropProdTitle">上传产品参考图</b>
                   <span>PNG · JPG · WebP，可多选</span>
                   <input id="fileProd" type="file" accept="image/*" multiple>
                 </label>
@@ -701,16 +707,16 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
               <div class="glass pad">
                 <div class="row between" style="margin-bottom:8px">
-                  <b class="card-title">产品锚点与全局要求</b>
+                  <b class="card-title" id="anchorTitle">产品锚点与全局要求</b>
                   <span class="tag-soft" id="anchorTag">待上传产品图后自动识别</span>
                 </div>
 
                 <div class="field">
-                  <label for="anchorCN">中文产品锚点</label>
+                  <label for="anchorCN" id="anchorLabel">中文产品锚点</label>
                   <textarea id="anchorCN" class="inp" rows="4" placeholder="上传产品图后自动写入；也可以直接手写：外形、材质与透明度、瓶盖、瓶身文字、底部小字……"></textarea>
                 </div>
                 <div class="field" style="margin-top:8px">
-                  <label for="globalNote">道具 / 全局要求（每个镜头都会带上，可留空）</label>
+                  <label for="globalNote" id="globalLabel">道具 / 全局要求（每个镜头都会带上，可留空）</label>
                   <textarea id="globalNote" class="inp" rows="2" placeholder="例：冰箱上层冰块＝方形透明冰块；冰箱下层每支产品需整支包裹透明冰壳……"></textarea>
                 </div>
                 <div class="row" style="margin-top:8px">
@@ -722,7 +728,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
           </section>
 
           <!-- STEP 3 -->
-          <section id="s3" class="step" title="保留镜头 + 产品图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文">
+          <section id="s3" class="step" title="保留镜头 + 参考图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文">
             <div class="sec-head">
               <div class="sec-no">03</div>
               <div class="sec-txt"><h2>图片提示词 &amp; 视频提示词</h2></div>
@@ -743,7 +749,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
               <div class="empty" id="emptyPrompts">
                 <div class="big">✎</div>
                 <b>还没有可生成提示词的镜头</b>
-                先在左侧拆出关键帧，并把非人像镜头标为「保留」。
+                先在左侧拆出关键帧，并把要用的镜头标为「保留」。
               </div>
             </div>
           </section>
@@ -760,7 +766,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
           <div class="exp-grid">
             <div class="stat"><b id="stShots">0</b><span>保留镜头</span></div>
             <div class="stat"><b id="stSources">0</b><span>素材视频</span></div>
-            <div class="stat"><b id="stProd">0</b><span>产品参考图</span></div>
+            <div class="stat"><b id="stProd">0</b><span id="stProdLabel">产品参考图</span></div>
             <div class="stat"><b id="stReady">0</b><span>已生成提示词</span></div>
           </div>
 
@@ -965,7 +971,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 <div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
   <div class="modal-card">
     <h3 id="aiTitle">Gemini 接口设置</h3>
-    <p>提示词生成已固定走 Google Gemini：产品识别、人像预筛、图片提示词与视频提示词全部由 Gemini 生成。Key 只保存在这台电脑的浏览器里。</p>
+    <p>提示词生成已固定走 Google Gemini：产品 / 人像锚点识别、人像标记、图片提示词与视频提示词全部由 Gemini 生成。Key 只保存在这台电脑的浏览器里。</p>
     <div class="field"><label>接口来源</label>
       <div class="ai-fixed">Google Gemini（已固定，不可切换）</div>
     </div>
@@ -1326,6 +1332,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   const YH_IMG_SUB = '90', YH_IMG_NAME = 'banana3';
   const YH_VID_SUB = '91', YH_VID_NAME = 'seedance2.5稳定版';
   const PRODUCT_LABELS = ['正面', '背面', '瓶盖', '瓶身文字', '质地', '道具参考', '场景氛围', '其他'];
+  // 替换人像时的参考图角度
+  const PERSON_LABELS = ['正脸', '45°侧脸', '左侧脸', '右侧脸', '半身', '全身', '表情参考', '服装参考', '其他'];
+  // 当前 02 的替换类型：产品（拆产拍） / 人像（换角色）
+  function isPersonMode() { return state.replaceMode === 'person'; }
+  function replaceWord() { return isPersonMode() ? '人像' : '产品'; }
   // 产品库 → 白底图（亦画 banana3 图生图：只保留产品本身，换成纯白背景的电商主图）
   const WHITE_BG_PROMPT = '电商白底主图：只保留参考图里这一件产品，完整放在纯白背景（#FFFFFF）正中央，正面平视、水平摆正，产品占画面约 75%~80%，四周留白均匀，产品完整不裁切、不变形；严格保持参考图中产品的外形轮廓、瓶身 / 盒型比例、材质与透明度、颜色、瓶盖、瓶身印刷文字与全部细节完全一致，不得改写或增减文字、不得增减零件、不得改色、不得改变包装款式；使用柔和均匀的影棚柔光，产品顶部和侧面有干净的高光过渡，底部只保留极淡的自然接触阴影；画面干净通透、边缘清晰锐利、高分辨率商业产品摄影质感；画面中只出现这一件产品，去掉手、手指、桌面、道具、背景杂物和其他产品；背景必须是纯白色，不要渐变背景、不要灰底、不要场景、不要装饰元素、不要文字水印、不要边框。';
   // 质感视频 → 质感提示词（Gemini）
@@ -1350,6 +1361,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
     yhModels: null, yhCfg: { imgSub: YH_IMG_SUB, vidSub: YH_VID_SUB },
     autoTimer: null, busy: false,
+    replaceMode: 'product',  // 02 替换类型：'product' = 替换产品（产拍）；'person' = 替换人像（换角色）
     texture: null,      // 当前选用的质感参考 { id, name, prompt, duration, frames:[{t, blob}] }
     // 当前打开的本地存档（IndexedDB）
     currentProjectId: '', archName: '', archDefaultName: '', archCreatedAt: 0, archUpdatedAt: 0
@@ -1361,6 +1373,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       localStorage.setItem(LS_KEY, JSON.stringify({
         projectName: state.projectName, anchorCN: state.anchorCN,
         globalNote: state.globalNote, anchorAuto: state.anchorAuto, ai: state.ai, sensitivity: state.sensitivity,
+        replaceMode: state.replaceMode === 'person' ? 'person' : 'product',
         yhCfg: state.yhCfg
       }));
     } catch (e) { /* 忽略隐私模式异常 */ }
@@ -1375,6 +1388,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         state.anchorCN = o.anchorCN || '';
         state.globalNote = o.globalNote != null ? o.globalNote : '';
         state.anchorAuto = o.anchorAuto !== false;
+        state.replaceMode = o.replaceMode === 'person' ? 'person' : 'product';
         // 提示词生成固定走 Gemini：只沿用之前保存的 Gemini Key 与 Gemini 模型，接口地址固定官方
         state.ai = defaultAi();
         if (o.ai && o.ai.key && o.ai.key !== 'local') state.ai.key = String(o.ai.key);
@@ -1386,7 +1400,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         return;
       }
     } catch (e) { /* ignore */ }
-    state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true;
+    state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true; state.replaceMode = 'product';
   }
 
   /* =========================================================
@@ -1660,7 +1674,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         const shot = {
           id: uid(), videoId: v.id, vname: v.name, idx: si + 1, start: s, end: e, mid,
           blob, url: URL.createObjectURL(blob), w: fw, h: fh,
-          state: det.face ? 'exclude' : 'keep', suspect: det.face || det.suspect,
+          state: 'keep', suspect: det.face || det.suspect,
           title: '', img: '', vid: '', plan: '', gen: false, busy: false
         };
         state.shots.push(shot);
@@ -1766,8 +1780,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
      ========================================================= */
   function renderProducts() {
     const g = $('#prodGallery'); if (!g) return;
+    const labelSet = isPersonMode() ? PERSON_LABELS : PRODUCT_LABELS;
     g.innerHTML = state.productImgs.map(p => {
-      const labels = PRODUCT_LABELS.includes(p.label) ? PRODUCT_LABELS : [p.label, ...PRODUCT_LABELS];
+      const labels = labelSet.includes(p.label) ? labelSet : [p.label, ...labelSet];
       return `
       <div class="pcard${p.fromName ? ' islib' : ''}" data-pid="${p.id}" title="${esc(p.fromName ? '来自产品库：' + p.fromName + (p.angle ? ' · ' + p.angle : '') : (p.name || ''))}">
         <div class="pic">
@@ -1788,17 +1803,26 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function addProducts(files) {
     const list = Array.from(files || []).filter(f => /^image\//.test(f.type));
     if (!list.length) { toast('没有可用的图片文件'); return; }
+    const person = isPersonMode();
     for (const f of list) {
-      state.productImgs.push({ id: uid(), label: '正面', url: URL.createObjectURL(f), blob: f, name: f.name });
+      state.productImgs.push({ id: uid(), label: person ? '正脸' : '正面', url: URL.createObjectURL(f), blob: f, name: f.name });
     }
     // 根据文件名猜标签
     state.productImgs.forEach(p => {
       if (p._guessed) return; p._guessed = true;
       const n = p.name || '';
-      if (/背|back|backside/i.test(n)) p.label = '背面';
-      else if (/盖|cap|lid|top/i.test(n)) p.label = '瓶盖';
-      else if (/质|texture|gel|凝|滴/i.test(n)) p.label = '质地';
-      else if (/冰|ice|block/i.test(n)) p.label = '道具参考';
+      if (person) {
+        if (/侧|side|45/i.test(n)) p.label = '45°侧脸';
+        else if (/全身|full/i.test(n)) p.label = '全身';
+        else if (/半身|half/i.test(n)) p.label = '半身';
+        else if (/表情|笑|smile/i.test(n)) p.label = '表情参考';
+        else if (/服装|衣|outfit|cloth/i.test(n)) p.label = '服装参考';
+      } else {
+        if (/背|back|backside/i.test(n)) p.label = '背面';
+        else if (/盖|cap|lid|top/i.test(n)) p.label = '瓶盖';
+        else if (/质|texture|gel|凝|滴/i.test(n)) p.label = '质地';
+        else if (/冰|ice|block/i.test(n)) p.label = '道具参考';
+      }
     });
     renderProducts();
     if (state.aiOnline) scheduleAutoGenerate();
@@ -1819,11 +1843,70 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   // 兜底模板：图片提示词直接包含全部描述；视频提示词用于图生视频
   function templatePrompt(s) {
-    const aCN = anchorCN() || '用户上传的新品（外观见产品参考图）';
+    const person = isPersonMode();
+    const aCN = anchorCN() || (person ? '用户上传的人物（外貌见人像参考图）' : '用户上传的新品（外观见产品参考图）');
     const note = noteText();
-    const img = (s.img && s.img.trim()) || `竖屏 9:16，${aCN}${note ? '。' + note : ''}。商业广告摄影质感，构图干净，浅景深，细节锐利，高光通透。`;
+    const img = (s.img && s.img.trim()) || (person
+      ? `竖屏 9:16，${aCN}${note ? '。' + note : ''}。保留原片场景、道具与原片产品，生活化手机自拍视频画质，肤质与发丝细节清晰，自然光。`
+      : `竖屏 9:16，${aCN}${note ? '。' + note : ''}。商业广告摄影质感，构图干净，浅景深，细节锐利，高光通透。`);
     const vid = (s.vid && s.vid.trim()) || '镜头缓慢推近或轻移，产品高光缓慢滑动，氛围元素轻微流动。';
     return { img, vid };
+  }
+
+  // 02 替换类型：替换产品（拆产拍） / 替换人像（换角色）——同步全部界面文案、标签与占位
+  function applyReplaceMode(mode, opts) {
+    const person = mode === 'person';
+    state.replaceMode = person ? 'person' : 'product';
+    const seg = $('#s2Mode');
+    if (seg) seg.querySelectorAll('button[data-mode]').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'person') === person));
+    const set = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
+    set('#s2Title', person ? '上传替换人像' : '上传替换产品');
+    const s2 = $('#s2'); if (s2) s2.title = person
+      ? '选「替换人像」：上传要替换进去的人物参考图，AI 会先写人像锚点，再和保留的关键帧一起生成提示词（原片产品、道具与场景保持原样）'
+      : '选「替换产品」：上传新品参考图，AI 会先写产品锚点，再和保留的关键帧一起生成提示词';
+    set('#refTitle', person ? '人像 / 角色参考图' : '产品 / 道具参考图');
+    set('#refHint', person
+      ? '上传要替换进去的同一个人的参考照片：正脸 / 45°侧脸 / 半身 / 全身，可多选；五官、发型、妆容、服装越清楚越好。'
+      : '可从产品库直接提取已录入的产品角度图；也可手动上传。');
+    const pick = $('#btnPickProd'); if (pick) pick.style.display = person ? 'none' : '';
+    set('#dropProdTitle', person ? '上传人像参考图' : '上传产品参考图');
+    set('#emptyProd', person ? '尚未上传人像图。不上传也可以直接手写人像锚点。' : '尚未上传产品图。不上传也可以直接手写锚点。');
+    set('#anchorTitle', person ? '人像锚点与全局要求' : '产品锚点与全局要求');
+    set('#anchorLabel', person ? '中文人像锚点' : '中文产品锚点');
+    const a = $('#anchorCN');
+    if (a) a.placeholder = person
+      ? '上传人像图后自动写入；也可以直接手写：性别、年龄感、脸型五官、发型发色、妆容、肤色、体型、服装与配饰……'
+      : '上传产品图后自动写入；也可以直接手写：外形、材质与透明度、瓶盖、瓶身文字、底部小字……';
+    set('#globalLabel', person ? '场景 / 全局要求（每个镜头都会带上，可留空）' : '道具 / 全局要求（每个镜头都会带上，可留空）');
+    const g = $('#globalNote');
+    if (g) g.placeholder = person
+      ? '例：原片产品保留原样不替换；人物服装沿用参考图这套黑色外套……'
+      : '例：冰箱上层冰块＝方形透明冰块；冰箱下层每支产品需整支包裹透明冰壳……';
+    const reset = $('#btnResetAnchor'); if (reset) reset.style.display = person ? 'none' : '';
+    const nav = $('#navS2'); if (nav) nav.innerHTML = `<i>02</i>${person ? '人像' : '产品'}`;
+    set('#stProdLabel', person ? '人像参考图' : '产品参考图');
+    const s3 = $('#s3'); if (s3) s3.title = person
+      ? '保留镜头 + 人像参考图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文（替换人像，原片产品与场景不变）'
+      : '保留镜头 + 产品图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文';
+    if (!(opts && opts.silent)) { saveSettings(); scheduleArchive(); }
+    updateAnchorTag();
+    refreshAiUi();
+    renderProducts();
+  }
+  async function switchReplaceMode(mode) {
+    const next = mode === 'person' ? 'person' : 'product';
+    if (next === state.replaceMode) return;
+    // 自动识别出来的锚点是「产品锚点 / 人像锚点」通用文本：换模式后清掉，避免把产品描述当人像锚点（或反之）用；手写的不动
+    if (state.anchorAuto && anchorCN()) {
+      state.anchorCN = ''; state.anchorAuto = true;
+      const a = $('#anchorCN'); if (a) a.value = '';
+    }
+    applyReplaceMode(next);
+    // 已有参考图且 Gemini 在线：按新模式自动重写锚点（手写锚点不会被覆盖）
+    if (state.aiOnline && state.productImgs.length) { try { await ensureAnchorAuto(); } catch (e) { } }
+    const rw = next === 'person' ? '人像' : '产品';
+    if (state.shots.some(s => s.gen || (s.img && s.img.trim()))) toast(`已切到「替换${rw}」：第 02 步上传${rw}参考图；已生成的提示词点第 03 步「全部重新生成」会按替换${rw}重写。`);
+    else toast(`已切到「替换${rw}」：第 02 步上传${rw}参考图即可自动生成提示词。`);
   }
   function effTitle(s) { return (s.title || '').trim() || defaultTitle(s); }
   function hasPrompt(s) { return !!(s.img && s.img.trim()) || s.gen; }
@@ -1844,10 +1927,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <span class="sp"></span>
             <button class="btn btn-sm ${s.gen ? 'btn-line' : 'btn-ink'}" data-act="gen" data-id="${s.id}" ${s.busy ? 'disabled' : ''}>${s.busy ? '生成中…' : (s.gen ? '重新生成' : 'AI 生成')}</button>
           </div>
-          ${s.plan ? `<div class="planline" title="产品清点与规划：${esc(s.plan)}"><b>规划</b> ${esc(s.plan)}</div>` : ''}
+          ${s.plan ? `<div class="planline" title="规划：${esc(s.plan)}"><b>规划</b> ${esc(s.plan)}</div>` : ''}
           <div class="pbox">
             <div class="bh"><span>图片提示词</span><button class="cp" data-copy="img" data-id="${s.id}">复制</button></div>
-            <textarea data-field="img" data-id="${s.id}" placeholder="保留镜头 + 上传产品后自动生成；它就是完整画面描述，也可以直接手写">${esc(s.img)}</textarea>
+            <textarea data-field="img" data-id="${s.id}" placeholder="${isPersonMode() ? '保留镜头 + 人像参考图后自动生成；它就是完整画面描述，也可以直接手写' : '保留镜头 + 上传产品后自动生成；它就是完整画面描述，也可以直接手写'}">${esc(s.img)}</textarea>
           </div>
           <div class="pbox" style="margin-top:10px">
             <div class="bh"><span>视频提示词</span><button class="cp" data-copy="vid" data-id="${s.id}">复制</button></div>
@@ -1898,10 +1981,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   const SYS_CLS = '你是画面审核助手。判断用户给的这张广告关键帧里是否出现人物：完整人脸（有眼睛/鼻子/整张脸）、头部、肩部、躯干、全身或镜中人物倒影都算人物；只有手部/手腕，或仅嘴唇/嘴部咬住产品瓶口的局部特写（看不到眼睛和整张脸）不算人物。只输出 JSON：{"isPortrait":true,"reason":"不超过12个字"}';
 
   const SYS_ANCHOR = '你是电商视觉与包装分析专家。用户会给出 1~4 张新品参考图（图里可能有手、桌面、背景杂物）。请只针对“产品本身”，写一段可直接放进 AI 生图提示词的中文“产品锚点”：外形与瓶/盒型、材质与透明度、颜色与渐变、盖子形状与纹理、瓶身（盒身）印刷文字（能看清的逐字抄写，看不清的字用□代替，不要改写产品名、不要编造）、底部/角落小字、质地或内容物。100~170 字，全部中文。只输出 JSON：{"anchorCN":"..."}，不要代码块和解释。';
+  const SYS_PERSON_ANCHOR = '你是人物形象与造型分析专家。用户会给出 1~4 张同一个人物 / 角色的参考照片（正脸、侧脸、半身、全身等；图里可能有背景杂物）。请只针对“人物本身”，写一段可直接放进 AI 生图 / 生视频提示词的中文“人像锚点”：性别与年龄感、脸型与五官特征（脸型轮廓、眉眼、鼻型、唇形、肤色）、发型与发色（长度、分缝、卷直、刘海、发际线）、妆容浓淡与风格、体型与肩颈，以及参考图里清楚可见的服装与配饰（款式、颜色、材质、领口、耳饰、项链、发饰等）。特征要具体、可复现，保证不同镜头里都能画出同一个人；不要写人物身份、明星姓名或任何真实姓名，看不清的细节不要编造。100~170 字，全部中文。只输出 JSON：{"anchorCN":"..."}，不要代码块和解释。';
+  const SYS_GEN_PERSON = '你是资深电商短视频 / UGC 广告片拆解与 AI 生图 / 图生视频提示词专家。用户提供一张【场景关键帧】（图1）、同一镜头按时间顺序抽取的若干张【连续动作帧】（图2 起）和若干张【人物 / 角色参考图】，要把图1里出镜的人物替换成人物参考图里的同一个人；原片里的产品、包装、道具、场景、动作、镜头全部保持原样，不换产品。写视频提示词前必须先看连续动作帧，看清这几秒里原片真实发生的动作过程（例如拿起产品凑近镜头、挤出膏体点涂脸颊、手掌在脸上抹开、眯眼笑、摸脸、举瓶对镜头展示、开口说话等），不能只按一张静态图来写。动笔前先读图1做「人物清点与规划」：①找出图1里所有出现的人物——正脸、侧脸、半身、全身、镜中倒影以及背景里的人都算，记下各自的位置、景别（特写 / 近景 / 中景）、朝向、占画面比例、表情、视线、口型（是否在说话）和正在做的动作；②确认图1里产品与道具有哪些：品牌瓶身、包装、道具都是原片自带的，必须原样保留，不替换、不改包装、不改瓶身文字、不增减数量；③读人物参考图，提取要替换进去的人物特征（性别、年龄感、脸型五官、发型发色、妆容、肤色、体型、服装与配饰），替换后人物的位置与画面占比要和原片人物一致。替换后人物必须与参考图是同一个人（全片一致，不得混入别人的脸、不得改变性别年龄或过度美化）；动作、表情、视线、口型与手部动作照图1并对照连续动作帧；连续动作帧里看得到的动作都要写进视频提示词，按时间顺序写“起始动作 → 变化过程 → 结果与质感”，例如举起产品对镜头展示 → 挤出膏体点涂脸颊 → 手掌抹开、对镜头笑 → 举瓶展示，并写镜头运动（手持自拍轻晃、推近、跟随、轻移等）。输出 JSON：{"plan":"人物清点与规划","title":"标题","img":"图片提示词","vid":"视频提示词"}。plan 用 60~140 字中文列清：画面人物数量与各自位置 / 景别、原片产品与道具（保留不动）、人物锚点要点、从连续动作帧看出的动作过程（起始 → 变化 → 结果）、必须保留的场景与镜头运动；img 为 300~450 字、一段到底、以“竖屏 9:16，”开头的中文生图提示词（写图1这一帧，把人物锚点全文写进去，可带出动作态势）；vid 为 90~180 字中文视频提示词，必须按时间顺序写出这几秒的动作过程（起始 → 变化 → 结果与质感），并写镜头运动与节奏，不能只描述静态画面；全部中文，不要 Markdown 代码块，不要解释，不要输出英文。写完后自检：人物是否已换成参考图里的同一个人、人物数量与位置是否与原片一致、原产品与道具是否原样保留、场景道具是否齐全、视频提示词是否写出了连续动作帧里的真实动作过程、是否混入了字幕水印或臆造细节，不满足就重写后再输出。';
 
   function updateAnchorTag() {
     const tag = $('#anchorTag'); if (!tag) return;
-    if (!anchorCN()) { tag.textContent = '待上传产品图后自动识别'; tag.style.color = 'var(--muted)'; }
+    if (!anchorCN()) { tag.textContent = isPersonMode() ? '待上传人像图后自动识别' : '待上传产品图后自动识别'; tag.style.color = 'var(--muted)'; }
     else if (state.anchorAuto) { tag.textContent = 'AI 自动识别'; tag.style.color = 'var(--ok)'; }
     else { tag.textContent = '已手动修改'; tag.style.color = 'var(--gold)'; }
   }
@@ -1927,8 +2012,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const keeps = state.shots.filter(s => s.state === 'keep').length;
       if (state.aiOnline) {
         banner.classList.add('ok');
-        if (keeps && state.productImgs.length === 0) { banner.style.display = 'block'; banner.textContent = `Gemini 已连接：接着到第 2 步上传产品参考图，提示词会自动生成。`; }
-        else if (keeps && state.productImgs.length > 0) { banner.style.display = 'block'; banner.textContent = `Gemini 已连接：保留的场景 + 产品图已就绪，提示词会自动生成并随新增镜头补齐。`; }
+        if (keeps && state.productImgs.length === 0) { banner.style.display = 'block'; banner.textContent = `Gemini 已连接：接着到第 2 步上传${replaceWord()}参考图，提示词会自动生成。`; }
+        else if (keeps && state.productImgs.length > 0) { banner.style.display = 'block'; banner.textContent = `Gemini 已连接：保留的镜头 + ${replaceWord()}图已就绪，提示词会自动生成并随新增镜头补齐。`; }
         else banner.style.display = 'none';
       } else {
         banner.classList.remove('ok');
@@ -2013,17 +2098,18 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!state.productImgs.length || anchorBusy) return;
     if (state.anchorAuto === false && anchorCN()) return; // 用户手动定稿过锚点
     anchorBusy = true;
+    const person = isPersonMode();
     try {
-      const content = [{ type: 'text', text: '请根据这些产品参考图，写出新品的中文产品锚点。' }];
+      const content = [{ type: 'text', text: person ? '请根据这些人像参考图，写出要替换进去的人物的中文人像锚点。' : '请根据这些产品参考图，写出新品的中文产品锚点。' }];
       for (const p of state.productImgs.slice(0, 4)) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(p.blob, 1024, 0.88) } });
-      const text = await chatCompletion([{ role: 'system', content: SYS_ANCHOR }, { role: 'user', content }]);
+      const text = await chatCompletion([{ role: 'system', content: person ? SYS_PERSON_ANCHOR : SYS_ANCHOR }, { role: 'user', content }]);
       const obj = parseJsonLoose(text);
       if (obj && obj.anchorCN) {
         state.anchorCN = String(obj.anchorCN).trim();
         state.anchorAuto = true;
         const a = $('#anchorCN');
         if (a) a.value = state.anchorCN;
-        saveSettings(); updateAnchorTag();
+        saveSettings(); updateAnchorTag(); scheduleArchive();
       }
     } catch (e) { /* 识别失败不阻塞：生成时仍会把产品图一并发给模型 */ }
     finally { anchorBusy = false; }
@@ -2170,21 +2256,49 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     ].filter(Boolean).join('\n');
   }
 
+  // 替换人像模式的用户提示：只换人，原片产品 / 道具 / 场景 / 动作不变
+  function buildGenUserTextPerson(s, motion, texInfo) {
+    const note = noteText();
+    const mf = Array.isArray(motion) ? motion : [];
+    const nextRef = 2 + mf.length;
+    const ti = (texInfo && texInfo.count) ? texInfo : null;
+    return [
+      `请根据这张场景关键帧和同一镜头的连续动作帧（来源：${s.vname}，镜头 ${fmtSec(s.start)}–${fmtSec(s.end)}s，共 ${(s.end - s.start).toFixed(2)} 秒；关键帧取 ${fmtSec(s.mid)}s），完成「把图1里出镜的人物替换为人物参考图里的人」的提示词；原片的产品、包装、道具、场景与动作都保持原样，不换产品。`,
+      `附带图片顺序：图1 = 场景关键帧（镜头中段，用来还原场景、道具、入画部位、人物清点与原片产品）；${mf.length ? `图2~图${1 + mf.length} = 同一镜头内的连续动作帧（按时间先后排列，取帧秒数：${mf.map(f => fmtSec(f.t) + 's').join('、')}），用来看清这几秒里真实的动作过程——动作怎么开始、怎么变化、最后出现什么结果（如举起产品展示、挤出膏体、点涂脸颊、手掌抹开、眯眼笑、摸脸、举瓶、开口说话等）以及手部动作与镜头运动；` : ''}图${nextRef} 起 = 人物参考图（同一个人的正脸 / 侧脸 / 半身 / 全身 / 服装照片，只用来确定人物的脸型五官、发型发色、妆容、肤色、体型与服装，不要把参考图的背景、水印、文字画进新画面，也不要增加原片没有的人）。${ti ? `图${ti.firstIdx}~图${ti.firstIdx + ti.count - 1} = 质感参考帧（来自质感视频「${ti.name}」，按时间顺序抽取，只参考其中的质感表现、光泽、透明度与动态形态，不要把参考帧里的具体物品、容器或场景画进新画面）。` : ''}`,
+      `人物锚点：${anchorCN() || '（未填写，请按人物参考图客观描述这个人的外貌、发型、妆容与服装）'}`,
+      note ? `场景 / 全局要求：${note}` : '',
+      ti ? `质感要求（必须同时写进 img 与 vid）：来自质感参考「${ti.name}」——${ti.prompt || '（质感提示词未填写，请根据质感参考帧自行总结材质表面、光泽、透明度与动态形态）'}。把这种质感表现自然落到画面主体与周围元素上（如高光走向、液体 / 雾 / 颗粒的流动与飞溅形态、微距细节），但不得改变图1的场景、道具、产品与原片真实动作。` : '',
+      `硬性要求：`,
+      `1. 只换人不换场景：图1的场景、背景、道具、机位、景别、构图、光线与色温、景深全部保持原样；只把画面里的人物换成人物参考图里的同一个人。禁止把场景改成别的房间、别的背景或影棚。`,
+      `2. 人物必须一致：替换后的人物与人物参考图是同一个人（脸型、五官、肤色、年龄感、性别、发型发色、妆容、体型一致），全片一致；不得混入其他人的脸，不得改变性别或年龄，不得过度美化或换脸成别的风格。`,
+      `3. 人物数量与位置：图1里有几个人就写几个人（镜中倒影、背景里的人也算），各自的位置、朝向、景别、遮挡关系与占画面比例照图1；人物参考图只提供“这一个人长什么样”，不要凭空增加原片没有的人。`,
+      `4. 动作与表情照图1：手持 / 举高 / 把产品凑近镜头 / 挤出膏体 / 点涂 / 手掌涂抹 / 摸脸 / 眯眼笑 / 闭眼 / 举瓶对镜头展示 / 开口说话的口型与视线都照图1并对照连续动作帧；视频提示词按时间顺序写「起始动作 → 变化过程 → 结果与质感」（如举起产品对镜头展示 → 挤出膏体点涂脸颊 → 手掌抹开、对镜头笑 → 举瓶展示），并写清手部动作与镜头运动（手持自拍轻晃、推近、跟随、轻移），不能只写静态画面。`,
+      `5. 原片产品原样保留：图1里出现的产品、瓶身包装、logo、文字、数量、位置、朝向与遮挡关系全部保持原样，不替换成别的产品、不改包装、不改瓶身文字、不增减数量；图1没有产品就不要凭空加产品。`,
+      `6. 服装与配饰：默认沿用人物参考图里的服装与配饰，并且全片同一套；若人物锚点或场景 / 全局要求里写了服装要求，以文字为准。`,
+      `7. 不描述也不抄写画面上的任何字幕、花字、贴纸文字、角标、水印、专利号、备案号（产品瓶身本身的包装文字照抄可以）；只写图1里确实能看清的元素，不臆造不存在的道具、饰品、颜色或文字。`,
+      `8. 若图1里有多个人物出镜，全部替换成人物参考图里的同一人物形象（或按人物锚点分别说明），不得漏掉画面边缘、背景或倒影里的人物。`,
+      `9. 全部用中文写，不要输出英文，不要单独拆出“画面描述”“英文提示词”“运镜建议”等字段。`,
+      `10. 标题概括图1里人物正在做的动作与主体（如“自拍口播展示爽肤水”“对着镜头涂抹面霜”）；图片提示词和视频提示词必须是同一动作、同一人物与同一套产品场景。`,
+      `输出 JSON（仅此四个字段）：{"plan":"60~140字人物清点与规划：人物数量与各自位置 / 景别、原片产品与道具（保留不动）、人物锚点要点、从动作帧看出的动作过程（起始→变化→结果）、必须保留的场景与镜头运动","title":"8~16字中文短标题","img":"图片提示词：以“竖屏 9:16，”开头，300~450字，一段到底，把人物锚点全文、人物位置与景别、原片产品保留、动作表情、场景道具全文、构图机位、光线色调、质感全部写进去","vid":"视频提示词：90~180字中文，按时间顺序写这几秒的动作过程（依据连续动作帧：起始动作→变化→结果与质感），写清主体动作、手部动作、表情口型、镜头运动与节奏氛围；原片产品与场景保持原位"}`
+    ].filter(Boolean).join('\n');
+  }
+
   async function generateForShot(s) {
     if (s.busy) return;
     s.busy = true; renderPrompts();
     try {
+      const person = isPersonMode();
       const frameUrl = await blobToJpegDataURL(s.blob, 1080, 0.86);
       const motion = await captureMotionFrames(s, 4);
       const prods = state.productImgs.slice(0, 4);
       const tex = state.texture;
       const texFrames = tex ? (tex.frames || []).filter(f => f && f.blob).slice(0, 4) : [];
       const texInfo = (tex && texFrames.length) ? { name: tex.name || '质感参考', prompt: (tex.prompt || '').trim(), firstIdx: 2 + motion.length + prods.length, count: texFrames.length } : null;
-      const content = [{ type: 'text', text: buildGenUserText(s, motion, texInfo) }, { type: 'image_url', image_url: { url: frameUrl } }];
+      const content = [{ type: 'text', text: person ? buildGenUserTextPerson(s, motion, texInfo) : buildGenUserText(s, motion, texInfo) }, { type: 'image_url', image_url: { url: frameUrl } }];
       for (const m of motion) content.push({ type: 'image_url', image_url: { url: m.url } });
       for (const p of prods) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(p.blob, 720, 0.86) } });
       for (const f of texFrames) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(f.blob, 720, 0.82) } });
-      const text = await chatCompletion([{ role: 'system', content: SYS_GEN }, { role: 'user', content }]);
+      const text = await chatCompletion([{ role: 'system', content: person ? SYS_GEN_PERSON : SYS_GEN }, { role: 'user', content }]);
       const obj = parseJsonLoose(text);
       if (!obj) throw new Error('AI 返回无法解析为 JSON');
       if (obj.title) s.title = String(obj.title).trim();
@@ -2217,21 +2331,25 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.busy = true;
     const btn = $('#btnPortraitAI'); const old = btn.textContent; btn.disabled = true;
     const st = $('#shotStatus'); st.style.display = 'block';
-    let done = 0, changed = 0, fail = 0;
+    let done = 0, marked = 0, fail = 0;
     try {
       for (const s of state.shots) {
-        st.textContent = `AI 人像预筛中… ${done + 1}/${state.shots.length}（${s.vname} · ${fmtSec(s.mid)}s）`;
-        btn.textContent = `预筛中 ${done}/${state.shots.length}`;
+        st.textContent = `AI 标记人像中… ${done + 1}/${state.shots.length}（${s.vname} · ${fmtSec(s.mid)}s）`;
+        btn.textContent = `标记中 ${done}/${state.shots.length}`;
         try {
           const isP = await classifyShot(s);
-          if (isP) { if (s.state !== 'exclude') { s.state = 'exclude'; changed++; } s.suspect = true; s.aiPortrait = true; }
-          else { s.aiPortrait = false; if (s.state === 'exclude' && !s.manualExclude) s.state = 'keep'; }
+          // 只标记、不自动排除：做「替换人像」时要保留人像镜头；做「替换产品」时可点「排除疑似」一键排除
+          if (isP) { if (!(s.suspect && s.aiPortrait === true)) marked++; s.suspect = true; s.aiPortrait = true; }
+          else {
+            s.aiPortrait = false;
+            if (s.state === 'exclude' && !s.manualExclude) s.state = 'keep';
+          }
         } catch (e) { fail++; }
         done++; updateCounts(); renderShots();
         await sleep(30);
       }
-      st.textContent = `AI 预筛完成：共 ${done} 个镜头，排除人像 ${changed} 个${fail ? `，${fail} 个调用失败已跳过` : ''}。`;
-      toast('AI 人像预筛完成');
+      st.textContent = `AI 标记完成：共 ${done} 个镜头，其中 ${marked} 个标为疑似人像（只标记不自动排除；要排除人像请点「排除疑似」）${fail ? `，${fail} 个调用失败已跳过` : ''}。`;
+      toast('AI 人像标记完成');
     } finally {
       state.busy = false; btn.disabled = false; btn.textContent = old;
       renderAll();
@@ -2275,7 +2393,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const y = yhState(s); const parts = [];
     if (y.imgErr) parts.push('出图失败：' + y.imgErr);
     if (y.vidErr) parts.push('视频失败：' + y.vidErr);
-    if (y.imgStatus === 'uploading') parts.push('正在上传关键帧与产品图…');
+    if (y.imgStatus === 'uploading') parts.push('正在上传关键帧与参考图…');
     if (y.imgStatus === 'running') parts.push('图片生成中，一般 30 秒~2 分钟…');
     if (y.vidStatus === 'uploading') parts.push('正在提交视频任务…');
     if (y.vidStatus === 'running') parts.push('视频生成中，一般 1~5 分钟…');
@@ -2294,7 +2412,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     let html = `<div class="yh-box">
       <div class="yh-line">
         <span class="yh-tag">亦画</span>
-        <button class="yh-btn" data-yh="img" data-id="${s.id}" ${imgBusy ? 'disabled' : ''} title="把关键帧 + 产品参考图 + 图片提示词发给亦画出图">${imgText}</button>
+        <button class="yh-btn" data-yh="img" data-id="${s.id}" ${imgBusy ? 'disabled' : ''} title="把关键帧 + 参考图 + 图片提示词发给亦画出图">${imgText}</button>
         <button class="yh-btn" data-yh="vid" data-id="${s.id}" ${(vidBusy || !canVid) ? 'disabled' : ''} title="${canVid ? '把亦画出图的结果作为首帧 + 视频提示词发给亦画出视频' : '先用亦画出图，再用结果图做视频首帧'}">${vidText}</button>
         <span class="yh-st${errCls}">${esc(yhStatusText(s))}</span>
       </div>`;
@@ -2628,6 +2746,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       createdAt: state.archCreatedAt || Date.now(), updatedAt: Date.now(),
       projectName: state.projectName || '', anchorCN: state.anchorCN || '', globalNote: state.globalNote || '',
       anchorAuto: state.anchorAuto !== false, sensitivity: state.sensitivity || 'mid', schema: 1,
+      replaceMode: isPersonMode() ? 'person' : 'product',
       videos: state.videos.filter(v => v.file).map(v => ({ id: v.id, name: v.name, file: v.file, w: v.w || 0, h: v.h || 0, duration: v.duration || 0, thumb: v.thumb || '', shotCount: v.shotCount || 0 })),
       shots: state.shots.filter(s => s.blob).map(s => ({
         id: s.id, videoId: s.videoId, vname: s.vname, idx: s.idx, start: s.start, end: s.end, mid: s.mid, w: s.w, h: s.h,
@@ -2688,6 +2807,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.shots = []; state.videos = []; state.productImgs = []; state.busy = false; state.yhBusy = false; state.texture = null;
     const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
     setV('#projName', ''); setV('#anchorCN', ''); setV('#globalNote', '');
+    applyReplaceMode(state.replaceMode, { silent: true });
     updateAnchorTag(); renderAll(); setSaveTag('自动存档'); syncProjChrome();
   }
   async function newArchiveProject() {
@@ -2710,6 +2830,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.archName = rec.name || ''; state.archDefaultName = rec.defaultName || ''; state.archCreatedAt = rec.createdAt || Date.now(); state.archUpdatedAt = rec.updatedAt || 0;
     state.projectName = rec.projectName || ''; state.anchorCN = rec.anchorCN || ''; state.globalNote = rec.globalNote || '';
     state.anchorAuto = rec.anchorAuto !== false; state.sensitivity = rec.sensitivity || 'mid';
+    state.replaceMode = rec.replaceMode === 'person' ? 'person' : 'product';
     state.videos = (rec.videos || []).map(v => ({
       id: v.id, name: v.name, file: v.file, objectUrl: v.file ? URL.createObjectURL(v.file) : '',
       duration: v.duration || 0, w: v.w || 0, h: v.h || 0, thumb: v.thumb || '', status: 'done', progress: 100, shotCount: v.shotCount || 0, error: ''
@@ -2732,6 +2853,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.busy = false; state.yhBusy = false;
     const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
     setV('#projName', state.projectName); setV('#anchorCN', state.anchorCN); setV('#globalNote', state.globalNote); setV('#sensitivity', state.sensitivity);
+    applyReplaceMode(state.replaceMode, { silent: true });
     updateAnchorTag(); renderAll(); syncProjChrome(); hideHome();
     setSaveTag('已打开存档');
     toast('已打开存档：' + (rec.name || '未命名'));
@@ -2821,7 +2943,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         <div class="arch-info">
           <div>
             <div class="arch-name" title="${esc(p.name || '未命名')}">${esc(p.name || '未命名')}</div>
-            <div class="arch-meta">${esc(fmtArchTime(p.updatedAt))}${src ? ' · ' + esc(src) : ''}<br>保留 ${keepShots.length} 镜头 · 产品图 ${(p.products || []).length} · 提示词 ${ready}${hasImg ? ' · 已出图' : ''}</div>
+            <div class="arch-meta">${esc(fmtArchTime(p.updatedAt))}${src ? ' · ' + esc(src) : ''}<br>保留 ${keepShots.length} 镜头 · ${p.replaceMode === 'person' ? '替换人像 · 人像图' : '替换产品 · 产品图'} ${(p.products || []).length} · 提示词 ${ready}${hasImg ? ' · 已出图' : ''}</div>
           </div>
           <div class="arch-acts">
             <button class="pill-btn ink" data-arch-open="${esc(p.id)}">打开</button>
@@ -3883,15 +4005,18 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   function buildMarkdown(list) {
+    const person = isPersonMode();
     const proj = state.projectName.trim() || '产拍素材拆解';
     const total = state.shots.length, keep = list.length, excl = total - keep;
     const lines = [];
-    lines.push(`# ${proj} · 产拍素材拆解`);
+    lines.push(`# ${proj} · ${person ? '替换人像提示词拆解' : '产拍素材拆解'}`);
     lines.push('');
     lines.push(`- 素材：${state.videos.length} 条视频（${state.videos.map(v => `${v.name}（${v.w}×${v.h} · ${fmtDur(v.duration)}）`).join('、')}）`);
-    lines.push(`- 镜头：共拆出 ${total} 个镜头，保留 ${keep} 个非人像产品镜头，排除 ${excl} 个（人物出镜或废镜头）。`);
-    lines.push(`- 产品锚点：${anchorCN() || '—'}`);
-    if (noteText()) lines.push(`- 道具 / 全局要求：${noteText()}`);
+    lines.push(person
+      ? `- 镜头：共拆出 ${total} 个镜头，保留 ${keep} 个（替换人像用），排除 ${excl} 个。`
+      : `- 镜头：共拆出 ${total} 个镜头，保留 ${keep} 个非人像产品镜头，排除 ${excl} 个（人物出镜或废镜头）。`);
+    lines.push(`- ${person ? '人像锚点' : '产品锚点'}：${anchorCN() || '—'}`);
+    if (noteText()) lines.push(`- ${person ? '场景 / 全局要求' : '道具 / 全局要求'}：${noteText()}`);
     lines.push('');
     lines.push('---');
     lines.push('');
@@ -3928,17 +4053,20 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   function buildTxt(list) {
+    const person = isPersonMode();
     const proj = state.projectName.trim() || '产拍素材拆解';
     const lines = [];
-    lines.push(`${proj} · 产拍素材拆解提示词（纯文本）`);
+    lines.push(`${proj} · ${person ? '替换人像提示词（纯文本）' : '产拍素材拆解提示词（纯文本）'}`);
     lines.push(`素材：${state.videos.map(v => v.name).join('；')}`);
-    lines.push(`说明：共拆出 ${state.shots.length} 个镜头，保留 ${list.length} 个非人像产品镜头。每条含「图片提示词」与「视频提示词」，可直接整段复制。`);
+    lines.push(person
+      ? `说明：共拆出 ${state.shots.length} 个镜头，保留 ${list.length} 个（把原片人物替换为人像参考图里的人，原片产品与场景保持原样）。每条含「图片提示词」与「视频提示词」，可直接整段复制。`
+      : `说明：共拆出 ${state.shots.length} 个镜头，保留 ${list.length} 个非人像产品镜头。每条含「图片提示词」与「视频提示词」，可直接整段复制。`);
     lines.push('');
-    lines.push('【产品锚点】');
+    lines.push(person ? '【人像锚点】' : '【产品锚点】');
     lines.push(anchorCN() || '（未填写）');
     if (noteText()) {
       lines.push('');
-      lines.push('【道具 / 全局要求】');
+      lines.push(person ? '【场景 / 全局要求】' : '【道具 / 全局要求】');
       lines.push(noteText());
     }
     lines.push('');
@@ -4161,6 +4289,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     $('#globalNote').value = state.globalNote;
     $('#sensitivity').value = state.sensitivity;
 
+    // 02：替换产品 / 替换人像
+    applyReplaceMode(state.replaceMode, { silent: true });
+    const s2ModeEl = $('#s2Mode');
+    if (s2ModeEl) s2ModeEl.addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) switchReplaceMode(b.dataset.mode); });
+
     // 项目名 / 锚点（改动同步进当前存档；项目名同时作为存档名）
     $('#projName').addEventListener('input', e => {
       state.projectName = e.target.value;
@@ -4222,7 +4355,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     $('#prodGallery').addEventListener('click', e => {
       const del = e.target.closest('[data-pdel]'); if (del) { removeProduct(del.dataset.pdel); return; }
       const zoom = e.target.closest('img[data-zoom-prod]');
-      if (zoom) { const p = state.productImgs.find(x => x.id === zoom.dataset.zoomProd); if (p) openLightbox(p.url, '产品参考图 · ' + p.label, p.name || '', '用于核对包装细节与作为 AI 视觉参考'); }
+      if (zoom) { const p = state.productImgs.find(x => x.id === zoom.dataset.zoomProd); if (p) openLightbox(p.url, (isPersonMode() ? '人像参考图 · ' : '产品参考图 · ') + p.label, p.name || '', isPersonMode() ? '用于核对人物五官、发型与服装，并作为 AI 视觉参考' : '用于核对包装细节与作为 AI 视觉参考'); }
     });
     $('#prodGallery').addEventListener('change', e => {
       const sel = e.target.closest('[data-plabel]'); if (!sel) return;
