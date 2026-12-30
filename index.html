@@ -1573,7 +1573,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     let switched = '', lastMsg = r.msg || '';
     // Key 本身无效时不必再换模型重试
     const keyBad = /api.?key|credential|permission|unauth|not valid/i.test(lastMsg || '');
-    if (!r.ok && !keyBad && (r.status === 404 || r.status === 400 || r.status === 0)) {
+    if (!r.ok && !keyBad && (r.status === 404 || r.status === 400 || r.status === 0 || r.status === 429 || r.status >= 500)) {
       let timeouts = 0;
       for (const m of GEMINI_FALLBACKS) {
         if (m === cur) continue;
@@ -1661,22 +1661,45 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     }
   }
 
+  // Gemini 偶发 503（模型繁忙）/ 429（限流）/ 5xx：自动退避重试，仍失败就依次换备选模型；换成功后记住可用模型
   async function geminiChat(cfg, messages) {
-    const url = geminiBase(cfg) + '/models/' + encodeURIComponent(geminiModel(cfg)) + ':generateContent';
-    let res;
-    try {
-      res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
-        body: JSON.stringify(toGeminiBody(messages))
-      });
-    } catch (e) {
-      throw new Error('网络请求失败（请检查网络、Base URL，或该网络能否访问 generativelanguage.googleapis.com）');
+    const cur = geminiModel(cfg);
+    const models = [cur].concat(GEMINI_FALLBACKS.filter(m => m !== cur));
+    const body = JSON.stringify(toGeminiBody(messages));
+    const waits = [1500, 3500, 6500];
+    let lastErr = null;
+    for (let mi = 0; mi < models.length; mi++) {
+      const model = models[mi];
+      const url = geminiBase(cfg) + '/models/' + encodeURIComponent(model) + ':generateContent';
+      for (let attempt = 0; attempt <= 2; attempt++) {
+        let res, raw = '';
+        try {
+          res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key }, body });
+          raw = await res.text();
+        } catch (e) {
+          lastErr = new Error('网络请求失败（请检查网络、Base URL，或该网络能否访问 generativelanguage.googleapis.com）');
+          if (attempt < 2) { await sleep(waits[attempt]); continue; }
+          break;
+        }
+        if (res.ok) {
+          let json; try { json = JSON.parse(raw); } catch (e) { throw new Error('Gemini 返回不是合法 JSON'); }
+          const text = geminiText(json);
+          if (model !== cur) {
+            state.ai.model = model; saveSettings(); refreshAiUi();
+            toast('Gemini 模型 ' + cur + ' 繁忙，已自动切换为 ' + model);
+          }
+          return text;
+        }
+        lastErr = new Error(geminiErrText(res.status, raw));
+        const busy = res.status === 503 || res.status === 429 || res.status === 500 || res.status === 502 || res.status === 504;
+        if (busy) { if (attempt < 2) { await sleep(waits[attempt]); continue; } break; } // 同一模型退避重试 3 次后换下一个
+        // Key 无效 / 内容被安全拦截：换模型也没用，直接报错
+        if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|UNAUTHENTICATED|blockReason|SAFETY|PROHIBITED/i.test(String(raw || ''))) throw lastErr;
+        break; // 模型不可用或其他 4xx：换备选模型
+      }
     }
-    const raw = await res.text();
-    if (!res.ok) throw new Error(geminiErrText(res.status, raw));
-    let json; try { json = JSON.parse(raw); } catch (e) { throw new Error('Gemini 返回不是合法 JSON'); }
-    return geminiText(json);
+    if (lastErr && /返回 (503|429)/.test(lastErr.message)) lastErr = new Error('Gemini 当前繁忙（503/429 高负载）：已自动重试并切换备用模型仍未成功，请过一会儿点「重新生成」。');
+    throw lastErr || new Error('Gemini 调用失败，请稍后重试');
   }
 
   async function chatCompletion(messages) {
