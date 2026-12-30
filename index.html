@@ -404,6 +404,34 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .prod-ed-empty{grid-column:1/-1;padding:26px 14px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.8}
 .pcard .pfrom{font-size:9.5px;color:var(--faint);padding:0 6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard.islib{border-color:rgba(0,113,227,.35)}
+/* 产品库 · 白底图 / 质感参考 */
+.prod-tabs{gap:4px;flex-wrap:nowrap}
+.prod-tabs button{padding:6px 12px;display:inline-flex;align-items:center;gap:5px}
+.prod-tabs button b{font-size:10.5px;font-weight:600;opacity:.75}
+.prod-white{margin-top:4px;padding:12px 12px 14px;border:1px solid var(--line2);border-radius:16px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.prod-white-body{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.prod-white-pic{position:relative;flex:none;width:150px;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--fill);border:1px solid var(--line2);display:grid;place-items:center;color:var(--faint);font-size:11px;text-align:center;padding:6px;line-height:1.6}
+.prod-white-pic img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.prod-white-pic .badge{position:absolute;left:6px;top:6px;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:9.5px}
+.prod-white-info{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);line-height:1.7}
+.prod-white-state{font-size:10.5px;color:var(--faint)}
+.prod-white-state.ok{color:var(--ok)}
+.prod-white-state.bad{color:var(--danger)}
+.prod-white-prompt{font-size:10.5px;color:var(--faint);line-height:1.7;max-height:74px;overflow:auto;padding:6px 8px;border-radius:10px;background:var(--fill)}
+.wchip{background:rgba(36,138,61,.14)!important;color:var(--ok)!important;font-weight:600}
+.tex-card .prod-cover b{background:rgba(0,113,227,.8)}
+.texbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 4px 4px;padding:7px 10px;border-radius:12px;background:var(--fill);border:1px solid var(--line2)}
+.texbar-lab{flex:none;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.texbar-thumbs{display:flex;gap:4px;flex:none}
+.texbar-thumbs img{width:24px;height:42px;object-fit:cover;border-radius:5px;background:#000;cursor:zoom-in}
+.texbar-name{font-size:11.5px;font-weight:600;color:var(--ink);flex:none}
+.texbar-prompt{flex:1;min-width:120px;font-size:10.5px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.texbar .tlink{flex:none;font-size:10.5px}
+.texbar-empty{flex:1;font-size:10.5px;color:var(--faint);line-height:1.55}
+.tex-pick-frames{display:flex;gap:3px;flex:none}
+.tex-pick-frames img{width:20px;height:36px;object-fit:cover;border-radius:4px;background:#000}
+.prod-pick-item .tex-pick-frames{flex:none;width:auto;height:auto;margin-top:0;display:flex;gap:3px}
+.prod-pick-item .tex-pick-frames img{width:22px;height:40px;border-radius:4px}
 
 /* ---------- 成片库页面 ---------- */
 .libpage{background:var(--bg)}
@@ -522,7 +550,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <button class="side-item on" data-view="arch" title="读档：选择之前保存的项目"><i>01</i><div><b>读档</b><span>选择项目</span></div></button>
       <button class="side-item" data-view="work" title="操作台：拆关键帧 · 产品 · 提示词 · 出图出视频"><i>02</i><div><b>操作台</b><span>拆帧 · 提示词 · 出图</span></div></button>
       <button class="side-item" data-view="lib" title="成片存档：操作台确认存入的图片和视频"><i>03</i><div><b>成片存档</b><span>已确认存入的图片 / 视频</span></div><b class="side-count" id="libCount">0</b></button>
-      <button class="side-item" data-view="prod" title="产品库：录入产品与多种拍摄角度，操作台一键提取"><i>04</i><div><b>产品库</b><span>命名产品 · 多角度录入</span></div><b class="side-count" id="prodCountNav">0</b></button>
+      <button class="side-item" data-view="prod" title="产品库：录入产品与多种拍摄角度，一键转白底图，质感视频 → 质感提示词"><i>04</i><div><b>产品库</b><span>多角度 · 白底图 · 质感库</span></div><b class="side-count" id="prodCountNav">0</b></button>
     </nav>
     <div class="side-foot">
       <div class="side-pills">
@@ -706,6 +734,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
                 <span class="hint" id="genTip"></span>
               </div>
               <div class="banner" id="noKeyBanner" style="display:none"></div>
+              <div class="texbar" id="texBar"></div>
               <div id="promptList"></div>
               <div class="empty" id="emptyPrompts">
                 <div class="big">✎</div>
@@ -806,24 +835,41 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       </div>
     </section>
 
-    <!-- ============ 页面 04：产品库（命名产品 + 多种拍摄角度录入，供操作台提取） ============ -->
+    <!-- ============ 页面 04：产品库（产品多角度 + 白底图 / 质感参考库） ============ -->
     <section class="view libpage" id="prodPage" aria-hidden="true">
       <header class="lib-top">
         <div class="lib-brand">
-          <div class="lib-title"><b>产品库</b><span>录入产品与多种拍摄角度（可命名）· 到「02 操作台」第 02 步点「从产品库提取」直接带入</span></div>
+          <div class="lib-title"><b>产品库</b><span>产品多角度录入 · 一键转白底图 · 质感视频 → 质感提示词 + 视频参考帧（供操作台生视频用）</span></div>
         </div>
         <div class="lib-tools">
-          <span class="tag-soft" id="prodCount">0 个产品</span>
+          <div class="seg prod-tabs" id="prodTabs">
+            <button class="on" data-ptab="prod">产品 <b id="prodCount">0</b></button>
+            <button data-ptab="tex">质感参考 <b id="texCount">0</b></button>
+          </div>
+          <span class="tag-soft" id="prodWhiteBatch" style="display:none"></span>
+          <button class="pill-btn line" id="prodWhiteAll" title="把产品库里所有还没有白底图的产品，逐个用亦画 banana3 转成纯白底主图">全部转白底图</button>
           <button class="pill-btn ink" id="prodNew">＋ 新建产品</button>
+          <button class="pill-btn ink" id="texNew" style="display:none">＋ 上传质感视频</button>
+          <input id="texFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" style="display:none">
         </div>
       </header>
 
       <div class="lib-scroll">
-        <div class="prodlib-grid" id="prodLibGrid"></div>
-        <div class="lib-empty" id="prodEmpty">
-          <div class="big">◫</div>
-          <b>还没有录入产品</b>
-          点右上角「新建产品」，填产品名称，再把这个产品的各个拍摄角度（正面 / 45°侧角 / 背面 / 瓶盖 / 瓶身文字 / 质地 …）一次或分批传进来；改动自动保存。
+        <div id="prodPane">
+          <div class="prodlib-grid" id="prodLibGrid"></div>
+          <div class="lib-empty" id="prodEmpty">
+            <div class="big">◫</div>
+            <b>还没有录入产品</b>
+            点右上角「新建产品」，填产品名称，再把这个产品的各个拍摄角度（正面 / 45°侧角 / 背面 / 瓶盖 / 瓶身文字 / 质地 …）一次或分批传进来；改动自动保存。录入后点「全部转白底图」可批量生成白底主图。
+          </div>
+        </div>
+        <div id="texPane" style="display:none">
+          <div class="prodlib-grid" id="texGrid"></div>
+          <div class="lib-empty" id="texEmpty">
+            <div class="big">◈</div>
+            <b>还没有质感参考</b>
+            点右上角「＋ 上传质感视频」：自动按时间抽帧 → Gemini 写出「质感提示词」并存档；到「02 操作台」第 03 步点「从质感库选择」，质感提示词和视频参考帧就会一起用在提示词与生视频里。
+          </div>
         </div>
       </div>
 
@@ -851,11 +897,59 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             </div>
             <div class="prod-ang-grid" id="prodAngGrid"></div>
             <div class="hint">每个角度上传后可在图片下方选择角度名称；点图片可放大查看；改动会自动保存。</div>
+
+            <div class="prod-white">
+              <div class="prod-ang-head">
+                <b>白底图 <span id="prodWhiteState">还没有生成</span></b>
+                <span class="row" style="gap:8px;flex-wrap:nowrap">
+                  <select id="prodWhiteSrc" class="inp slim" style="width:auto" title="选择用哪个角度去转白底图"></select>
+                  <button class="pill-btn line" id="prodWhiteGen" style="padding:6px 14px" title="用亦画 banana3 把所选角度转成纯白底电商主图">生成白底图</button>
+                </span>
+              </div>
+              <div class="prod-white-body" id="prodWhiteBody"></div>
+            </div>
           </div>
           <div class="lib-d-actions" style="flex:none;max-width:980px;width:100%;margin:10px auto 0">
             <button class="pill-btn ink" id="prodSave">保存并返回</button>
             <span style="flex:1"></span>
             <button class="tlink lib-del" id="prodDelete">删除产品</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 质感参考编辑 -->
+      <div class="lib-detail" id="texEditor" aria-hidden="true">
+        <div class="lib-detail-card">
+          <div class="lib-d-head">
+            <button class="tlink" id="texEdBack">← 返回产品库</button>
+            <span class="yh-tag" id="texEdTag">质感参考 · 视频抽帧 + 质感提示词存档</span>
+          </div>
+          <div class="prod-ed-body">
+            <div class="field">
+              <label for="texName">质感名称</label>
+              <input id="texName" class="inp" type="text" placeholder="例：冰雾漫散 / 水珠滚落 / 丝滑奶霜" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="prod-ang-head">
+              <b>视频参考帧（按时间顺序）<span id="texFrameCount">0 帧</span></b>
+              <span class="row" style="gap:6px;flex-wrap:nowrap">
+                <button class="tlink" id="texReextract">重新抽帧</button>
+                <button class="tlink" id="texVideoToggle">看原视频</button>
+              </span>
+            </div>
+            <video id="texVideo" controls playsinline style="display:none;max-height:240px;width:auto;margin:0 auto;border-radius:12px;background:#000"></video>
+            <div class="prod-ang-grid" id="texFrameGrid"></div>
+            <div class="field">
+              <label for="texPrompt">质感提示词（存档在这条质感参考里；操作台生视频时会自动附在视频提示词后面）</label>
+              <textarea id="texPrompt" class="inp" rows="7" spellcheck="false" placeholder="上传后会自动用 Gemini 生成；也可以直接手写：先写材质表面与光泽、透明度，再按时间写流动 / 飞溅 / 雾化 / 颗粒 / 粘稠的变化与节奏，最后写镜头运动与光线。"></textarea>
+            </div>
+            <div class="ai-result" id="texMsg"></div>
+          </div>
+          <div class="lib-d-actions" style="flex:none;max-width:980px;width:100%;margin:10px auto 0">
+            <button class="pill-btn line" id="texGen">AI 生成 / 重写质感提示词</button>
+            <button class="pill-btn ink" id="texSave">保存</button>
+            <button class="pill-btn line" id="texUse">选为操作台质感参考</button>
+            <span style="flex:1"></span>
+            <button class="tlink lib-del" id="texDelete">删除</button>
           </div>
         </div>
       </div>
@@ -909,11 +1003,25 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   <div class="modal-card prod-pick-card">
     <h3 id="prodPickTitle">从产品库提取产品</h3>
     <p>选择产品后，会把它已录入的全部拍摄角度图加入操作台第 02 步「产品 / 道具参考图」，并保留角度名称。</p>
+    <label class="row" style="gap:6px;margin:0 0 10px;font-size:11.5px;color:var(--muted);cursor:pointer;flex-wrap:nowrap"><input type="checkbox" id="prodPickWhite"> 同时提取白底图（如有，作为第一张「白底图」参考）</label>
     <div class="prod-pick-list" id="prodPickList"></div>
     <div class="hint" id="prodPickEmpty" style="display:none;padding:8px 0 12px">产品库还是空的：先到左侧「04 产品库」录入产品与拍摄角度。</div>
     <div class="modal-foot">
       <button class="tlink" id="prodPickGo">去产品库录入</button>
       <button class="pill-btn ink" id="prodPickClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="texPickModal" role="dialog" aria-modal="true" aria-labelledby="texPickTitle">
+  <div class="modal-card prod-pick-card">
+    <h3 id="texPickTitle">从质感库选择质感参考</h3>
+    <p>选中一条质感参考后：它的「质感提示词」会存档并在生视频时自动附在视频提示词后面；它的「视频参考帧」会一起交给 Gemini 写提示词。</p>
+    <div class="prod-pick-list" id="texPickList"></div>
+    <div class="hint" id="texPickEmpty" style="display:none;padding:8px 0 12px">质感库还是空的：先到左侧「04 产品库 → 质感参考」上传一段质感视频。</div>
+    <div class="modal-foot">
+      <button class="tlink" id="texPickGo">去上传质感视频</button>
+      <button class="pill-btn ink" id="texPickClose">关闭</button>
     </div>
   </div>
 </div>
@@ -1214,6 +1322,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   const YH_IMG_SUB = '90', YH_IMG_NAME = 'banana3';
   const YH_VID_SUB = '91', YH_VID_NAME = 'seedance2.5稳定版';
   const PRODUCT_LABELS = ['正面', '背面', '瓶盖', '瓶身文字', '质地', '道具参考', '场景氛围', '其他'];
+  // 产品库 → 白底图（亦画 banana3 图生图：只保留产品本身，换成纯白背景的电商主图）
+  const WHITE_BG_PROMPT = '电商白底主图：只保留参考图里这一件产品，完整放在纯白背景（#FFFFFF）正中央，正面平视、水平摆正，产品占画面约 75%~80%，四周留白均匀，产品完整不裁切、不变形；严格保持参考图中产品的外形轮廓、瓶身 / 盒型比例、材质与透明度、颜色、瓶盖、瓶身印刷文字与全部细节完全一致，不得改写或增减文字、不得增减零件、不得改色、不得改变包装款式；使用柔和均匀的影棚柔光，产品顶部和侧面有干净的高光过渡，底部只保留极淡的自然接触阴影；画面干净通透、边缘清晰锐利、高分辨率商业产品摄影质感；画面中只出现这一件产品，去掉手、手指、桌面、道具、背景杂物和其他产品；背景必须是纯白色，不要渐变背景、不要灰底、不要场景、不要装饰元素、不要文字水印、不要边框。';
+  // 质感视频 → 质感提示词（Gemini）
+  const SYS_TEX = '你是电商广告片的质感指导。用户给你同一段「质感视频」按时间顺序抽取的若干帧（图1 起，取帧秒数见说明）。请判断这段视频呈现的是什么质感 / 材质表现（例如：水珠滚落、液体倾倒拉丝、气泡升腾、冰雾扩散、粉末飞散、乳霜涂抹、丝绸流动、玻璃折射高光、爆汁水花、油亮光泽等），写一段可直接拼进 AI 生图 / 生视频提示词的中文「质感提示词」。要求：①只描述质感与材质表现本身（表面光泽、透明度、流动 / 飞溅 / 雾化 / 颗粒 / 粘稠 / 绵密等，以及高光、反光、微距细节、光线方向），不要出现具体品牌、具体产品名称、具体场景与人物；②按时间顺序写出质感的变化过程与节奏（起始 → 变化 → 结果），并写清适合搭配的镜头运动（微距推近、慢动作、跟随等）；③150~240 字，一段到底，全部中文。只输出 JSON：{"name":"8~14字中文质感名","prompt":"质感提示词"}，不要代码块与解释。';
   const LS_KEY = 'pp-workbench-v1';
   // 提示词生成全部固定走 Gemini：不再回退本机 AI / 其他 OpenAI 兼容接口
   function defaultAi() {
@@ -1234,6 +1346,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
     yhModels: null, yhCfg: { imgSub: YH_IMG_SUB, vidSub: YH_VID_SUB },
     autoTimer: null, busy: false,
+    texture: null,      // 当前选用的质感参考 { id, name, prompt, duration, frames:[{t, blob}] }
     // 当前打开的本地存档（IndexedDB）
     currentProjectId: '', archName: '', archDefaultName: '', archCreatedAt: 0, archUpdatedAt: 0
   };
@@ -1744,7 +1857,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   function renderAll() {
-    renderVideos(); renderShots(); renderProducts(); renderPrompts(); updateStats();
+    renderVideos(); renderShots(); renderProducts(); renderPrompts(); renderTexBar(); updateStats();
   }
   function updateStats() {
     const keeps = state.shots.filter(s => s.state === 'keep');
@@ -2027,15 +2140,17 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     finally { try { video.removeAttribute('src'); video.load(); } catch (e) { } }
   }
 
-  function buildGenUserText(s, motion) {
+  function buildGenUserText(s, motion, texInfo) {
     const note = noteText();
     const mf = Array.isArray(motion) ? motion : [];
     const nextRef = 2 + mf.length;
+    const ti = (texInfo && texInfo.count) ? texInfo : null;
     return [
       `请根据这张场景关键帧和同一镜头的连续动作帧（来源：${s.vname}，镜头 ${fmtSec(s.start)}–${fmtSec(s.end)}s，共 ${(s.end - s.start).toFixed(2)} 秒；关键帧取 ${fmtSec(s.mid)}s），完成「把图1里所有原产品替换为新品」的提示词。`,
-      `附带图片顺序：图1 = 场景关键帧（镜头中段，用来还原场景、道具、入画部位、产品清点）；${mf.length ? `图2~图${1 + mf.length} = 同一镜头内的连续动作帧（按时间先后排列，取帧秒数：${mf.map(f => fmtSec(f.t) + 's').join('、')}），用来看清这几秒里真实的动作过程——动作怎么开始、怎么变化、最后出现什么结果（如咬开 / 咬住、挤压、倾倒、爆汁、液体喷出或流下、水花冰雾、手部移动、镜头运动）；` : ''}图${nextRef} 起 = 新品参考图，只用来识别新品外观与包装文字，不要把参考图里的手、桌面、电脑、背景画进新画面。`,
+      `附带图片顺序：图1 = 场景关键帧（镜头中段，用来还原场景、道具、入画部位、产品清点）；${mf.length ? `图2~图${1 + mf.length} = 同一镜头内的连续动作帧（按时间先后排列，取帧秒数：${mf.map(f => fmtSec(f.t) + 's').join('、')}），用来看清这几秒里真实的动作过程——动作怎么开始、怎么变化、最后出现什么结果（如咬开 / 咬住、挤压、倾倒、爆汁、液体喷出或流下、水花冰雾、手部移动、镜头运动）；` : ''}图${nextRef} 起 = 新品参考图，只用来识别新品外观与包装文字，不要把参考图里的手、桌面、电脑、背景画进新画面。${ti ? `图${ti.firstIdx}~图${ti.firstIdx + ti.count - 1} = 质感参考帧（来自质感视频「${ti.name}」，按时间顺序抽取，只参考其中的质感表现、光泽、透明度与动态形态，不要把参考帧里的具体物品、容器或场景画进新画面）。` : ''}`,
       `新品锚点：${anchorCN() || '（未填写，请按新品参考图客观描述）'}`,
       note ? `全局道具要求：${note}` : '',
+      ti ? `质感要求（必须同时写进 img 与 vid）：来自质感参考「${ti.name}」——${ti.prompt || '（质感提示词未填写，请根据质感参考帧自行总结材质表面、光泽、透明度与动态形态）'}。把这种质感表现自然落到画面主体与周围元素上（如高光走向、液体 / 雾 / 颗粒的流动与飞溅形态、微距细节），但不得改变图1的场景、道具、产品数量、占位比例与真实动作。` : '',
       `硬性要求：`,
       `1. 全部替换：不只是手里或嘴边那一支。台面、冰箱层架、托盘、碗里、手边、背景、画面边缘、虚化处以及倒影里的每一个产品，都必须替换成同一款新品；图1里出现几支（几盒、几袋），就写出对应数量的新品，位置、朝向、堆叠方式和遮挡关系照图1。绝不允许保留原产品、别款瓶子或原包装，也不允许只换主体、漏掉背景产品。`,
       `2. 比例与幅度：先估出图1主产品的高度约占画面高度的百分之多少、宽度多宽、中心在画面什么位置、如何倾斜；新品必须按同一占位和视觉大小来画，瓶盖、瓶身与手、嘴、手指、容器的大小比例与图1一致。严禁把新品放大、拉近、拉长，严禁让新品挤掉手、嘴或道具，也严禁缩得太小看不清。`,
@@ -2057,11 +2172,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     try {
       const frameUrl = await blobToJpegDataURL(s.blob, 1080, 0.86);
       const motion = await captureMotionFrames(s, 4);
-      const content = [{ type: 'text', text: buildGenUserText(s, motion) }, { type: 'image_url', image_url: { url: frameUrl } }];
+      const prods = state.productImgs.slice(0, 4);
+      const tex = state.texture;
+      const texFrames = tex ? (tex.frames || []).filter(f => f && f.blob).slice(0, 4) : [];
+      const texInfo = (tex && texFrames.length) ? { name: tex.name || '质感参考', prompt: (tex.prompt || '').trim(), firstIdx: 2 + motion.length + prods.length, count: texFrames.length } : null;
+      const content = [{ type: 'text', text: buildGenUserText(s, motion, texInfo) }, { type: 'image_url', image_url: { url: frameUrl } }];
       for (const m of motion) content.push({ type: 'image_url', image_url: { url: m.url } });
-      for (const p of state.productImgs.slice(0, 4)) {
-        content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(p.blob, 720, 0.86) } });
-      }
+      for (const p of prods) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(p.blob, 720, 0.86) } });
+      for (const f of texFrames) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(f.blob, 720, 0.82) } });
       const text = await chatCompletion([{ role: 'system', content: SYS_GEN }, { role: 'user', content }]);
       const obj = parseJsonLoose(text);
       if (!obj) throw new Error('AI 返回无法解析为 JSON');
@@ -2284,6 +2402,17 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     }
   }
 
+  // 生视频提示词 = 视频提示词 + 当前质感参考的质感提示词（在 04 产品库「质感参考」里生成并存档）
+  function vidPromptWithTex(s) {
+    const base = (s.vid || '').trim();
+    const tex = state.texture;
+    if (!tex) return base;
+    const tp = (tex.prompt || '').trim();
+    if (!tp) return base;
+    const line = `质感参考（${tex.name || '质感参考'}）：${tp}`;
+    return base ? base + '\n' + line : line;
+  }
+
   async function yhRun(s, kind) {
     const y = yhState(s);
     if (kind === 'img') {
@@ -2308,7 +2437,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (y.vidStatus === 'running' || y.vidStatus === 'uploading') return;
     if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
     if (!y.imgResults.length) { toast('先用亦画出图，再用结果图做视频首帧'); return; }
-    const prompt = (s.vid || '').trim();
+    const prompt = vidPromptWithTex(s);
     if (!prompt) { toast('先生成或填写视频提示词'); return; }
     y.vidErr = ''; y.vidResults = []; y.vidSaved = []; y.vidStatus = 'uploading'; refreshYhBox(s);
     try {
@@ -2400,11 +2529,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     archDbP = new Promise((resolve, reject) => {
       try {
         if (!window.indexedDB) { reject(new Error('当前浏览器不支持本地存档')); return; }
-        const req = indexedDB.open(ARCH_DB, 2);
+        const req = indexedDB.open(ARCH_DB, 3);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
           if (!db.objectStoreNames.contains('products')) db.createObjectStore('products', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('textures')) db.createObjectStore('textures', { keyPath: 'id' });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error || new Error('本地存档不可用'));
@@ -2451,6 +2581,32 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const db = await archOpen();
     return await new Promise((res, rej) => { const tx = db.transaction('products', 'readwrite'); tx.objectStore('products').delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error || new Error('删除产品失败')); });
   }
+  async function prodIdbGet(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('products', 'readonly').objectStore('products').get(id); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error || new Error('读取产品失败')); });
+  }
+  /* 质感参考库（IndexedDB textures：质感视频抽帧 + 质感提示词） */
+  async function texIdbAll() {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('textures', 'readonly').objectStore('textures').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error || new Error('读取质感库失败')); });
+  }
+  async function texIdbGet(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('textures', 'readonly').objectStore('textures').get(id); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error || new Error('读取质感参考失败')); });
+  }
+  async function texIdbPut(rec) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('textures', 'readwrite'); tx.objectStore('textures').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error || new Error('质感参考保存失败'));
+      tx.onabort = () => rej(tx.error || new Error('质感参考保存被中止（可能浏览器空间不足）'));
+    });
+  }
+  async function texIdbDel(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const tx = db.transaction('textures', 'readwrite'); tx.objectStore('textures').delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error || new Error('删除质感参考失败')); });
+  }
   function defaultArchName() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `拆解 ${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
   function archId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function archHasContent() { return !!(state.shots.length || state.videos.length || state.productImgs.length); }
@@ -2476,7 +2632,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         blob: s.blob,
         yh: s.yh ? { imgResults: (s.yh.imgResults || []).slice(), vidResults: (s.yh.vidResults || []).slice(), imgModel: s.yh.imgModel || '', vidModel: s.yh.vidModel || '', imgSaved: (s.yh.imgSaved || []).slice(), vidSaved: (s.yh.vidSaved || []).slice() } : null
       })),
-      products: state.productImgs.filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob }))
+      products: state.productImgs.filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob })),
+      texture: state.texture ? {
+        id: state.texture.id || '', name: state.texture.name || '质感参考', prompt: state.texture.prompt || '', duration: state.texture.duration || 0,
+        frames: (state.texture.frames || []).filter(f => f && f.blob).map(f => ({ t: f.t || 0, blob: f.blob }))
+      } : null
     };
   }
   function scheduleArchive() {
@@ -2521,7 +2681,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     releaseCurrentUrls();
     state.currentProjectId = ''; state.archName = ''; state.archDefaultName = ''; state.archCreatedAt = 0; state.archUpdatedAt = 0;
     state.projectName = ''; state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true;
-    state.shots = []; state.videos = []; state.productImgs = []; state.busy = false; state.yhBusy = false;
+    state.shots = []; state.videos = []; state.productImgs = []; state.busy = false; state.yhBusy = false; state.texture = null;
     const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
     setV('#projName', ''); setV('#anchorCN', ''); setV('#globalNote', '');
     updateAnchorTag(); renderAll(); setSaveTag('自动存档'); syncProjChrome();
@@ -2562,6 +2722,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       };
     });
     state.productImgs = (rec.products || []).filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob, url: URL.createObjectURL(p.blob) }));
+    state.texture = (rec.texture && Array.isArray(rec.texture.frames) && rec.texture.frames.length)
+      ? { id: rec.texture.id || '', name: rec.texture.name || '质感参考', prompt: rec.texture.prompt || '', duration: rec.texture.duration || 0, frames: rec.texture.frames.filter(f => f && f.blob).map(f => ({ t: f.t || 0, blob: f.blob })) }
+      : null;
     state.busy = false; state.yhBusy = false;
     const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
     setV('#projName', state.projectName); setV('#anchorCN', state.anchorCN); setV('#globalNote', state.globalNote); setV('#sensitivity', state.sensitivity);
@@ -2615,6 +2778,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       checkYihua().then(refreshYhUi);
     } else if (view === 'prod') {
       refreshProdLib().catch(() => { });
+      refreshTexLib().catch(() => { });
     } else if (view === 'work' && prev !== 'work') {
       // 切回操作台时保持滚动位置；无需重绘
     }
@@ -3032,7 +3196,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function renderProdLib() {
     const grid = $('#prodLibGrid'), empty = $('#prodEmpty'); if (!grid) return;
     const n = prods.length;
-    const cnt = $('#prodCount'); if (cnt) cnt.textContent = n + ' 个产品';
+    const cnt = $('#prodCount'); if (cnt) cnt.textContent = n;
     const nav = $('#prodCountNav'); if (nav) nav.textContent = n;
     if (empty) empty.style.display = n ? 'none' : 'flex';
     try { prodCoverUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
@@ -3041,14 +3205,16 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const angs = p.angles || [];
       let cover = '';
       const a0 = angs.find(a => a.blob);
-      if (a0) { try { cover = URL.createObjectURL(a0.blob); prodCoverUrls.push(cover); } catch (e) { cover = ''; } }
-      const chips = angs.slice(0, 6).map(a => `<span>${esc(a.label || '其他')}</span>`).join('') + (angs.length > 6 ? `<span>+${angs.length - 6}</span>` : '');
+      const cb = (p.white && p.white.blob) ? p.white.blob : (a0 ? a0.blob : null);
+      if (cb) { try { cover = URL.createObjectURL(cb); prodCoverUrls.push(cover); } catch (e) { cover = ''; } }
+      const chips = (p.white && p.white.blob ? '<span class="wchip">白底图 ✓</span>' : '') + angs.slice(0, 6).map(a => `<span>${esc(a.label || '其他')}</span>`).join('') + (angs.length > 6 ? `<span>+${angs.length - 6}</span>` : '');
+      const wb = whiteBusy[p.id];
       return `<div class="prod-card" data-prod="${esc(p.id)}">
         <div class="prod-cover">${cover ? `<img src="${esc(cover)}" alt="">` : '无图'}<b>${angs.length} 角度</b></div>
         <div class="prod-info">
           <div>
             <div class="prod-pname" title="${esc(p.name || '未命名产品')}">${esc(p.name || '未命名产品')}</div>
-            <div class="prod-pmeta">更新 ${esc(fmtArchTime(p.updatedAt))}${p.note ? ' · 已填备注' : ''}</div>
+            <div class="prod-pmeta">更新 ${esc(fmtArchTime(p.updatedAt))}${p.note ? ' · 已填备注' : ''}${wb ? ' · ' + esc(wb) : ''}</div>
             <div class="prod-ang-chips">${chips || '<span>还没有角度图</span>'}</div>
           </div>
           <div class="arch-acts">
@@ -3074,10 +3240,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       prodEd = {
         id: p.id, name: p.name || '', note: p.note || '',
         angles: (p.angles || []).filter(a => a.blob).map(a => ({ id: a.id, label: a.label || '其他', name: a.name || '', blob: a.blob })),
+        white: (p.white && p.white.blob) ? p.white : null,
         createdAt: p.createdAt || Date.now(), updatedAt: p.updatedAt || 0
       };
     } else {
-      prodEd = { id: '', name: '', note: '', angles: [], createdAt: Date.now(), updatedAt: 0 };
+      prodEd = { id: '', name: '', note: '', angles: [], white: null, createdAt: Date.now(), updatedAt: 0 };
     }
     const ed = $('#prodEditor'); if (!ed) return;
     const nEl = $('#prodName'), ntEl = $('#prodNote');
@@ -3094,20 +3261,23 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
   function renderProdEditor() {
     if (!prodEd) return;
-    const grid = $('#prodAngGrid'); if (!grid) return;
-    const cnt = $('#prodAngCount'); if (cnt) cnt.textContent = prodEd.angles.length + ' 张';
-    if (!prodEd.angles.length) {
-      grid.innerHTML = `<div class="prod-ed-empty"><b>还没有角度图</b><br>点右上「＋ 上传角度图片」，一次可多选（正面 / 45°侧角 / 侧面 / 背面 / 瓶盖 / 瓶身文字 / 质地…），上传后可在每张图下面选择角度名称。</div>`;
-      return;
+    const grid = $('#prodAngGrid');
+    if (grid) {
+      const cnt = $('#prodAngCount'); if (cnt) cnt.textContent = prodEd.angles.length + ' 张';
+      if (!prodEd.angles.length) {
+        grid.innerHTML = `<div class="prod-ed-empty"><b>还没有角度图</b><br>点右上「＋ 上传角度图片」，一次可多选（正面 / 45°侧角 / 侧面 / 背面 / 瓶盖 / 瓶身文字 / 质地…），上传后可在每张图下面选择角度名称。</div>`;
+      } else {
+        grid.innerHTML = prodEd.angles.map(a => {
+          const labels = PROD_ANGLES.includes(a.label) ? PROD_ANGLES : [a.label, ...PROD_ANGLES];
+          return `<div class="prod-ang" data-aid="${esc(a.id)}">
+            <div class="prod-ang-img"><img src="${esc(prodAngleUrl(a))}" alt="${esc(a.label)}" data-prod-zoom="${esc(a.id)}"><button type="button" data-prod-ang-del="${esc(a.id)}" title="删除这个角度">×</button></div>
+            <select data-prod-ang-label="${esc(a.id)}">${labels.map(l => `<option ${l === a.label ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+            <div class="prod-ang-name" title="${esc(a.name || '')}">${esc(a.name || '')}</div>
+          </div>`;
+        }).join('');
+      }
     }
-    grid.innerHTML = prodEd.angles.map(a => {
-      const labels = PROD_ANGLES.includes(a.label) ? PROD_ANGLES : [a.label, ...PROD_ANGLES];
-      return `<div class="prod-ang" data-aid="${esc(a.id)}">
-        <div class="prod-ang-img"><img src="${esc(prodAngleUrl(a))}" alt="${esc(a.label)}" data-prod-zoom="${esc(a.id)}"><button type="button" data-prod-ang-del="${esc(a.id)}" title="删除这个角度">×</button></div>
-        <select data-prod-ang-label="${esc(a.id)}">${labels.map(l => `<option ${l === a.label ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
-        <div class="prod-ang-name" title="${esc(a.name || '')}">${esc(a.name || '')}</div>
-      </div>`;
-    }).join('');
+    renderProdWhite();
   }
   function prodEdCollect() {
     if (!prodEd) return;
@@ -3125,6 +3295,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const rec = {
       id: prodEd.id, name: prodEd.name || '未命名产品', note: prodEd.note || '',
       angles: prodEd.angles.map(a => ({ id: a.id, label: a.label || '其他', name: a.name || '', blob: a.blob })),
+      white: prodEd.white || null,
       createdAt: prodEd.createdAt || Date.now(), updatedAt: Date.now()
     };
     try {
@@ -3193,6 +3364,15 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const p = prods.find(x => x.id === id); if (!p) return;
     const angs = (p.angles || []).filter(a => a.blob);
     if (!angs.length) { toast('这个产品还没有角度图，先去产品库补图'); return; }
+    const withWhite = !!($('#prodPickWhite') && $('#prodPickWhite').checked);
+    let added = 0;
+    if (withWhite && p.white && p.white.blob) {
+      state.productImgs.push({
+        id: uid(), label: '白底图', url: URL.createObjectURL(p.white.blob), blob: p.white.blob,
+        name: (p.name || '产品') + '_白底图.jpg', fromName: p.name || '', angle: '白底图', _guessed: true
+      });
+      added++;
+    }
     for (const a of angs) {
       const ext = (/\.[A-Za-z0-9]{1,5}$/.exec(a.name || '') || ['', '.jpg'])[1];
       state.productImgs.push({
@@ -3200,6 +3380,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         name: (p.name || '产品') + '_' + (a.label || '角度') + ext,
         fromName: p.name || '', angle: a.label || '', _guessed: true
       });
+      added++;
     }
     if (!anchorCN() && (p.note || '').trim()) {
       state.anchorCN = p.note.trim(); state.anchorAuto = false;
@@ -3210,8 +3391,477 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (curView !== 'work') go('work');
     const s2 = $('#s2');
     if (s2 && s2.scrollIntoView) setTimeout(() => { try { s2.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }, 80);
-    toast(`已提取「${p.name || '未命名产品'}」的 ${angs.length} 张角度图到第 02 步`);
+    toast(`已提取「${p.name || '未命名产品'}」的 ${added} 张参考图到第 02 步${added > angs.length ? '（含白底图）' : ''}`);
     if (state.aiOnline) scheduleAutoGenerate();
+  }
+
+  /* =========================================================
+     产品库 · 白底图：所有产品 → 亦画 banana3 转纯白底电商主图
+     ========================================================= */
+  let whiteBusy = {};       // prodId -> 状态文字（生成中 / 失败）
+  let whiteBatchRunning = false;
+
+  function renderProdWhite() {
+    const body = $('#prodWhiteBody'); if (!body) return;
+    if (!prodEd) { body.innerHTML = ''; return; }
+    const src = $('#prodWhiteSrc');
+    const angles = prodEd.angles || [];
+    if (src) {
+      const cur = src.value || (prodEd.white && prodEd.white.angleId) || '';
+      src.innerHTML = angles.length
+        ? angles.map(a => `<option value="${esc(a.id)}">用「${esc(a.label || '其他')}」转白底</option>`).join('')
+        : '<option value="">还没有角度图</option>';
+      if (cur && angles.some(a => a.id === cur)) src.value = cur;
+      else { const pref = angles.find(a => a.label === '正面') || angles[0]; if (pref) src.value = pref.id; }
+    }
+    const busyTxt = prodEd.id ? (whiteBusy[prodEd.id] || '') : '';
+    const stateEl = $('#prodWhiteState');
+    if (stateEl) {
+      if (busyTxt) { stateEl.className = /失败/.test(busyTxt) ? 'bad' : ''; stateEl.textContent = busyTxt; }
+      else if (prodEd.white && prodEd.white.blob) { stateEl.className = 'ok'; stateEl.textContent = '已有白底图 · ' + fmtArchTime(prodEd.white.createdAt); }
+      else { stateEl.className = ''; stateEl.textContent = '还没有生成'; }
+    }
+    const genBtn = $('#prodWhiteGen');
+    if (genBtn) { genBtn.disabled = !!busyTxt || !angles.length; genBtn.textContent = busyTxt ? '生成中…' : (prodEd.white && prodEd.white.blob ? '重新生成' : '生成白底图'); }
+    if (prodEd.white && prodEd.white.blob) {
+      if (!prodEdUrls['__white__']) { try { prodEdUrls['__white__'] = URL.createObjectURL(prodEd.white.blob); } catch (e) { } }
+      body.innerHTML = `<div class="prod-white-pic">${prodEdUrls['__white__'] ? `<span class="badge">白底图 · ${esc(prodEd.white.angleLabel || '角度')}</span><img src="${esc(prodEdUrls['__white__'])}" alt="白底图" data-prod-white-zoom="1">` : '白底图'}</div>
+        <div class="prod-white-info">
+          <div>纯白底电商主图 · 模型 ${esc((prodEd.white && prodEd.white.model) || YH_IMG_NAME)} · 来源角度「${esc((prodEd.white && prodEd.white.angleLabel) || '角度')}」 · ${esc(fmtArchTime(prodEd.white.createdAt))}</div>
+          <div class="row" style="gap:8px"><button class="pill-btn line" id="prodWhiteDl" style="padding:5px 12px;font-size:11px">下载白底图</button></div>
+          <div class="prod-white-prompt" title="${esc(WHITE_BG_PROMPT)}">${esc(WHITE_BG_PROMPT)}</div>
+        </div>`;
+    } else {
+      body.innerHTML = `<div class="prod-white-pic">${busyTxt ? '白底图生成中…' : '还没有白底图'}</div>
+        <div class="prod-white-info"><div>选一个角度 → 点「生成白底图」：用亦画 ${esc(YH_IMG_NAME)} 把产品单独放到纯白背景（#FFFFFF）正中央，保留外观、颜色、印刷文字与比例，去掉手、道具和背景。也可以点页面右上角「全部转白底图」一次性处理所有还没有白底图的产品（需要亦画已连接）。</div></div>`;
+    }
+  }
+
+  async function generateWhiteForProduct(prodId) {
+    if (!prodId) throw new Error('先保存产品（填名称或传角度图）再生成白底图');
+    if (whiteBusy[prodId] && !/失败/.test(whiteBusy[prodId])) throw new Error('白底图正在生成中');
+    const rec = await prodIdbGet(prodId);
+    if (!rec) throw new Error('产品不存在（可能已被删除）');
+    const angles = (rec.angles || []).filter(a => a && a.blob);
+    if (!angles.length) throw new Error('这个产品还没有角度图，先上传角度图');
+    let srcId = '';
+    if (prodEd && prodEd.id === prodId) { const sel = $('#prodWhiteSrc'); srcId = sel ? sel.value : ''; }
+    if (!srcId) srcId = (rec.white && rec.white.angleId) || '';
+    const ang = angles.find(a => a.id === srcId) || angles.find(a => a.label === '正面') || angles[0];
+    const setBusy = (txt) => {
+      if (txt) whiteBusy[prodId] = txt; else delete whiteBusy[prodId];
+      if (prodEd && prodEd.id === prodId) renderProdWhite();
+      else if (curView === 'prod') renderProdLib();
+    };
+    setBusy('提交中…');
+    try {
+      if (!state.yhOnline && !(await checkYihua(true))) throw new Error('亦画未连接：请先双击 start-yihua-bridge.cmd 并在弹出的窗口登录亦画');
+      const dataUrl = await blobToJpegDataURL(ang.blob, 1024, 0.9);
+      const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'image', prompt: WHITE_BG_PROMPT, images: [dataUrl], aspect: '1:1', resolution: '2k', count: 1, subType: YH_IMG_SUB }) }, 240000);
+      if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
+      const t0 = Date.now();
+      let url = '';
+      for (;;) {
+        await sleep(3500);
+        setBusy('出图中 ' + Math.round((Date.now() - t0) / 1000) + 's…');
+        if (Date.now() - t0 > 12 * 60 * 1000) throw new Error('等待超时，请到亦画任务页确认');
+        let tr;
+        try { tr = await yhFetch('/task?id=' + encodeURIComponent(r.recordId), {}, 30000); } catch (e) { continue; }
+        if (!tr || !tr.ok) throw new Error((tr && tr.error) || '查询任务失败');
+        if (tr.done) { if (tr.results && tr.results.length) { url = String(tr.results[0]); break; } throw new Error((tr.errors && tr.errors.join('；')) || '生成失败（未返回结果）'); }
+      }
+      setBusy('下载白底图中…');
+      const pr = await fetch(YH_BRIDGE + '/proxy?url=' + encodeURIComponent(url));
+      if (!pr.ok) throw new Error('下载结果失败 HTTP ' + pr.status);
+      const blob = await pr.blob();
+      if (!blob || blob.size < 800) throw new Error('结果文件为空');
+      const fresh = (await prodIdbGet(prodId)) || rec;
+      fresh.white = { blob, prompt: WHITE_BG_PROMPT, angleId: ang.id, angleLabel: ang.label || '角度', srcName: ang.name || '', model: YH_IMG_NAME, createdAt: Date.now() };
+      fresh.updatedAt = Date.now();
+      await prodIdbPut(fresh);
+      delete whiteBusy[prodId];
+      if (prodEd && prodEd.id === prodId) {
+        prodEd.white = fresh.white;
+        if (prodEdUrls['__white__']) { try { URL.revokeObjectURL(prodEdUrls['__white__']); } catch (e) { } delete prodEdUrls['__white__']; }
+        renderProdWhite();
+      }
+      await refreshProdLib().catch(() => { });
+      return true;
+    } catch (e) {
+      const msg = String((e && e.message) || e);
+      setBusy('失败：' + msg);
+      throw new Error(msg);
+    }
+  }
+  async function genWhiteClick() {
+    if (!prodEd) return;
+    prodEdCollect();
+    if (!prodEd.id) await persistProdEd(false);
+    if (!prodEd.id) { toast('先填写产品名称或上传角度图'); return; }
+    if (whiteBusy[prodEd.id] && !/失败/.test(whiteBusy[prodEd.id])) { toast('白底图正在生成中…'); return; }
+    toast('已提交亦画转白底图，一般 30 秒~2 分钟…');
+    try { await generateWhiteForProduct(prodEd.id); toast('白底图已生成并保存到该产品'); }
+    catch (e) { toast('白底图生成失败：' + ((e && e.message) || e)); }
+  }
+  async function genWhiteAll() {
+    if (whiteBatchRunning) { toast('白底图批量生成中，请稍候'); return; }
+    await refreshProdLib().catch(() => { });
+    if (!prods.length) { toast('产品库还是空的，先录入产品'); return; }
+    const todo = prods.filter(p => !(p.white && p.white.blob));
+    if (!todo.length) { toast(`全部 ${prods.length} 个产品都已有白底图；要重做可进入产品点「重新生成」`); return; }
+    if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+    whiteBatchRunning = true;
+    const st = $('#prodWhiteBatch'), btn = $('#prodWhiteAll'); if (btn) btn.disabled = true;
+    let okN = 0, failN = 0; const fails = [];
+    try {
+      for (let i = 0; i < todo.length; i++) {
+        const p = todo[i];
+        if (st) { st.style.display = 'inline-flex'; st.textContent = `白底图 ${i + 1}/${todo.length}：${p.name || '未命名产品'}`; }
+        try { await generateWhiteForProduct(p.id); okN++; }
+        catch (e) { failN++; fails.push((p.name || '未命名产品') + '：' + ((e && e.message) || e)); }
+      }
+      if (st) { st.style.display = 'inline-flex'; st.textContent = `白底图完成：新增 ${okN} 张${failN ? ` · 失败 ${failN} 个` : ''}`; setTimeout(() => { if (st && !whiteBatchRunning) st.style.display = 'none'; }, 7000); }
+      toast(`全部转白底图完成：新增 ${okN} 张${failN ? `，失败 ${failN} 个（${fails[0]}）` : ''}`);
+    } finally {
+      whiteBatchRunning = false; if (btn) btn.disabled = false;
+      await refreshProdLib().catch(() => { });
+    }
+  }
+  async function downloadProdWhite() {
+    if (!prodEd || !prodEd.white || !prodEd.white.blob) { toast('还没有白底图'); return; }
+    try {
+      const nm = `${(prodEd.name || '产品').replace(/[\\/:*?"<>|\s]+/g, '_')}_白底图_${(prodEd.white.angleLabel || '角度').replace(/[\\/:*?"<>|\s]+/g, '_')}.jpg`;
+      const r = await saveBlob(prodEd.white.blob, nm, 'jpg');
+      toastSaved(r, '白底图');
+    } catch (e) { toast('下载失败：' + ((e && e.message) || e)); }
+  }
+
+  /* =========================================================
+     产品库 · 质感参考库：质感视频 → 抽帧（视频参考）+ Gemini 质感提示词（存档）
+     操作台第 03 步「从质感库选择」后：提示词生成带参考帧与质感提示词；生视频自动附上质感提示词
+     ========================================================= */
+  let textures = [], texCoverUrls = [], texFrameUrls = [], texPickUrls = [], texBarUrls = [], texEd = null, texEdVideoUrl = '';
+  let prodTab = 'prod';
+
+  function switchProdTab(tab) {
+    prodTab = tab === 'tex' ? 'tex' : 'prod';
+    $$('#prodTabs button').forEach(b => b.classList.toggle('on', b.dataset.ptab === prodTab));
+    const pp = $('#prodPane'), tp = $('#texPane');
+    if (pp) pp.style.display = prodTab === 'prod' ? '' : 'none';
+    if (tp) tp.style.display = prodTab === 'tex' ? '' : 'none';
+    const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
+    show('#prodNew', prodTab === 'prod'); show('#prodWhiteAll', prodTab === 'prod');
+    show('#texNew', prodTab === 'tex');
+    if (prodTab === 'tex') refreshTexLib().catch(() => { });
+  }
+  async function refreshTexLib() {
+    let all = [];
+    try { all = await texIdbAll(); } catch (e) { all = []; }
+    textures = all.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    renderTexLib();
+  }
+  function renderTexLib() {
+    const grid = $('#texGrid'), empty = $('#texEmpty'); if (!grid) return;
+    const n = textures.length;
+    const cnt = $('#texCount'); if (cnt) cnt.textContent = n;
+    if (empty) empty.style.display = n ? 'none' : 'flex';
+    try { texCoverUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    texCoverUrls = [];
+    grid.innerHTML = textures.map(t => {
+      let cover = '';
+      const f0 = (t.frames || []).find(f => f && f.blob);
+      if (f0) { try { cover = URL.createObjectURL(f0.blob); texCoverUrls.push(cover); } catch (e) { cover = ''; } }
+      const hasPrompt = !!(t.prompt || '').trim();
+      const meta = [`${(t.frames || []).length} 帧`, t.duration ? fmtSec(t.duration) + 's' : '', '更新 ' + fmtArchTime(t.updatedAt)].filter(Boolean).join(' · ');
+      return `<div class="prod-card tex-card" data-tex="${esc(t.id)}">
+        <div class="prod-cover">${cover ? `<img src="${esc(cover)}" alt="">` : '无帧'}<b>${(t.frames || []).length} 帧</b></div>
+        <div class="prod-info">
+          <div>
+            <div class="prod-pname" title="${esc(t.name || '质感参考')}">${esc(t.name || '质感参考')}</div>
+            <div class="prod-pmeta">${esc(meta)}</div>
+            <div class="prod-ang-chips">${hasPrompt ? '<span class="wchip">✓ 质感提示词已存档</span>' : '<span>待生成质感提示词</span>'}</div>
+          </div>
+          <div class="arch-acts">
+            <button class="pill-btn ink" data-tex-edit="${esc(t.id)}">编辑</button>
+            <button class="pill-btn line" data-tex-use="${esc(t.id)}">设为操作台参考</button>
+            <button class="tlink arch-del" data-tex-del="${esc(t.id)}">删除</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  async function extractVideoFrames(file, n, maxSide) {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'auto'; video.muted = true; video.playsInline = true; video.src = url;
+    try {
+      await waitEvent(video, 'loadeddata', 20000);
+      const w = video.videoWidth, h = video.videoHeight, dur = video.duration;
+      if (!w || !h) throw new Error('无法读取视频画面（编码可能不受支持）');
+      if (!isFinite(dur) || dur <= 0) throw new Error('无法读取视频时长');
+      const count = Math.max(2, n || 6);
+      const frames = [];
+      for (let i = 0; i < count; i++) {
+        const t = Math.min(dur - 0.05, Math.max(0, dur * (0.04 + (0.92 * i) / (count - 1))));
+        await seekTo(video, t);
+        const s = Math.min(1, (maxSide || 720) / Math.max(w, h));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+        const blob = await canvasToBlob(c, 'image/jpeg', 0.85);
+        frames.push({ t: Math.round(t * 100) / 100, blob });
+        await sleep(0);
+      }
+      return { frames, w, h, duration: dur };
+    } finally {
+      try { video.removeAttribute('src'); video.load(); } catch (e) { }
+      try { URL.revokeObjectURL(url); } catch (e) { }
+    }
+  }
+  function texMsg(text, cls) { const m = $('#texMsg'); if (!m) return; m.textContent = text || ''; m.className = 'ai-result' + (cls ? ' ' + cls : ''); }
+  function texReleaseUrls() {
+    try { texFrameUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    texFrameUrls = [];
+    if (texEdVideoUrl) { try { URL.revokeObjectURL(texEdVideoUrl); } catch (e) { } texEdVideoUrl = ''; }
+  }
+  async function addTextureVideo(files) {
+    const list = Array.from(files || []).filter(f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name));
+    if (!list.length) { toast('没有可用的视频文件'); return; }
+    for (const f of list) await createTextureFromVideo(f);
+  }
+  async function createTextureFromVideo(file) {
+    toast('正在读取质感视频并抽帧…');
+    let info;
+    try { info = await extractVideoFrames(file, 6, 720); }
+    catch (e) { toast('质感视频处理失败：' + ((e && e.message) || e)); return; }
+    const base = String(file.name || '质感视频').replace(/\.[^.]+$/, '').slice(0, 24) || '质感参考';
+    const rec = {
+      id: 'tx' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: '质感 · ' + base, nameAuto: true, prompt: '', promptAuto: false,
+      srcName: file.name || '', duration: info.duration || 0, w: info.w || 0, h: info.h || 0,
+      frames: info.frames, video: (file.size <= 80 * 1024 * 1024 ? file : null),
+      createdAt: Date.now(), updatedAt: Date.now()
+    };
+    try { await texIdbPut(rec); } catch (e) { toast('质感参考保存失败：' + ((e && e.message) || e)); return; }
+    await refreshTexLib().catch(() => { });
+    switchProdTab('tex');
+    openTexEditor(rec.id);
+    toast('已抽取 ' + rec.frames.length + ' 帧参考；正在用 Gemini 写质感提示词…');
+    if (state.ai.key) {
+      try {
+        await genTexPrompt(rec, { silentToast: true });
+        toast('质感提示词已生成并存档：' + ((texEd && texEd.name) || rec.name));
+      } catch (e) {
+        texMsg('自动生成质感提示词失败：' + ((e && e.message) || e) + '。可点「AI 生成 / 重写质感提示词」重试，或直接手写后保存。', 'bad');
+      }
+    } else {
+      texMsg('还没有配置 Gemini API Key（左下「设置」）：可先手写质感提示词并保存，配置好后再点「AI 生成 / 重写质感提示词」。', '');
+    }
+  }
+  function openTexEditor(id) {
+    const t = textures.find(x => x.id === id);
+    if (!t) { toast('质感参考不存在（可能已被删除）'); return; }
+    texReleaseUrls();
+    texEd = {
+      id: t.id, name: t.name || '', prompt: t.prompt || '', duration: t.duration || 0,
+      frames: (t.frames || []).filter(f => f && f.blob).map(f => ({ t: f.t || 0, blob: f.blob })),
+      video: t.video || null, srcName: t.srcName || ''
+    };
+    const ed = $('#texEditor'); if (!ed) return;
+    const nEl = $('#texName'), pEl = $('#texPrompt');
+    if (nEl) nEl.value = texEd.name;
+    if (pEl) pEl.value = texEd.prompt;
+    const tv = $('#texVideo'), tg = $('#texVideoToggle');
+    if (tv) { tv.style.display = 'none'; if (texEd.video) { texEdVideoUrl = URL.createObjectURL(texEd.video); tv.src = texEdVideoUrl; } else tv.removeAttribute('src'); }
+    if (tg) { tg.style.display = texEd.video ? '' : 'none'; tg.textContent = '看原视频'; }
+    texMsg('', '');
+    renderTexEditor();
+    ed.classList.add('on'); ed.setAttribute('aria-hidden', 'false');
+  }
+  function closeTexEditor() {
+    const ed = $('#texEditor'); if (ed) { ed.classList.remove('on'); ed.setAttribute('aria-hidden', 'true'); }
+    const tv = $('#texVideo'); if (tv) { try { tv.pause(); } catch (e) { } tv.removeAttribute('src'); try { tv.load(); } catch (e) { } tv.style.display = 'none'; }
+    texEd = null; texReleaseUrls(); texMsg('', '');
+  }
+  function renderTexEditor() {
+    if (!texEd) return;
+    const grid = $('#texFrameGrid'); const cnt = $('#texFrameCount');
+    if (cnt) cnt.textContent = texEd.frames.length + ' 帧';
+    if (!grid) return;
+    if (!texEd.frames.length) { grid.innerHTML = `<div class="prod-ed-empty">这条质感参考还没有参考帧，点上方「重新抽帧」。</div>`; return; }
+    grid.innerHTML = texEd.frames.map((f, i) => {
+      let u = ''; try { u = URL.createObjectURL(f.blob); texFrameUrls.push(u); } catch (e) { }
+      return `<div class="prod-ang"><div class="prod-ang-img"><img src="${esc(u)}" alt="参考帧 ${i + 1}" data-tex-frame-zoom="${esc(u)}"></div><div class="prod-ang-name">第 ${i + 1} 帧 · ${fmtSec(f.t)}s</div></div>`;
+    }).join('');
+  }
+  function texCollect() {
+    if (!texEd) return;
+    const n = $('#texName'), p = $('#texPrompt');
+    if (n) texEd.name = n.value.trim();
+    if (p) texEd.prompt = p.value;
+  }
+  async function persistTexEd(showErr) {
+    if (!texEd) return;
+    texCollect();
+    const old = await texIdbGet(texEd.id).catch(() => null);
+    if (!old) { if (showErr) toast('质感参考不存在（可能已被删除）'); return; }
+    const rec = Object.assign({}, old, {
+      name: texEd.name || old.name || '质感参考', prompt: texEd.prompt || '',
+      frames: texEd.frames.map(f => ({ t: f.t || 0, blob: f.blob })), duration: texEd.duration || old.duration || 0,
+      updatedAt: Date.now()
+    });
+    if (rec.name !== old.name) rec.nameAuto = false;
+    if (!rec.prompt) rec.promptAuto = false;
+    try { await texIdbPut(rec); if (texEd) texEd.name = rec.name; } catch (e) { if (showErr) toast('保存失败：' + ((e && e.message) || e)); }
+    await refreshTexLib().catch(() => { });
+  }
+  const persistTexSoon = debounce(() => { persistTexEd(false); }, 700);
+  async function saveTexClick() {
+    if (!texEd) return;
+    texCollect();
+    await persistTexEd(true);
+    toast('已保存质感参考：' + ((texEd && texEd.name) || '质感参考'));
+  }
+  async function genTexPrompt(rec, opts) {
+    opts = opts || {};
+    const frames = (rec.frames || []).filter(f => f && f.blob).slice(0, 6);
+    if (!frames.length) throw new Error('没有参考帧，无法生成');
+    if (!state.ai.key) throw new Error('还没有配置 Gemini API Key：请点左下「设置」填写后再试，或直接手写质感提示词');
+    const txt = `请分析这 ${frames.length} 张来自同一段质感视频（来源：${rec.srcName || '质感视频'}，时长 ${fmtSec(rec.duration || 0)} 秒）的连续帧，取帧秒数：${frames.map(f => fmtSec(f.t || 0) + 's').join('、')}。写出这段视频的质感名称与质感提示词。`;
+    const content = [{ type: 'text', text: txt }];
+    for (const f of frames) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(f.blob, 720, 0.84) } });
+    const text = await chatCompletion([{ role: 'system', content: SYS_TEX }, { role: 'user', content }]);
+    const obj = parseJsonLoose(text);
+    if (!obj || !obj.prompt) throw new Error('Gemini 返回无法解析为质感提示词');
+    const fresh = (await texIdbGet(rec.id).catch(() => null)) || rec;
+    const prompt = String(obj.prompt).trim();
+    const nm = String(obj.name || '').trim();
+    fresh.prompt = prompt; fresh.promptAuto = true;
+    if (nm && (!fresh.name || fresh.nameAuto || /^质感\s*·/.test(fresh.name))) { fresh.name = nm; fresh.nameAuto = true; }
+    fresh.updatedAt = Date.now();
+    await texIdbPut(fresh);
+    await refreshTexLib().catch(() => { });
+    if (texEd && texEd.id === fresh.id) {
+      texEd.name = fresh.name || texEd.name; texEd.prompt = prompt;
+      const nEl = $('#texName'), pEl = $('#texPrompt');
+      if (nEl) nEl.value = texEd.name;
+      if (pEl) pEl.value = prompt;
+    }
+    if (!opts.silentToast) toast('质感提示词已生成并存档');
+    return fresh;
+  }
+  async function texGenClick() {
+    if (!texEd) return;
+    texCollect();
+    await persistTexEd(false);
+    const btn = $('#texGen'); if (btn) btn.disabled = true;
+    texMsg('Gemini 正在看参考帧写质感提示词…', '');
+    try {
+      const rec = (await texIdbGet(texEd.id)) || Object.assign({}, texEd);
+      await genTexPrompt(Object.assign({}, rec, { name: texEd.name, srcName: rec.srcName || '' }), { silentToast: true });
+      texMsg('质感提示词已生成并保存。', 'ok');
+    } catch (e) { texMsg('生成失败：' + ((e && e.message) || e), 'bad'); }
+    finally { if (btn) btn.disabled = false; }
+  }
+  async function texReextractClick() {
+    if (!texEd) return;
+    if (!texEd.video) { toast('没有保存原视频文件，无法重新抽帧；可重新上传质感视频'); return; }
+    texMsg('正在重新抽帧…', '');
+    try {
+      const info = await extractVideoFrames(texEd.video, 6, 720);
+      texEd.frames = info.frames; texEd.duration = info.duration || texEd.duration;
+      try { texFrameUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { } texFrameUrls = [];
+      renderTexEditor();
+      await persistTexEd(true);
+      texMsg('已重新抽取 ' + info.frames.length + ' 帧并保存。', 'ok');
+    } catch (e) { texMsg('重新抽帧失败：' + ((e && e.message) || e), 'bad'); }
+  }
+  async function deleteTexById(id) {
+    const t = textures.find(x => x.id === id); if (!t) return;
+    if (!window.confirm('确定删除质感参考「' + (t.name || '质感参考') + '」吗？\n会删除它的参考帧与质感提示词存档，删除后不可恢复（已选到操作台的会保留到当前存档里）。')) return;
+    try { await texIdbDel(id); } catch (e) { toast('删除失败：' + ((e && e.message) || e)); return; }
+    if (texEd && texEd.id === id) closeTexEditor();
+    await refreshTexLib().catch(() => { });
+    toast('已删除质感参考：' + (t.name || '质感参考'));
+  }
+  async function useTexInWork(id) {
+    const it = await texIdbGet(id);
+    if (!it) { toast('质感参考不存在'); return; }
+    if (!(it.frames || []).some(f => f && f.blob)) { toast('这条质感参考没有参考帧'); return; }
+    adoptTexture(it);
+    if (texEd) { texCollect(); await persistTexEd(false); closeTexEditor(); }
+    scheduleArchive();
+    if (curView !== 'work') go('work');
+    toast(`已选为操作台质感参考「${it.name || '质感参考'}」：第 03 步生成提示词会带上参考帧，生视频会自动附上质感提示词`);
+  }
+
+  /* ---------- 操作台 · 质感参考条 + 选用弹窗 ---------- */
+  function renderTexBar() {
+    const bar = $('#texBar'); if (!bar) return;
+    try { texBarUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    texBarUrls = [];
+    const tex = state.texture;
+    if (!tex) {
+      bar.innerHTML = `<span class="texbar-lab">质感参考</span><span class="texbar-empty">未选择 · 可选：从质感库选一条质感参考——写提示词时会把「质感提示词 + 视频参考帧」一起交给 Gemini，生视频时自动把质感提示词附在视频提示词后面。</span><button class="tlink" id="btnPickTex">从质感库选择</button>`;
+      return;
+    }
+    const frames = (tex.frames || []).filter(f => f && f.blob).slice(0, 4);
+    const thumbs = frames.map((f, i) => {
+      let u = ''; try { u = URL.createObjectURL(f.blob); texBarUrls.push(u); } catch (e) { }
+      return u ? `<img src="${esc(u)}" alt="质感参考帧 ${i + 1}" title="质感参考帧 ${i + 1} · ${fmtSec(f.t)}s（点击放大）" data-texbar-zoom="1" data-url="${esc(u)}" data-t="${esc(fmtSec(f.t))}">` : '';
+    }).join('');
+    const tp = (tex.prompt || '').trim();
+    bar.innerHTML = `<span class="texbar-lab">质感参考</span>
+      <div class="texbar-thumbs">${thumbs}</div>
+      <span class="texbar-name" title="${esc(tex.name || '质感参考')}">${esc(tex.name || '质感参考')}</span>
+      <span class="texbar-prompt" title="${esc(tp || '暂无质感提示词')}">${tp ? esc(tp) : '（还没有质感提示词，可到 04 产品库补写；生视频时仍会带上参考帧）'}</span>
+      <button class="tlink" id="btnPickTex">更换</button>
+      <button class="tlink" id="btnClearTex" title="取消这个质感参考">移除</button>`;
+  }
+  function adoptTexture(it) {
+    if (!it) { state.texture = null; renderTexBar(); return; }
+    const frames = (it.frames || []).filter(f => f && f.blob).map(f => ({ t: f.t || 0, blob: f.blob }));
+    state.texture = { id: it.id || '', name: it.name || '质感参考', prompt: it.prompt || '', duration: it.duration || 0, frames };
+    renderTexBar();
+  }
+  function clearTexture() { state.texture = null; renderTexBar(); scheduleArchive(); toast('已移除质感参考'); }
+  async function pickTexture(id) {
+    const it = await texIdbGet(id);
+    if (!it) { toast('质感参考不存在（可能已被删除）'); return; }
+    if (!(it.frames || []).some(f => f && f.blob)) { toast('这条质感参考没有参考帧，请到 04 产品库重新抽帧'); return; }
+    adoptTexture(it);
+    closeTexPick();
+    if (curView !== 'work') go('work');
+    scheduleArchive();
+    toast(`已选用质感参考「${it.name || '质感参考'}」${(it.prompt || '').trim() ? '' : '（还没有质感提示词，可到 04 产品库补写）'}`);
+  }
+  function renderTexPickList() {
+    const box = $('#texPickList'), empty = $('#texPickEmpty'); if (!box) return;
+    try { texPickUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    texPickUrls = [];
+    if (!textures.length) { box.innerHTML = ''; if (empty) empty.style.display = 'block'; return; }
+    if (empty) empty.style.display = 'none';
+    const selId = state.texture ? state.texture.id : '';
+    box.innerHTML = textures.map(t => {
+      const frames = (t.frames || []).filter(f => f && f.blob).slice(0, 4);
+      const th = frames.map(f => { let u = ''; try { u = URL.createObjectURL(f.blob); texPickUrls.push(u); } catch (e) { } return u ? `<img src="${esc(u)}" alt="">` : ''; }).join('');
+      const pr = (t.prompt || '').trim();
+      const isSel = t.id === selId;
+      return `<button type="button" class="prod-pick-item" data-pick-tex="${esc(t.id)}">
+        <span class="tex-pick-frames">${th}</span>
+        <div><b>${esc(t.name || '质感参考')}${isSel ? ' · 当前已选' : ''}</b><span>${(t.frames || []).length} 帧 · ${pr ? esc(pr.slice(0, 48)) + '…' : '（待生成质感提示词）'}</span></div>
+        <em>${isSel ? '重新选用' : '选用 →'}</em>
+      </button>`;
+    }).join('');
+  }
+  async function openTexPick() {
+    await refreshTexLib().catch(() => { });
+    renderTexPickList();
+    const m = $('#texPickModal'); if (m) m.classList.add('on');
+  }
+  function closeTexPick() {
+    const m = $('#texPickModal'); if (m) m.classList.remove('on');
+    try { texPickUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    texPickUrls = [];
   }
 
   /* =========================================================
@@ -3739,6 +4389,66 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const prodPickClose = $('#prodPickClose'); if (prodPickClose) prodPickClose.addEventListener('click', closeProdPick);
     const prodPickGo = $('#prodPickGo'); if (prodPickGo) prodPickGo.addEventListener('click', () => { closeProdPick(); go('prod'); setTimeout(() => openProdEditor(null), 120); });
     const prodPickModal = $('#prodPickModal'); if (prodPickModal) prodPickModal.addEventListener('click', e => { if (e.target.id === 'prodPickModal') closeProdPick(); });
+    // 产品库：标签页（产品 / 质感参考）、白底图批量、质感视频上传、质感参考灰
+    const prodTabsEl = $('#prodTabs');
+    if (prodTabsEl) prodTabsEl.addEventListener('click', e => { const b = e.target.closest('[data-ptab]'); if (b) switchProdTab(b.dataset.ptab); });
+    const prodWhiteAllEl = $('#prodWhiteAll'); if (prodWhiteAllEl) prodWhiteAllEl.addEventListener('click', genWhiteAll);
+    const prodWhiteGenEl = $('#prodWhiteGen'); if (prodWhiteGenEl) prodWhiteGenEl.addEventListener('click', genWhiteClick);
+    const prodWhiteBodyEl = $('#prodWhiteBody');
+    if (prodWhiteBodyEl) prodWhiteBodyEl.addEventListener('click', e => {
+      if (!prodEd) return;
+      if (e.target.closest('#prodWhiteDl')) { downloadProdWhite(); return; }
+      const z = e.target.closest('img[data-prod-white-zoom]');
+      if (z) { openLightbox(prodEdUrls['__white__'] || z.src, (prodEd.name || '产品') + ' · 白底图', '来源角度：' + ((prodEd.white && prodEd.white.angleLabel) || '角度') + ' · 模型 ' + ((prodEd.white && prodEd.white.model) || YH_IMG_NAME), WHITE_BG_PROMPT); }
+    });
+    const texNewEl = $('#texNew');
+    const texFileEl = $('#texFile');
+    if (texNewEl && texFileEl) texNewEl.addEventListener('click', () => texFileEl.click());
+    if (texFileEl) texFileEl.addEventListener('change', e => { const fs = e.target.files; const arr = fs ? Array.from(fs) : []; e.target.value = ''; if (arr.length) addTextureVideo(arr); });
+    const texGridEl = $('#texGrid');
+    if (texGridEl) texGridEl.addEventListener('click', e => {
+      const del = e.target.closest('[data-tex-del]');
+      if (del) { e.stopPropagation(); deleteTexById(del.dataset.texDel); return; }
+      const use = e.target.closest('[data-tex-use]');
+      if (use) { useTexInWork(use.dataset.texUse); return; }
+      const ed = e.target.closest('[data-tex-edit]');
+      if (ed) { openTexEditor(ed.dataset.texEdit); return; }
+      const card = e.target.closest('.tex-card');
+      if (card && card.dataset.tex) openTexEditor(card.dataset.tex);
+    });
+    const texEdBackEl = $('#texEdBack'); if (texEdBackEl) texEdBackEl.addEventListener('click', async () => { if (texEd) { texCollect(); await persistTexEd(false); } closeTexEditor(); });
+    const texNameEl = $('#texName'); if (texNameEl) texNameEl.addEventListener('input', () => { if (texEd) { texEd.name = texNameEl.value.trim(); persistTexSoon(); } });
+    const texPromptEl = $('#texPrompt'); if (texPromptEl) texPromptEl.addEventListener('input', () => { if (texEd) { texEd.prompt = texPromptEl.value; persistTexSoon(); } });
+    const texGenEl = $('#texGen'); if (texGenEl) texGenEl.addEventListener('click', texGenClick);
+    const texSaveEl = $('#texSave'); if (texSaveEl) texSaveEl.addEventListener('click', saveTexClick);
+    const texUseEl = $('#texUse'); if (texUseEl) texUseEl.addEventListener('click', () => { if (texEd) useTexInWork(texEd.id); });
+    const texDeleteEl = $('#texDelete'); if (texDeleteEl) texDeleteEl.addEventListener('click', () => { if (texEd) deleteTexById(texEd.id); });
+    const texReextractEl = $('#texReextract'); if (texReextractEl) texReextractEl.addEventListener('click', texReextractClick);
+    const texVideoToggleEl = $('#texVideoToggle');
+    if (texVideoToggleEl) texVideoToggleEl.addEventListener('click', () => {
+      const tv = $('#texVideo'); if (!tv || !texEd || !texEd.video) return;
+      if (tv.style.display === 'none') { tv.style.display = 'block'; tv.play().catch(() => { }); texVideoToggleEl.textContent = '收起原视频'; }
+      else { try { tv.pause(); } catch (e) { } tv.style.display = 'none'; texVideoToggleEl.textContent = '看原视频'; }
+    });
+    const texFrameGridEl = $('#texFrameGrid');
+    if (texFrameGridEl) texFrameGridEl.addEventListener('click', e => {
+      const z = e.target.closest('img[data-tex-frame-zoom]'); if (!z || !texEd) return;
+      const idx = Array.from(texFrameGridEl.querySelectorAll('img[data-tex-frame-zoom]')).indexOf(z);
+      const f = texEd.frames[idx];
+      openLightbox(z.dataset.texFrameZoom, (texEd.name || '质感参考') + ' · 第 ' + (idx + 1) + ' 帧', f ? fmtSec(f.t) + 's（视频参考帧）' : '', '质感参考帧 · 会一起交给 Gemini 写提示词');
+    });
+    const texBarEl = $('#texBar');
+    if (texBarEl) texBarEl.addEventListener('click', e => {
+      if (e.target.closest('#btnPickTex')) { openTexPick(); return; }
+      if (e.target.closest('#btnClearTex')) { clearTexture(); return; }
+      const z = e.target.closest('img[data-texbar-zoom]');
+      if (z) { openLightbox(z.dataset.url, '质感参考 · ' + ((state.texture && state.texture.name) || ''), '视频参考帧 · ' + (z.dataset.t || '') + 's', '用于生视频的质感参考帧'); }
+    });
+    const texPickListEl = $('#texPickList');
+    if (texPickListEl) texPickListEl.addEventListener('click', e => { const b = e.target.closest('[data-pick-tex]'); if (b) pickTexture(b.dataset.pickTex); });
+    const texPickCloseEl = $('#texPickClose'); if (texPickCloseEl) texPickCloseEl.addEventListener('click', closeTexPick);
+    const texPickGoEl = $('#texPickGo'); if (texPickGoEl) texPickGoEl.addEventListener('click', () => { closeTexPick(); if (curView !== 'prod') go('prod'); switchProdTab('tex'); setTimeout(() => { const f = $('#texFile'); if (f) f.click(); }, 160); });
+    const texPickModalEl = $('#texPickModal'); if (texPickModalEl) texPickModalEl.addEventListener('click', e => { if (e.target.id === 'texPickModal') closeTexPick(); });
 
     // 成片大窗播放
     const vCloseEl = $('#vClose'); if (vCloseEl) vCloseEl.addEventListener('click', closeVideoModal);
@@ -3754,6 +4464,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       if (vm && vm.classList.contains('on')) { closeVideoModal(); return; }
       const ld = $('#libDetail');
       if (ld && ld.classList.contains('on')) { closeLibDetail(); return; }
+      const te = $('#texEditor');
+      if (te && te.classList.contains('on')) { if (texEd) { texCollect(); persistTexEd(false).catch(() => { }); } closeTexEditor(); return; }
+      const tpm = $('#texPickModal');
+      if (tpm && tpm.classList.contains('on')) { closeTexPick(); return; }
       const pe = $('#prodEditor');
       if (pe && pe.classList.contains('on')) { if (prodEd) { prodEdCollect(); persistProdEd(false).catch(() => { }); } closeProdEditor(); return; }
       const pm = $('#prodPickModal');
@@ -3790,6 +4504,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     checkYihua();
     refreshLib(true);
     refreshProdLib().catch(() => { });
+    refreshTexLib().catch(() => { });
+    switchProdTab('prod');
     refreshHome().catch(() => { });
     // 入口：默认停在 01 读档（选择项目）；刷新后不会把用户丢在一个还没打开存档的空操作台
     go('arch');
