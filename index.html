@@ -278,6 +278,67 @@ select.inp.slim{padding:4px 10px;border-radius:999px;font-size:11px;width:auto}
 html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+.ai-fixed{font-size:12px;color:var(--ink);padding:8px 12px;border-radius:10px;background:var(--fill);border:1px solid var(--line2);line-height:1.5}
+.yh-fixed{font-size:12px;color:var(--ink);padding:8px 12px;border-radius:10px;background:var(--fill);border:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#btnLib b{font-weight:600;color:var(--blue);margin-left:2px}
+
+/* ---------- 成片库页面 ---------- */
+.libpage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.libpage.on{opacity:1;pointer-events:auto}
+.lib-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:var(--glass);border-bottom:1px solid var(--line2);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.lib-brand{display:flex;align-items:center;gap:16px;min-width:0}
+.lib-back{flex:none;font-size:12px}
+.lib-title{display:flex;align-items:baseline;gap:12px;min-width:0;white-space:nowrap;overflow:hidden}
+.lib-title b{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.lib-title span{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.lib-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lib-banner{flex:none;margin:14px 28px 0;padding:10px 14px;border-radius:12px;background:rgba(255,159,10,.12);color:var(--warn);font-size:12px;line-height:1.6}
+.lib-banner.bad{background:rgba(215,0,21,.08);color:var(--danger)}
+.lib-scroll{flex:1;min-height:0;overflow-y:auto;padding:20px 28px 36px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px;max-width:1440px;margin:0 auto}
+.lib-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease}
+.lib-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.lib-thumb{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer;overflow:hidden}
+.lib-thumb video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.lib-badge{position:absolute;left:10px;top:10px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
+.lib-badge.busy{background:var(--blue)}
+.lib-info{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px}
+.lib-fn{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.4;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-meta{font-size:10.5px;color:var(--faint);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-meta.bad{color:var(--danger);white-space:normal}
+.lib-actions{display:flex;align-items:center;gap:10px;margin-top:4px}
+.lib-actions .yh-mini{font-size:11px}
+.lib-empty{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:90px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.lib-empty .big{font-size:30px;color:var(--faint)}
+.lib-empty b{font-size:15px;color:var(--ink);font-weight:600}
+.lib-detail{position:absolute;inset:0;z-index:6;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s ease;display:flex;flex-direction:column}
+.lib-detail.on{opacity:1;pointer-events:auto}
+.lib-detail-card{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 28px 22px;max-width:1280px;width:100%;margin:0 auto}
+.lib-d-head{flex:none;display:flex;align-items:center;gap:12px;padding-bottom:12px}
+.lib-d-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(240px,350px) minmax(0,1fr);gap:24px;align-items:start}
+.lib-d-video{background:#000;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-height:calc(100vh - 110px)}
+.lib-d-video video{width:100%;max-height:calc(100vh - 110px);aspect-ratio:9/16;object-fit:contain;display:block;background:#000}
+.lib-d-form{min-height:0;overflow-y:auto;padding-right:4px;display:flex;flex-direction:column;gap:12px}
+.lib-d-form .field{margin:0}
+.lib-d-form textarea.inp{line-height:1.75;font-size:12px;min-height:170px;background:var(--card)}
+.lib-rename{display:flex;gap:8px;align-items:center}
+.lib-rename .inp{flex:1;min-width:0;background:var(--card)}
+.lib-rename .pill-btn{flex:none;padding:8px 14px}
+.lib-d-meta{font-size:11px;line-height:1.7;color:var(--muted);padding:10px 12px;border-radius:12px;background:var(--fill)}
+.lib-d-meta code{font-family:var(--mono);font-size:10.5px;color:var(--ink)}
+.lib-d-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px}
+.lib-del{color:var(--danger)!important;font-size:12px}
+@media (max-width:820px){
+  .lib-top{padding:12px 14px;flex-wrap:wrap}
+  .lib-title span{display:none}
+  .lib-scroll{padding:14px}
+  .lib-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .lib-detail-card{padding:12px 14px 18px}
+  .lib-d-body{grid-template-columns:1fr;overflow-y:auto}
+  .lib-d-video{max-height:52vh}
+  .lib-d-video video{max-height:52vh;width:auto;margin:0 auto}
+}
+
 /* ---------- smaller screens ---------- */
 @media (max-width:1180px){
   html,body{height:auto;overflow:auto}
@@ -323,8 +384,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <div class="top-right">
       <span class="ai-pill" id="yhPill" title="亦画连接状态"><i></i><span id="yhPillText">检测亦画…</span></span>
       <span class="ai-pill" id="aiPill" title="AI 接口状态"><i></i><span id="aiPillText">检测 AI 状态…</span></span>
-      <button class="icon-btn" id="btnAi" title="AI 接口设置" aria-label="AI 接口设置">⚙</button>
+      <button class="icon-btn" id="btnAi" title="Gemini 接口设置" aria-label="Gemini 接口设置">⚙</button>
       <div class="dock" role="toolbar" aria-label="外观与快捷操作">
+        <button class="dock-btn" id="btnLib" title="成片库：存放已生成的视频，可改文件名、改提示词返工">成片库 <b id="libCount">0</b></button>
         <button class="dock-btn" id="themeToggle" title="切换深浅主题"><span id="themeIcon">☾</span></button>
         <button class="dock-btn solid" id="btnExportTop" title="导出完整包">导出</button>
       </div>
@@ -493,20 +555,76 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   </section>
 </div>
 
-<div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
-  <div class="modal-card">
-    <h3 id="aiTitle">AI 接口设置</h3>
-    <p>用来识别产品、判断人像与生成提示词。可选本机 AI、OpenAI 兼容接口，或直接接入 Google Gemini；配置只保存在这台电脑的浏览器里。</p>
-    <div class="field"><label>接口来源</label>
-      <div class="seg" id="aiSeg" role="tablist" aria-label="接口来源">
-        <button type="button" data-prov="local">本机 AI</button>
-        <button type="button" data-prov="openai">OpenAI 兼容</button>
-        <button type="button" data-prov="gemini">Gemini</button>
+<!-- ============ 成片库（独立页面） ============ -->
+<div class="libpage" id="libPage" aria-hidden="true">
+  <header class="lib-top">
+    <div class="lib-brand">
+      <button class="tlink lib-back" id="libBack">← 返回工作台</button>
+      <div class="lib-title"><b>成片库</b><span>亦画 · banana3 出图 · seedance2.5稳定版 出片 · 可改名 / 改提示词返工</span></div>
+    </div>
+    <div class="lib-tools">
+      <span class="ai-pill" id="libPill"><i></i><span id="libPillText">检测亦画…</span></span>
+      <button class="pill-btn line" id="libRefresh">刷新</button>
+    </div>
+  </header>
+
+  <div class="lib-banner" id="libBanner" style="display:none"></div>
+
+  <div class="lib-scroll">
+    <div class="lib-grid" id="libGrid"></div>
+    <div class="lib-empty" id="libEmpty">
+      <div class="big">▣</div>
+      <b>成片库还是空的</b>
+      回到工作台第 03 步点「亦画出视频」，生成完成后视频会自动存进这里。
+    </div>
+  </div>
+
+  <!-- 成片详情 / 返工 -->
+  <div class="lib-detail" id="libDetail" aria-hidden="true">
+    <div class="lib-detail-card">
+      <div class="lib-d-head">
+        <button class="tlink" id="libDetailBack">← 返回成片库</button>
+        <span class="yh-tag">成片 · 可改名 / 改提示词返工</span>
+      </div>
+      <div class="lib-d-body">
+        <div class="lib-d-video"><video id="libVideo" controls playsinline preload="metadata"></video></div>
+        <div class="lib-d-form">
+          <div class="field">
+            <label for="libName">文件名（保存和下载时用这个名字）</label>
+            <div class="lib-rename">
+              <input id="libName" class="inp" type="text" spellcheck="false" autocomplete="off">
+              <button class="pill-btn line" id="libNameSave">保存文件名</button>
+            </div>
+          </div>
+          <div class="field lib-prompt-field">
+            <label for="libPrompt">视频提示词（在这里改，改完点「返工重生成」用新提示词重新出片）</label>
+            <textarea id="libPrompt" class="inp" rows="8" spellcheck="false"></textarea>
+          </div>
+          <div class="lib-d-meta" id="libMeta"></div>
+          <div class="ai-result" id="libMsg"></div>
+          <div class="lib-d-actions">
+            <button class="pill-btn ink" id="libRework">返工重生成</button>
+            <button class="pill-btn line" id="libSavePrompt">只保存提示词</button>
+            <button class="pill-btn line" id="libDownload">下载成片</button>
+            <span style="flex:1"></span>
+            <button class="tlink lib-del" id="libDelete">删除</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="field"><label for="aiKey">API Key</label><input id="aiKey" class="inp" type="password" placeholder="local" autocomplete="off" spellcheck="false"></div>
-    <div class="field"><label for="aiModel">模型（需支持视觉 / 多模态）</label><input id="aiModel" class="inp" type="text" placeholder="deepseek-v4.1-flash" spellcheck="false"></div>
-    <div class="field"><label for="aiBase">Base URL</label><input id="aiBase" class="inp" type="text" placeholder="http://127.0.0.1:8765/v1" spellcheck="false"></div>
+  </div>
+</div>
+
+<div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal-card">
+    <h3 id="aiTitle">Gemini 接口设置</h3>
+    <p>提示词生成已固定走 Google Gemini：产品识别、人像预筛、图片提示词与视频提示词全部由 Gemini 生成。Key 只保存在这台电脑的浏览器里。</p>
+    <div class="field"><label>接口来源</label>
+      <div class="ai-fixed">Google Gemini（已固定，不可切换）</div>
+    </div>
+    <div class="field"><label for="aiKey">Gemini API Key</label><input id="aiKey" class="inp" type="password" placeholder="粘贴 Gemini API Key（AIza 开头）" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="aiModel">Gemini 模型</label><input id="aiModel" class="inp" type="text" placeholder="gemini-3.5-flash-lite" spellcheck="false"></div>
+    <div class="field"><label for="aiBase">Base URL</label><input id="aiBase" class="inp" type="text" placeholder="https://generativelanguage.googleapis.com/v1beta" spellcheck="false"></div>
     <div class="ai-tip" id="aiTip"></div>
     <div class="ai-result" id="aiResult"></div>
     <div class="modal-foot">
@@ -519,15 +637,15 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 <div class="modal" id="yhModal" role="dialog" aria-modal="true" aria-labelledby="yhTitle">
   <div class="modal-card">
     <h3 id="yhTitle">亦画连接</h3>
-    <p>工作台通过本机桥接调用你的亦画账号：关键帧 + 产品参考图 + 图片提示词 → 出替换产品图；再把结果图当首帧 + 视频提示词 → 出视频。</p>
+    <p>工作台通过本机桥接调用你的亦画账号：banana3 出图 → seedance2.5稳定版 出视频；生成的视频自动存入「成片库」。</p>
     <div class="yh-steps">
       <div><b>①</b><span>双击工作台同目录的 <code>start-yihua-bridge.cmd</code>（黑窗保持开着）。</span></div>
       <div><b>②</b><span>会自动弹出一个独立的 Edge 窗口，在里面用钉钉扫码登录亦画；只需登录一次，窗口别关。</span></div>
       <div><b>③</b><span>回到这里点「重新检测」，显示「亦画已连接」就可以在提示词卡片下面点「亦画出图 / 亦画出视频」。</span></div>
     </div>
     <div class="yh-model-grid">
-      <div class="field"><label for="yhImgModel">出图模型</label><select id="yhImgModel" class="inp" spellcheck="false"><option value="">默认（自动选）</option></select></div>
-      <div class="field"><label for="yhVidModel">视频模型（首帧生视频）</label><select id="yhVidModel" class="inp" spellcheck="false"><option value="">默认（自动选）</option></select></div>
+      <div class="field"><label>出图模型（已固定）</label><div class="yh-fixed" id="yhImgModel">banana3 · subType 90</div></div>
+      <div class="field"><label>视频模型（已固定）</label><div class="yh-fixed" id="yhVidModel">seedance2.5稳定版 · subType 91</div></div>
     </div>
     <div class="ai-result" id="yhResult"></div>
     <div class="modal-foot">
@@ -745,12 +863,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   /* ---------- 默认种子（上次新品：Z:SEA 光耀控油美白爽肤水） ---------- */
   const SEED_ANCHOR_CN = '高挑方柱形半透明磨砂玻璃瓶：瓶身通透、能透见瓶内清澈液体与中间细吸管，边角圆润，绝不是不透明乳白瓶；顶部是约瓶高三分之一的白色方形高盖，盖侧面有三道竖向防滑棱纹；瓶身上部印蓝色粗体「Z:SEA」与下方蓝色小字「海洋至尊」；瓶身中下部印蓝字「光耀控油美白爽肤水」「Brightening Oil Control Whitening Toner」「美白 控油 清爽」；瓶底左右两侧小字「净澈焕白 Whitening」「烟酰胺 Niacinamide」。';
   const SEED_NOTE = '① 冰箱上层冰块＝方形透明冰块：厚实正方体、四角斜切、顶面内圈一圈八边形阶梯切面、通体清澈如冰；② 冰箱下层每支产品必须整支包裹一层透明厚冰壳（冰封），透过冰壳仍能看见瓶盖与蓝字，不能只写成挂霜。';
-  // 本机 AI 桥接（workbench_src/ai_bridge.py）：OpenAI 兼容，无需 API Key
-  const LOCAL_AI = { provider: 'openai', base: 'http://127.0.0.1:8765/v1', key: 'local', model: 'deepseek-v4.1-flash' };
   // Google Gemini（generateContent 原生协议，浏览器直连）
   const GEMINI_AI = { provider: 'gemini', base: 'https://generativelanguage.googleapis.com/v1beta', key: '', model: 'gemini-3.5-flash-lite' };
   const GEMINI_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
-  const OPENAI_AI = { provider: 'openai', base: 'https://api.openai.com/v1', key: '', model: 'gpt-4o-mini' };
   // 判断当前接口是否走 Gemini 原生协议（显式选择，或填了 Google 官方地址；带 /openai 的兼容端点仍按 OpenAI 协议走）
   function isGemini(cfg) {
     if (!cfg) return false;
@@ -821,14 +936,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   // 亦画本机桥接（workbench_src/yihua_bridge.js）：复用独立 Edge 窗口里的亦画登录会话
   const YH_BRIDGE = 'http://127.0.0.1:8766';
   const YH_POLL_MS = 4000;
+  // 固定模型：出图 banana3（subType 90）；视频 seedance2.5稳定版（subType 91）。全部走亦画。
+  const YH_IMG_SUB = '90', YH_IMG_NAME = 'banana3';
+  const YH_VID_SUB = '91', YH_VID_NAME = 'seedance2.5稳定版';
   const PRODUCT_LABELS = ['正面', '背面', '瓶盖', '瓶身文字', '质地', '道具参考', '场景氛围', '其他'];
   const LS_KEY = 'pp-workbench-v1';
-  // 线上（https 非本机）访问时本机桥接不可用：默认选中 Gemini，等用户填 Key；本地打开仍默认本机 AI
+  // 提示词生成全部固定走 Gemini：不再回退本机 AI / 其他 OpenAI 兼容接口
   function defaultAi() {
-    try {
-      if (location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return Object.assign({}, GEMINI_AI);
-    } catch (e) { }
-    return Object.assign({}, LOCAL_AI);
+    return Object.assign({}, GEMINI_AI);
   }
 
   /* ---------- 全局状态 ---------- */
@@ -841,9 +956,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     productImgs: [],    // 产品参考图
     anchorCN: '', globalNote: '', anchorAuto: true,
     ai: defaultAi(), aiOnline: false, aiStatus: '',
-    aiSeg: 'local',
+    aiSeg: 'gemini',
     yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
-    yhModels: null, yhCfg: { imgSub: '', vidSub: '' },
+    yhModels: null, yhCfg: { imgSub: YH_IMG_SUB, vidSub: YH_VID_SUB },
     autoTimer: null, busy: false
   };
 
@@ -867,12 +982,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         state.anchorCN = o.anchorCN || '';
         state.globalNote = o.globalNote != null ? o.globalNote : '';
         state.anchorAuto = o.anchorAuto !== false;
+        // 提示词生成固定走 Gemini：只沿用之前保存的 Gemini Key 与 Gemini 模型，接口地址固定官方
         state.ai = defaultAi();
-        if (o.ai) state.ai = Object.assign({}, state.ai, o.ai);
-        state.ai.provider = isGemini(state.ai) ? 'gemini' : 'openai';
-        if (!state.ai.base || (!isGemini(state.ai) && !state.ai.key)) state.ai = defaultAi();
+        if (o.ai && o.ai.key && o.ai.key !== 'local') state.ai.key = String(o.ai.key);
+        if (o.ai && o.ai.model && /^gemini/i.test(String(o.ai.model))) state.ai.model = String(o.ai.model);
+        state.ai.provider = 'gemini'; state.ai.base = GEMINI_AI.base;
         if (o.sensitivity) state.sensitivity = o.sensitivity;
-        if (o.yhCfg) state.yhCfg = { imgSub: String(o.yhCfg.imgSub || ''), vidSub: String(o.yhCfg.vidSub || '') };
+        // 模型已固定：banana3 出图 + seedance2.5稳定版 视频（忽略旧配置里的模型选择）
+        state.yhCfg = { imgSub: YH_IMG_SUB, vidSub: YH_VID_SUB };
         return;
       }
     } catch (e) { /* ignore */ }
@@ -1391,16 +1508,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   function refreshAiUi() {
     const pill = $('#aiPill'), label = $('#aiPillText');
-    const isLocal = /127\.0\.0\.1:8765/.test(state.ai.base || '');
-    const gem = isGemini(state.ai);
-    const provName = gem ? 'Gemini' : (isLocal ? '本机 AI' : '自定义 AI');
+    const provName = 'Gemini';
     if (pill && label) {
       pill.classList.remove('on', 'off');
-      pill.title = state.aiStatus || (gem ? 'Gemini 接口状态' : '本机 AI 状态');
-      if (state.aiOnline) { pill.classList.add('on'); label.textContent = `${provName} 已连接`; }
-      else if (gem) { pill.classList.add('off'); label.textContent = state.ai.key ? 'Gemini（待验证）' : 'Gemini 未配置 Key'; }
-      else if (!isLocal && state.ai.key) { pill.classList.add('off'); label.textContent = '自定义 AI（待验证）'; }
-      else { pill.classList.add('off'); label.textContent = '本机 AI 未连接'; }
+      pill.title = state.aiStatus || 'Gemini 接口状态（提示词生成固定走 Gemini）';
+      if (state.aiOnline) { pill.classList.add('on'); label.textContent = 'Gemini 已连接'; }
+      else { pill.classList.add('off'); label.textContent = state.ai.key ? 'Gemini（待验证）' : 'Gemini 未配置 Key'; }
     }
     const res = $('#aiResult');
     if (res) {
@@ -1414,23 +1527,15 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const keeps = state.shots.filter(s => s.state === 'keep').length;
       if (state.aiOnline) {
         banner.classList.add('ok');
-        if (keeps && state.productImgs.length === 0) { banner.style.display = 'block'; banner.textContent = `已连接${provName}：接着到第 2 步上传产品参考图，提示词会自动生成。`; }
-        else if (keeps && state.productImgs.length > 0) { banner.style.display = 'block'; banner.textContent = `已连接${provName}：保留的场景 + 产品图已就绪，提示词会自动生成并随新增镜头补齐。`; }
+        if (keeps && state.productImgs.length === 0) { banner.style.display = 'block'; banner.textContent = `Gemini 已连接：接着到第 2 步上传产品参考图，提示词会自动生成。`; }
+        else if (keeps && state.productImgs.length > 0) { banner.style.display = 'block'; banner.textContent = `Gemini 已连接：保留的场景 + 产品图已就绪，提示词会自动生成并随新增镜头补齐。`; }
         else banner.style.display = 'none';
-      } else if (gem) {
-        banner.classList.remove('ok');
-        banner.style.display = keeps ? 'block' : 'none';
-        banner.textContent = state.ai.key
-          ? `Gemini 还没连上${state.aiStatus ? '（' + state.aiStatus + '）' : ''}：点击右上角「AI 接口设置」检查 API Key 与模型名。`
-          : '尚未配置 Gemini：点击右上角「AI 接口设置」→「Gemini」，填入 API Key（在 aistudio.google.com/apikey 免费获取），连接后提示词会自动生成。';
-      } else if (!isLocal && state.ai.key) {
-        banner.classList.remove('ok');
-        banner.style.display = keeps ? 'block' : 'none';
-        banner.textContent = `自定义 AI 还没连上${state.aiStatus ? '（' + state.aiStatus + '）' : ''}：点击右上角「AI 接口设置」检查 API Key、模型名与 Base URL。`;
       } else {
         banner.classList.remove('ok');
         banner.style.display = keeps ? 'block' : 'none';
-        banner.textContent = '未连接到 AI：请先启动本机 AI 桥接（工作台同目录的 start-ai-bridge.cmd），或点击右上角「AI 接口设置」切换到 Gemini 并填写 API Key。也可以手动填写画面描述，用模板拼装提示词。';
+        banner.textContent = state.ai.key
+          ? `Gemini 还没连上${state.aiStatus ? '（' + state.aiStatus + '）' : ''}：点击右上角「Gemini 设置」检查 API Key 与模型名。`
+          : '尚未配置 Gemini：提示词生成固定走 Gemini。点击右上角「设置」填入 API Key（在 aistudio.google.com/apikey 免费获取），连接后提示词会自动生成。';
       }
     }
     const genTip = $('#genTip');
@@ -1499,30 +1604,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   async function checkAiConnection() {
     if (!state.ai.key || !state.ai.base) { state.aiOnline = false; state.aiStatus = ''; refreshAiUi(); return false; }
-    if (isGemini(state.ai)) return checkGeminiConnection();
-    let ok = false, errMsg = '';
-    try {
-      const ctrl = new AbortController();
-      const to = setTimeout(() => { try { ctrl.abort(); } catch (e) { } }, 3000);
-      let res;
-      try {
-        res = await fetch(String(state.ai.base).replace(/\/+$/, '') + '/models', { headers: { 'Authorization': 'Bearer ' + state.ai.key }, signal: ctrl.signal });
-      } finally { clearTimeout(to); }
-      if (res && res.ok) {
-        ok = true;
-        try {
-          const j = await res.json();
-          const ids = (j.data || []).map(m => m.id).filter(Boolean);
-          if (ids.length && !/^gpt-4o/i.test(state.ai.model || '')) { /* keep user model */ }
-          else if (ids.length) { state.ai.model = ids[0]; }
-        } catch (e) { /* 非标准 /models 响应，忽略 */ }
-      } else if (res) { errMsg = '连接失败：接口返回 ' + res.status; }
-    } catch (e) { errMsg = '连接失败：' + ((e && e.name === 'AbortError') ? '请求超时' : '无法连接，请检查 Base URL'); ok = false; }
-    state.aiOnline = ok;
-    state.aiStatus = ok ? `已连接 · ${state.ai.model || ''}` : (errMsg || '连接失败：请检查接口配置');
-    refreshAiUi();
-    if (ok) scheduleAutoGenerate();
-    return ok;
+    // 提示词生成固定走 Gemini，只检测 Gemini
+    return checkGeminiConnection();
   }
 
   let anchorBusy = false;
@@ -1597,27 +1680,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   async function chatCompletion(messages) {
+    // 提示词生成（产品锚点 / 人像预筛 / 图片提示词 / 视频提示词）全部固定走 Gemini
     const cfg = state.ai;
-    if (!cfg.key) throw new Error('尚未配置 AI 接口，请点击右上角「AI 接口设置」');
-    if (isGemini(cfg)) return geminiChat(cfg, messages);
-    const base = (cfg.base || 'https://api.openai.com/v1').replace(/\/+$/, '');
-    let res;
-    try {
-      res = await fetch(base + '/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
-        body: JSON.stringify({ model: cfg.model || 'gpt-4o-mini', temperature: 0.5, messages })
-      });
-    } catch (e) {
-      throw new Error('网络请求失败（请检查 Base URL、网络，或该接口是否允许浏览器跨域访问）');
-    }
-    const text = await res.text();
-    if (!res.ok) throw new Error(`接口返回 ${res.status}：${text.slice(0, 180)}`);
-    let json; try { json = JSON.parse(text); } catch (e) { throw new Error('接口返回不是合法 JSON'); }
-    const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
-    if (!content) throw new Error('接口未返回内容');
-    if (Array.isArray(content)) return content.map(c => c.text || '').join('\n');
-    return String(content);
+    if (!cfg.key) throw new Error('尚未配置 Gemini API Key，请点击右上角「设置」填写');
+    return geminiChat(cfg, messages);
   }
   function parseJsonLoose(text) {
     if (!text) return null;
@@ -1686,7 +1752,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   async function batchClassify() {
     if (state.busy) return;
-    if (!state.ai.key) { openAiModal(); toast('先配置 AI 接口'); return; }
+    if (!state.ai.key) { openAiModal(); toast('先配置 Gemini API Key'); return; }
     if (!state.shots.length) { toast('还没有可判断的镜头'); return; }
     state.busy = true;
     const btn = $('#btnPortraitAI'); const old = btn.textContent; btn.disabled = true;
@@ -1714,7 +1780,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   async function batchGenerate() {
     if (state.busy) return;
-    if (!state.ai.key) { openAiModal(); toast('先配置 AI 接口'); return; }
+    if (!state.ai.key) { openAiModal(); toast('先配置 Gemini API Key'); return; }
     const keeps = state.shots.filter(s => s.state === 'keep');
     if (!keeps.length) { toast('还没有标记为「保留」的镜头'); return; }
     state.busy = true;
@@ -1853,12 +1919,18 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     } catch (e) { /* 模型列表失败不影响连接状态提示 */ }
   }
   function renderYhModelSelects() {
-    const imgSel = $('#yhImgModel'), vidSel = $('#yhVidModel');
-    if (!imgSel || !vidSel || !state.yhModels) return;
-    const opt = (list, cur) => '<option value="">默认（自动选）</option>' + list.map(m =>
-      `<option value="${esc(m.subType)}"${String(cur) === String(m.subType) ? ' selected' : ''}>${esc(m.name)}${m.categoryName ? ' · ' + esc(m.categoryName) : ''}</option>`).join('');
-    imgSel.innerHTML = opt(state.yhModels.image.filter(m => Number(m.enable) !== 0), state.yhCfg.imgSub);
-    vidSel.innerHTML = opt(state.yhModels.video.filter(m => Number(m.enable) !== 0 && (m.videoType || []).some(t => t === '2' || t === '4')), state.yhCfg.vidSub);
+    const imgEl = $('#yhImgModel'), vidEl = $('#yhVidModel');
+    if (!state.yhModels) return;
+    const fi = (state.yhModels.image || []).find(m => String(m.subType) === YH_IMG_SUB);
+    const fv = (state.yhModels.video || []).find(m => String(m.subType) === YH_VID_SUB);
+    if (imgEl) {
+      imgEl.textContent = fi ? (fi.name + ' · subType ' + YH_IMG_SUB + (Number(fi.enable) === 0 ? '（已停用）' : '')) : (YH_IMG_NAME + ' · subType ' + YH_IMG_SUB);
+      imgEl.title = '固定出图模型：' + YH_IMG_NAME + '（subType ' + YH_IMG_SUB + '），不可改';
+    }
+    if (vidEl) {
+      vidEl.textContent = fv ? (fv.name + ' · subType ' + YH_VID_SUB + (Number(fv.enable) === 0 ? '（已停用）' : '')) : (YH_VID_NAME + ' · subType ' + YH_VID_SUB);
+      vidEl.title = '固定视频模型：' + YH_VID_NAME + '（subType ' + YH_VID_SUB + '），不可改';
+    }
   }
   function closeYhModal() { const m = $('#yhModal'); if (m) m.classList.remove('on'); }
   async function openYhWindow() {
@@ -1883,7 +1955,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       try {
         const images = [await blobToJpegDataURL(s.blob, 1280, 0.9)];
         for (const p of state.productImgs.slice(0, 4)) images.push(await blobToJpegDataURL(p.blob, 800, 0.88));
-        const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'image', prompt, images, aspect: aspectOfShot(s), resolution: '2k', count: 1, subType: state.yhCfg.imgSub || undefined }) }, 240000);
+        const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'image', prompt, images, aspect: aspectOfShot(s), resolution: '2k', count: 1, subType: YH_IMG_SUB }) }, 240000);
         if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
         y.imgId = r.recordId; y.imgModel = (r.model && r.model.name) || ''; y.imgStatus = 'running';
         refreshYhBox(s); toast('已提交亦画出图：' + (y.imgModel || '生成中'));
@@ -1900,7 +1972,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!prompt) { toast('先生成或填写视频提示词'); return; }
     y.vidErr = ''; y.vidResults = []; y.vidStatus = 'uploading'; refreshYhBox(s);
     try {
-      const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'video', prompt, images: [y.imgResults[0]], aspect: aspectOfShot(s), resolution: '1080p', duration: 5, count: 1, subType: state.yhCfg.vidSub || undefined }) }, 240000);
+      const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'video', prompt, images: [y.imgResults[0]], aspect: aspectOfShot(s), resolution: '1080p', duration: 5, count: 1, subType: YH_VID_SUB }) }, 240000);
       if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
       y.vidId = r.recordId; y.vidModel = (r.model && r.model.name) || ''; y.vidStatus = 'running';
       refreshYhBox(s); toast('已提交亦画视频：' + (y.vidModel || '生成中'));
@@ -1932,9 +2004,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function yhFinish(s, kind, results, err) {
     const y = yhState(s);
     if (kind === 'img') { y.imgStatus = ''; y.imgResults = results; y.imgErr = err || ''; }
-    else { y.vidStatus = ''; y.vidResults = results; y.vidErr = err || ''; }
+    else {
+      y.vidStatus = ''; y.vidResults = results; y.vidErr = err || '';
+      if (results.length) saveShotVideoToLib(s, results[0]).catch(() => { });
+    }
     refreshYhBox(s);
-    if (results.length) toast(kind === 'img' ? `亦画出图完成（${results.length} 张）` : '亦画视频生成完成');
+    if (results.length) toast(kind === 'img' ? `亦画出图完成（${results.length} 张）` : '亦画视频生成完成，正在存入成片库…');
     else if (err) toast((kind === 'img' ? '出图' : '视频') + '失败：' + err);
   }
   async function batchYhImages() {
@@ -1971,6 +2046,282 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const r = await saveBlob(blob, fname, ext);
       toastSaved(r, '文件');
     } catch (e) { toast('下载失败：' + ((e && e.message) || e)); }
+  }
+
+  /* =========================================================
+     成片库（独立页面）：视频落盘在本机桥接的 成片库/ 目录
+     可改文件名；可进入条目修改提示词后「返工重生成」（亦画 seedance2.5稳定版）
+     ========================================================= */
+  const lib = { items: [], loaded: false, dir: '', openId: '', poll: {}, banner: '' };
+
+  function libMsg(text, cls) {
+    const m = $('#libMsg'); if (!m) return;
+    m.textContent = text || ''; m.className = 'ai-result' + (cls ? ' ' + cls : '');
+  }
+  function libBanner(text, cls) {
+    lib.banner = text || '';
+    const b = $('#libBanner'); if (!b) return;
+    if (!text) { b.style.display = 'none'; b.textContent = ''; b.className = 'lib-banner'; }
+    else { b.style.display = 'block'; b.textContent = text; b.className = 'lib-banner' + (cls ? ' ' + cls : ''); }
+  }
+  function libItemUrl(it) { return YH_BRIDGE + '/library/file?id=' + encodeURIComponent(it.id) + '&t=' + (it.updatedAt || it.createdAt || 0); }
+  function libPosterUrl(it) { return YH_BRIDGE + '/library/poster?id=' + encodeURIComponent(it.id) + '&t=' + (it.updatedAt || it.createdAt || 0); }
+  function libTime(ts) {
+    if (!ts) return '';
+    const d = new Date(ts), p = n => String(n).padStart(2, '0');
+    return `${d.getMonth() + 1}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function libModelName(it) { return (it && it.model && it.model.name) || YH_VID_NAME; }
+  async function libPost(path, body, timeoutMs) {
+    return await yhFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }, timeoutMs || 30000);
+  }
+  async function libApplyItem(item) {
+    if (!item || !item.id) return;
+    const i = lib.items.findIndex(x => x.id === item.id);
+    if (i >= 0) lib.items[i] = item; else lib.items.unshift(item);
+    const cnt = $('#libCount'); if (cnt) cnt.textContent = lib.items.length;
+    renderLib(); libSyncDetail();
+  }
+  async function refreshLib(silent) {
+    try {
+      const j = await yhFetch('/library', {}, 20000);
+      if (!j || !j.ok) throw new Error((j && j.error) || '读取成片库失败');
+      lib.items = Array.isArray(j.items) ? j.items : [];
+      lib.dir = j.dir || ''; lib.loaded = true;
+      libBanner('');
+    } catch (e) {
+      const msg = String((e && e.message) || e);
+      if (/未知接口/.test(msg)) libBanner('本机亦画桥接还是旧版本（没有成片库接口）：请关闭黑窗后重新双击 start-yihua-bridge.cmd，再点「刷新」。', 'bad');
+      else libBanner('还没连上成片库：' + msg + '。成片保存在本机桥接的「成片库」文件夹里，请先双击 start-yihua-bridge.cmd（黑窗保持开着）。', 'bad');
+      if (!silent) toast('读取成片库失败');
+    }
+    const cnt = $('#libCount'); if (cnt) cnt.textContent = lib.items.length;
+    renderLib(); libSyncDetail();
+    lib.items.forEach(it => { if (it.pending && it.pending.recordId) pollLibRework(it); });
+  }
+  function openLib() {
+    const p = $('#libPage'); if (!p) return;
+    p.classList.add('on'); p.setAttribute('aria-hidden', 'false');
+    try { if (location.hash !== '#lib') history.replaceState(null, '', '#lib'); } catch (e) { }
+    refreshLib(false);
+    checkYihua().then(refreshYhUi);
+  }
+  function closeLib() {
+    const p = $('#libPage'); if (!p) return;
+    closeLibDetail();
+    p.classList.remove('on'); p.setAttribute('aria-hidden', 'true');
+    try { if (location.hash === '#lib') history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  }
+  function renderLib() {
+    const grid = $('#libGrid'), empty = $('#libEmpty'); if (!grid) return;
+    const items = lib.items || [];
+    if (empty) empty.style.display = items.length ? 'none' : 'flex';
+    grid.innerHTML = items.map(it => {
+      const busy = !!(it.pending && it.pending.recordId);
+      const v = (it.versions || []).length;
+      const meta = [it.meta && it.meta.shotTitle, libModelName(it), libTime(it.updatedAt) + (v ? ' · 已返工 ' + v + ' 次' : '')].filter(Boolean).join(' · ');
+      return `<div class="lib-card" data-libid="${esc(it.id)}">
+        <div class="lib-thumb" data-lib-open="${esc(it.id)}" title="打开成片（可改名 / 改提示词返工）">
+          <video src="${esc(libItemUrl(it))}"${it.poster ? ` poster="${esc(libPosterUrl(it))}"` : ''} muted playsinline preload="metadata"></video>
+          <span class="lib-badge${busy ? ' busy' : ''}">${busy ? '返工中…' : '成片'}</span>
+        </div>
+        <div class="lib-info">
+          <div class="lib-fn" title="${esc(it.fileName)}">${esc(it.fileName)}</div>
+          <div class="lib-meta" title="${esc(meta)}">${esc(meta)}</div>
+          ${it.lastError && !busy ? `<div class="lib-meta bad">上次返工失败：${esc(it.lastError)}</div>` : ''}
+          <div class="lib-actions">
+            <button class="yh-mini" data-lib-open="${esc(it.id)}">打开 / 返工</button>
+            <button class="yh-mini" data-lib-rename="${esc(it.id)}">改名</button>
+            <button class="yh-mini" data-lib-dl="${esc(it.id)}">下载</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function libOpenDetail(id, focusName) {
+    const it = lib.items.find(x => x.id === id); if (!it) return;
+    lib.openId = id;
+    const d = $('#libDetail'); if (!d) return;
+    d.classList.add('on'); d.setAttribute('aria-hidden', 'false');
+    const v = $('#libVideo'); if (v) { v.src = libItemUrl(it); try { v.load(); } catch (e) { } }
+    const nameEl = $('#libName'); if (nameEl) nameEl.value = it.fileName || '';
+    const promptEl = $('#libPrompt'); if (promptEl) promptEl.value = it.prompt || '';
+    libMsg('', '');
+    libSyncDetail();
+    if (focusName && nameEl) setTimeout(() => { nameEl.focus(); try { nameEl.setSelectionRange(0, nameEl.value.replace(/\.mp4$/i, '').length); } catch (e) { } }, 60);
+  }
+  function closeLibDetail() {
+    lib.openId = '';
+    const d = $('#libDetail'); if (d) { d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }
+    const v = $('#libVideo'); if (v) { try { v.pause(); } catch (e) { } v.removeAttribute('src'); try { v.load(); } catch (e) { } }
+    libMsg('', '');
+  }
+  function libSyncDetail() {
+    const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    const busy = !!(it.pending && it.pending.recordId);
+    const promptEl = $('#libPrompt');
+    if (promptEl && document.activeElement !== promptEl) promptEl.value = it.prompt || '';
+    const nameEl = $('#libName');
+    if (nameEl && document.activeElement !== nameEl) nameEl.value = it.fileName || '';
+    const meta = $('#libMeta');
+    if (meta) {
+      const parts = [];
+      if (it.meta && it.meta.shotTitle) parts.push('来源镜头：' + it.meta.shotTitle + (it.meta.source ? '（' + it.meta.source + '）' : ''));
+      parts.push('模型：' + libModelName(it));
+      parts.push('创建：' + new Date(it.createdAt).toLocaleString('zh-CN', { hour12: false }));
+      if ((it.versions || []).length) parts.push('已返工 ' + it.versions.length + ' 次（旧版存在 成片库/旧版/）');
+      parts.push('保存位置：成片库/成片/' + (it.fileName || ''));
+      meta.innerHTML = parts.map(esc).join('<br>');
+    }
+    const btn = $('#libRework');
+    if (btn) { btn.disabled = busy; btn.textContent = busy ? '返工生成中…' : '返工重生成'; }
+    const cur = $('#libMsg');
+    const curText = cur ? (cur.textContent || '') : '';
+    if (busy) {
+      const secs = it.pending.startedAt ? Math.max(0, Math.round((Date.now() - it.pending.startedAt) / 1000)) : 0;
+      libMsg('用 ' + libModelName(it) + ' 返工生成中，已等待 ' + secs + ' 秒（一般 1~5 分钟；可关闭页面，回来会继续查结果）…', '');
+    } else if (it.lastError) {
+      libMsg('上次返工失败：' + it.lastError, 'bad');
+    } else if (/返工生成中|正在提交返工|返工已提交/.test(curText)) {
+      libMsg('', '');
+    }
+  }
+  async function libRename() {
+    const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    const el = $('#libName'); if (!el) return;
+    let name = el.value.trim();
+    if (!name) { toast('文件名不能为空'); return; }
+    if (!/\.mp4$/i.test(name)) name += '.mp4';
+    if (name === it.fileName) { toast('文件名没有变化'); return; }
+    try {
+      const j = await libPost('/library/rename', { id: it.id, fileName: name });
+      if (!j || !j.ok) throw new Error((j && j.error) || '改名失败');
+      await libApplyItem(j.item);
+      el.value = j.item.fileName;
+      toast('文件名已改为：' + j.item.fileName);
+    } catch (e) { toast('改名失败：' + ((e && e.message) || e)); }
+  }
+  async function libSavePrompt() {
+    const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    const prompt = (($('#libPrompt') || {}).value || '').trim();
+    try {
+      const j = await libPost('/library/prompt', { id: it.id, prompt });
+      if (!j || !j.ok) throw new Error((j && j.error) || '保存失败');
+      await libApplyItem(j.item);
+      libMsg('提示词已保存（还没有重新出片；要重新出片请点「返工重生成」）。', 'ok');
+      toast('提示词已保存');
+    } catch (e) { libMsg('保存失败：' + ((e && e.message) || e), 'bad'); }
+  }
+  async function libRework() {
+    const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    if (it.pending && it.pending.recordId) { toast('这条成片正在返工中'); return; }
+    if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+    const prompt = (($('#libPrompt') || {}).value || '').trim();
+    if (!prompt) { toast('视频提示词不能为空'); return; }
+    const btn = $('#libRework'); if (btn) btn.disabled = true;
+    libMsg('正在提交返工任务…', '');
+    try {
+      const j = await libPost('/library/rework', { id: it.id, prompt }, 240000);
+      if (!j || !j.ok) throw new Error((j && j.error) || '提交失败');
+      await libApplyItem(j.item);
+      libMsg('返工已提交（' + ((j.model && j.model.name) || YH_VID_NAME) + '），正在生成…', '');
+      toast('返工已提交：' + ((j.model && j.model.name) || YH_VID_NAME));
+      pollLibRework(j.item);
+    } catch (e) {
+      libMsg('返工提交失败：' + ((e && e.message) || e), 'bad');
+      toast('返工提交失败：' + ((e && e.message) || e));
+      if (btn) btn.disabled = false;
+    }
+  }
+  async function libFail(id, error) {
+    try {
+      const j = await libPost('/library/fail', { id, error }, 30000);
+      if (j && j.ok) await libApplyItem(j.item);
+    } catch (e) { /* 忽略 */ }
+    toast('返工失败：' + error);
+  }
+  function pollLibRework(it) {
+    if (!it || !it.pending || !it.pending.recordId) return;
+    const rid = it.pending.recordId;
+    if (lib.poll[it.id] === rid) return;
+    lib.poll[it.id] = rid;
+    (async () => {
+      const t0 = Date.now(); const limit = 40 * 60 * 1000;
+      while (Date.now() - t0 < limit) {
+        await sleep(YH_POLL_MS);
+        const cur = lib.items.find(x => x.id === it.id);
+        if (!cur || !cur.pending || cur.pending.recordId !== rid) { delete lib.poll[it.id]; return; }
+        if (lib.openId === it.id) libSyncDetail();
+        let r;
+        try { r = await yhFetch('/task?id=' + encodeURIComponent(rid), {}, 30000); } catch (e) { continue; }
+        if (!r || !r.ok) { delete lib.poll[it.id]; await libFail(it.id, (r && r.error) || '查询任务失败'); return; }
+        if (!r.done) continue;
+        delete lib.poll[it.id];
+        if (r.results && r.results.length) {
+          try {
+            const j = await libPost('/library/finalize', { id: it.id, url: String(r.results[0]), recordId: rid }, 300000);
+            if (!j || !j.ok) throw new Error((j && j.error) || '保存返工成片失败');
+            await libApplyItem(j.item);
+            libMsg('返工完成：新成片已替换，上一版存进 成片库/旧版/。', 'ok');
+            toast('返工完成：' + j.item.fileName);
+          } catch (e) { await libFail(it.id, '结果保存失败：' + ((e && e.message) || e)); }
+          return;
+        }
+        await libFail(it.id, (r.errors && r.errors.join('；')) || '生成失败（未返回结果）');
+        return;
+      }
+      delete lib.poll[it.id];
+      await libFail(it.id, '等待超时，请到亦画任务页查看；回到这里重新点「返工重生成」');
+    })();
+  }
+  async function libDownload(it) {
+    try {
+      toast('正在下载成片…');
+      const res = await fetch(libItemUrl(it));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const blob = await res.blob();
+      const r = await saveBlob(blob, it.fileName || '成片.mp4', 'mp4');
+      toastSaved(r, '成片');
+    } catch (e) { toast('下载失败：' + ((e && e.message) || e)); }
+  }
+  async function libDelete() {
+    const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    if (!window.confirm('确定删除成片「' + it.fileName + '」吗？\n会同时删除本地视频文件、首帧图和旧版记录，删除后不可恢复。')) return;
+    try {
+      const j = await libPost('/library/delete', { id: it.id });
+      if (!j || !j.ok) throw new Error((j && j.error) || '删除失败');
+      lib.items = lib.items.filter(x => x.id !== it.id);
+      const cnt = $('#libCount'); if (cnt) cnt.textContent = lib.items.length;
+      closeLibDetail(); renderLib(); toast('已删除：' + it.fileName);
+    } catch (e) { toast('删除失败：' + ((e && e.message) || e)); }
+  }
+  // 亦画出视频完成后自动存入成片库（视频文件 + 首帧图 + 视频提示词）
+  async function saveShotVideoToLib(s, url) {
+    try {
+      const keeps = state.shots.filter(x => x.state === 'keep');
+      const idx = keeps.findIndex(x => x.id === s.id);
+      const no = idx >= 0 ? pad2(idx + 1) : '';
+      const y = yhState(s);
+      const body = {
+        url, recordId: y.vidId || '',
+        fileName: (no ? no + '_' : '') + cleanName(effTitle(s)) + '_成片.mp4',
+        prompt: (s.vid || '').trim(),
+        model: { subType: YH_VID_SUB, name: y.vidModel || YH_VID_NAME },
+        posterUrl: (y.imgResults || [])[0] || '',
+        aspect: aspectOfShot(s), resolution: '1080p', duration: 5,
+        meta: { project: state.projectName || '', source: s.vname || '', shotNo: no, shotTitle: effTitle(s), mid: s.mid }
+      };
+      const j = await libPost('/library/save', body, 300000);
+      if (!j || !j.ok) throw new Error((j && j.error) || '保存失败');
+      if (j.existed) return;
+      const i = lib.items.findIndex(x => x.id === j.item.id);
+      if (i < 0) lib.items.unshift(j.item); else lib.items[i] = j.item;
+      const cnt = $('#libCount'); if (cnt) cnt.textContent = lib.items.length;
+      renderLib();
+      toast('已存入成片库：' + j.item.fileName + '（右上角「成片库」可查看 / 改名 / 返工）');
+    } catch (e) {
+      toast('视频已生成，但存入成片库失败：' + ((e && e.message) || e));
+    }
   }
 
   /* =========================================================
@@ -2123,50 +2474,19 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   /* =========================================================
      弹窗 / 大图预览
      ========================================================= */
-  function aiPresetOf(cfg) {
-    if (isGemini(cfg)) return 'gemini';
-    return /127\.0\.0\.1:8765/.test((cfg && cfg.base) || '') ? 'local' : 'openai';
-  }
+  // 提示词生成固定走 Gemini：弹窗只保留 Key / 模型 / Base，不再提供本机 AI 或其他兼容接口
   function renderAiSeg() {
-    const seg = state.aiSeg || 'local';
-    $$('#aiSeg button').forEach(b => b.classList.toggle('on', b.dataset.prov === seg));
-    const isG = seg === 'gemini';
     const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel'), tip = $('#aiTip');
-    if (baseEl) baseEl.placeholder = isG ? GEMINI_AI.base : (seg === 'local' ? LOCAL_AI.base : OPENAI_AI.base);
-    if (keyEl) keyEl.placeholder = isG ? '粘贴 Gemini API Key（AIza 开头）' : (seg === 'local' ? 'local' : 'sk- 开头');
-    if (modelEl) modelEl.placeholder = isG ? GEMINI_AI.model : (seg === 'local' ? LOCAL_AI.model : OPENAI_AI.model);
-    if (tip) {
-      if (isG) tip.innerHTML = 'Gemini 官方接口由浏览器直连，Key 只存在这台电脑的浏览器里。到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 创建 API Key；模型推荐 <code>gemini-3.5-flash-lite</code>（快、支持看图）。模型不可用时会自动切换到可用模型。';
-      else if (seg === 'local') tip.innerHTML = '本机 AI 桥接无需 Key：先双击工作台同目录的 <code>start-ai-bridge.cmd</code>，保持黑窗开着即可。';
-      else tip.innerHTML = '任何支持图片输入的 OpenAI 兼容接口：填写 Base URL（一般以 <code>/v1</code> 结尾）、API Key 与模型名。';
-    }
-  }
-  function pickAiSeg(prov) {
-    if (prov === state.aiSeg) return;
-    const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel');
-    if (!baseEl || !keyEl || !modelEl) return;
-    const defs = {
-      local: { base: LOCAL_AI.base, model: LOCAL_AI.model, key: 'local' },
-      openai: { base: OPENAI_AI.base, model: OPENAI_AI.model, key: '' },
-      gemini: { base: GEMINI_AI.base, model: GEMINI_AI.model, key: '' }
-    };
-    const curBase = baseEl.value.trim(), curModel = modelEl.value.trim(), curKey = keyEl.value.trim();
-    const allBase = Object.keys(defs).map(k => defs[k].base);
-    const allModel = Object.keys(defs).map(k => defs[k].model);
-    state.aiSeg = prov;
-    const d = defs[prov];
-    if (!curBase || allBase.indexOf(curBase) >= 0) baseEl.value = d.base;
-    if (!curModel || allModel.indexOf(curModel) >= 0) modelEl.value = d.model;
-    if (prov === 'local') { if (!curKey) keyEl.value = 'local'; }
-    else if (curKey === 'local') keyEl.value = '';
-    const r = $('#aiResult'); if (r) { r.textContent = ''; r.className = 'ai-result'; }
-    renderAiSeg();
+    if (baseEl) baseEl.placeholder = GEMINI_AI.base;
+    if (keyEl) keyEl.placeholder = '粘贴 Gemini API Key（AIza 开头）';
+    if (modelEl) modelEl.placeholder = GEMINI_AI.model;
+    if (tip) tip.innerHTML = '提示词生成已固定使用 Gemini 官方接口（浏览器直连），Key 只存在这台电脑的浏览器里。到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 创建 API Key；模型推荐 <code>gemini-3.5-flash-lite</code>（快、支持看图）。模型不可用时会自动切换到可用模型。';
   }
   function openAiModal() {
-    state.aiSeg = aiPresetOf(state.ai);
-    $('#aiBase').value = state.ai.base || '';
+    const baseEl = $('#aiBase');
+    if (baseEl) baseEl.value = state.ai.base || GEMINI_AI.base;
     $('#aiKey').value = state.ai.key || '';
-    $('#aiModel').value = state.ai.model || '';
+    $('#aiModel').value = state.ai.model || GEMINI_AI.model;
     const r = $('#aiResult');
     if (r) {
       r.textContent = state.aiStatus || '';
@@ -2177,21 +2497,19 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
   function closeAiModal() { $('#aiModal').classList.remove('on'); }
   function saveAiModal() {
-    const seg = state.aiSeg || 'local';
     const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel');
     const baseIn = baseEl ? baseEl.value.trim() : '';
     const keyIn = keyEl ? keyEl.value.trim() : '';
     const modelIn = modelEl ? modelEl.value.trim() : '';
-    const isG = seg === 'gemini';
     state.ai = {
-      provider: isG ? 'gemini' : 'openai',
-      base: baseIn || (isG ? GEMINI_AI.base : (seg === 'local' ? LOCAL_AI.base : OPENAI_AI.base)),
-      key: keyIn || (seg === 'local' ? 'local' : ''),
-      model: modelIn || (isG ? GEMINI_AI.model : (seg === 'local' ? LOCAL_AI.model : OPENAI_AI.model))
+      provider: 'gemini',
+      base: baseIn || GEMINI_AI.base,
+      key: keyIn,
+      model: modelIn || GEMINI_AI.model
     };
     state.aiStatus = ''; state.aiOnline = false;
     saveSettings(); closeAiModal(); renderPrompts(); refreshAiUi(); checkAiConnection();
-    toast(state.ai.key ? 'AI 设置已保存，正在检测连接…' : '已清空 API Key');
+    toast(state.ai.key ? 'Gemini 设置已保存，正在检测连接…' : '已清空 API Key');
   }
   function openLightbox(url, title, desc, meta) {
     $('#lbImg').src = url; $('#lbTitle').textContent = title || '';
@@ -2373,7 +2691,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const gen = e.target.closest('[data-act="gen"]');
       if (gen) {
         if (state.busy) { toast('有任务正在执行，请稍候'); return; }
-        if (!state.ai.key) { openAiModal(); toast('先配置 AI 接口'); return; }
+        if (!state.ai.key) { openAiModal(); toast('先配置 Gemini API Key'); return; }
         const s = state.shots.find(x => x.id === gen.dataset.id); if (!s || s.busy) return;
         state.busy = true; const err = $('#genErr'); if (err) err.textContent = '';
         try {
@@ -2400,8 +2718,6 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     $('#btnAi').addEventListener('click', openAiModal);
     const aiPillEl = $('#aiPill');
     if (aiPillEl) { aiPillEl.style.cursor = 'pointer'; aiPillEl.addEventListener('click', openAiModal); }
-    const aiSegEl = $('#aiSeg');
-    if (aiSegEl) aiSegEl.addEventListener('click', e => { const b = e.target.closest('button[data-prov]'); if (b) pickAiSeg(b.dataset.prov); });
     $('#aiCancel').addEventListener('click', closeAiModal);
     $('#aiSave').addEventListener('click', saveAiModal);
     $('#aiModal').addEventListener('click', e => { if (e.target.id === 'aiModal') closeAiModal(); });
@@ -2413,15 +2729,38 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const yhOpenEl = $('#yhOpen'); if (yhOpenEl) yhOpenEl.addEventListener('click', openYhWindow);
     const yhReEl = $('#yhRecheck'); if (yhReEl) yhReEl.addEventListener('click', () => { checkYihua(true).then(ok => toast(ok ? '亦画已连接' : '还没连上，按弹窗里的 3 步检查')); });
     const yhModalEl = $('#yhModal'); if (yhModalEl) yhModalEl.addEventListener('click', e => { if (e.target.id === 'yhModal') closeYhModal(); });
-    const yhImgSel = $('#yhImgModel');
-    if (yhImgSel) yhImgSel.addEventListener('change', () => { state.yhCfg.imgSub = yhImgSel.value; saveSettings(); toast(yhImgSel.value ? '出图模型：' + yhImgSel.options[yhImgSel.selectedIndex].text : '出图模型：默认自动'); });
-    const yhVidSel = $('#yhVidModel');
-    if (yhVidSel) yhVidSel.addEventListener('change', () => { state.yhCfg.vidSub = yhVidSel.value; saveSettings(); toast(yhVidSel.value ? '视频模型：' + yhVidSel.options[yhVidSel.selectedIndex].text : '视频模型：默认自动'); });
+    // 成片库（独立页面）
+    const btnLib = $('#btnLib'); if (btnLib) btnLib.addEventListener('click', openLib);
+    const libBack = $('#libBack'); if (libBack) libBack.addEventListener('click', closeLib);
+    const libRefresh = $('#libRefresh'); if (libRefresh) libRefresh.addEventListener('click', () => { checkYihua(true).then(refreshYhUi); refreshLib(false); });
+    const libGrid = $('#libGrid');
+    if (libGrid) libGrid.addEventListener('click', e => {
+      const open = e.target.closest('[data-lib-open]');
+      if (open) { libOpenDetail(open.dataset.libOpen, false); return; }
+      const rn = e.target.closest('[data-lib-rename]');
+      if (rn) { libOpenDetail(rn.dataset.libRename, true); return; }
+      const dl = e.target.closest('[data-lib-dl]');
+      if (dl) { const it = lib.items.find(x => x.id === dl.dataset.libDl); if (it) libDownload(it); return; }
+    });
+    const libDetailBack = $('#libDetailBack'); if (libDetailBack) libDetailBack.addEventListener('click', closeLibDetail);
+    const libNameSave = $('#libNameSave'); if (libNameSave) libNameSave.addEventListener('click', libRename);
+    const libNameEl = $('#libName'); if (libNameEl) libNameEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); libRename(); } });
+    const libSavePromptEl = $('#libSavePrompt'); if (libSavePromptEl) libSavePromptEl.addEventListener('click', libSavePrompt);
+    const libReworkEl = $('#libRework'); if (libReworkEl) libReworkEl.addEventListener('click', libRework);
+    const libDownloadEl = $('#libDownload'); if (libDownloadEl) libDownloadEl.addEventListener('click', () => { const it = lib.items.find(x => x.id === lib.openId); if (it) libDownload(it); });
+    const libDeleteEl = $('#libDelete'); if (libDeleteEl) libDeleteEl.addEventListener('click', libDelete);
 
     // 大图
     $('#lbClose').addEventListener('click', closeLightbox);
     $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeAiModal(); closeYhModal(); } });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const ld = $('#libDetail');
+      if (ld && ld.classList.contains('on')) { closeLibDetail(); return; }
+      const lp = $('#libPage');
+      if (lp && lp.classList.contains('on')) { closeLib(); return; }
+      closeLightbox(); closeAiModal(); closeYhModal();
+    });
 
     // 步骤导航：一屏模式点击定位并高亮面板；窄屏滚动模式按滚动高亮
     const links = $$('#stepNav a');
@@ -2448,6 +2787,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     refreshYhUi();
     checkAiConnection();
     checkYihua();
+    refreshLib(true);
+    if (location.hash === '#lib') openLib();
     setInterval(() => { if (!document.hidden) checkYihua(); }, 30000);
   }
 
