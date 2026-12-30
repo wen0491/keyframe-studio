@@ -300,9 +300,113 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .yh-fixed{font-size:12px;color:var(--ink);padding:8px 12px;border-radius:10px;background:var(--fill);border:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #btnLib b{font-weight:600;color:var(--blue);margin-left:2px}
 
+/* ---------- 外壳：左侧 4 个页面 + 右侧内容 ---------- */
+.shell{display:flex;height:100vh;width:100%}
+.side{flex:none;width:210px;display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line2);padding:14px 10px 12px;gap:10px;z-index:30}
+.side-brand{display:flex;align-items:center;gap:8px;padding:4px 8px 12px;border-bottom:1px solid var(--line2)}
+.side-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+.side-brand b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.side-brand em{display:block;font-style:normal;font-size:10.5px;color:var(--faint);margin-top:1px}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.side-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);padding:10px 10px;border-radius:12px;cursor:pointer;text-align:left;transition:.15s}
+.side-item:hover{background:var(--soft)}
+.side-item i{flex:none;font-style:normal;font-size:10px;font-weight:600;color:var(--faint);letter-spacing:.02em}
+.side-item div{flex:1;min-width:0}
+.side-item b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.side-item span{display:block;font-size:10px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-item.on{background:var(--fill)}
+.side-item.on i{color:var(--blue)}
+.side-count{flex:none;min-width:20px;text-align:center;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:10.5px;font-weight:600}
+.side-item.on .side-count{background:var(--blue);color:#fff}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:10px 6px 2px;border-top:1px solid var(--line2)}
+.side-pills{display:flex;flex-wrap:wrap;gap:6px}
+.side-pills .ai-pill{font-size:10.5px}
+.side-btns{display:flex;gap:5px}
+.side-btn{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);height:28px;padding:0 8px;border-radius:999px;cursor:pointer;font-size:11.5px;white-space:nowrap;transition:.15s}
+.side-btn:hover{color:var(--ink);border-color:var(--faint)}
+.side-btn.solid{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.side-btn.solid:hover{background:var(--blue-hover);color:#fff}
+.save-tag{font-size:10px;color:var(--faint);text-align:center;white-space:nowrap}
+.main{flex:1;min-width:0;height:100vh;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:block}
+#homePage.on{overflow-y:auto}
+#viewWork.on{display:flex;flex-direction:column}
+#viewWork .app{height:100%}
+#libPage.on,#prodPage.on{display:flex;flex-direction:column}
+
+/* ---------- 01 读档（项目存档） ---------- */
+.home-main{max-width:1160px;margin:0 auto;padding:46px 32px 60px}
+.home-hero .eyebrow{margin:0 0 10px;font-size:12px;color:var(--faint);letter-spacing:.02em}
+.home-hero h1{margin:0 0 14px;font-size:clamp(30px,4vw,48px);font-weight:600;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
+.home-lead{margin:0 0 24px;max-width:540px;font-size:14px;line-height:1.75;color:var(--muted)}
+.home-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.home-actions .pill-btn{padding:10px 20px;font-size:13px}
+.home-actions .pill-btn.line{max-width:min(420px,86vw);overflow:hidden;text-overflow:ellipsis}
+.home-list{margin-top:48px}
+.home-list-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.home-list-head b{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.home-list-head span{font-size:12px;color:var(--faint)}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.arch-card{display:flex;gap:14px;align-items:stretch;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease;cursor:pointer}
+.arch-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.arch-cover{position:relative;flex:none;width:64px;height:114px;border-radius:11px;background:var(--fill);overflow:hidden;display:grid;place-items:center;color:var(--faint);font-size:10px}
+.arch-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.arch-cover b{position:absolute;left:5px;bottom:5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;font-weight:600}
+.arch-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:2px 0}
+.arch-name{font-size:14px;font-weight:600;line-height:1.4;color:var(--ink);word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arch-meta{font-size:10.5px;line-height:1.6;color:var(--faint);margin-top:4px}
+.arch-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.arch-acts .pill-btn{padding:5px 12px;font-size:11px}
+.arch-del{color:var(--danger)!important;font-size:11px;margin-left:auto}
+.home-empty{display:none;padding:46px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);font-size:12px;line-height:1.8}
+.home-empty .big{font-size:26px;color:var(--faint);margin-bottom:4px}
+.home-empty b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+
+/* ---------- 04 产品库 ---------- */
+.prodlib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1320px;margin:0 auto}
+.prod-card{display:flex;gap:12px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.prod-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.prod-cover{position:relative;flex:none;width:70px;height:112px;border-radius:11px;overflow:hidden;background:var(--fill);display:grid;place-items:center;color:var(--faint);font-size:10px}
+.prod-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-cover b{position:absolute;left:5px;bottom:5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:9.5px;font-weight:600}
+.prod-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.prod-pname{font-size:14px;font-weight:600;line-height:1.4;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-pmeta{font-size:10.5px;line-height:1.6;color:var(--faint);margin-top:3px}
+.prod-ang-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.prod-ang-chips span{font-size:9.5px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.prod-ed-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-width:980px;width:100%;margin:0 auto;padding-bottom:8px}
+.prod-ed-body .field{margin:0}
+.prod-ed-body input.inp,.prod-ed-body textarea.inp{background:var(--card)}
+.prod-ang-head{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:2px}
+.prod-ang-head b{font-size:13px;font-weight:600}
+.prod-ang-head b span{font-size:11px;color:var(--faint);font-weight:400;margin-left:4px}
+.prod-add-btn{position:relative;overflow:hidden;cursor:pointer;padding:6px 14px}
+.prod-add-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.prod-ang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.prod-ang{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--card);border:1px solid var(--line2)}
+.prod-ang-img{position:relative;width:100%;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--fill)}
+.prod-ang-img img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.prod-ang-img button{position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.prod-ang select{width:100%;font-size:11px}
+.prod-ang-name{font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-pick-card{max-width:540px}
+.prod-pick-list{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;margin-bottom:10px}
+.prod-pick-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);background:var(--fill);cursor:pointer;transition:.15s;text-align:left}
+.prod-pick-item:hover{border-color:var(--blue)}
+.prod-pick-item img{width:40px;height:64px;object-fit:cover;border-radius:8px;flex:none;background:var(--card)}
+.prod-pick-item div{flex:1;min-width:0}
+.prod-pick-item b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-pick-item span{display:block;font-size:10.5px;color:var(--faint);margin-top:2px}
+.prod-pick-item em{font-style:normal;font-size:11px;color:var(--blue);flex:none}
+.prod-pick-noimg{flex:none;width:40px;height:64px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:9.5px;color:var(--faint)}
+.prod-ang select{width:100%;font-size:11px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--card);color:var(--ink);outline:none}
+.prod-ed-empty{grid-column:1/-1;padding:26px 14px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.8}
+.pcard .pfrom{font-size:9.5px;color:var(--faint);padding:0 6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard.islib{border-color:rgba(0,113,227,.35)}
+
 /* ---------- 成片库页面 ---------- */
-.libpage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .22s ease}
-.libpage.on{opacity:1;pointer-events:auto}
+.libpage{background:var(--bg)}
 .lib-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:var(--glass);border-bottom:1px solid var(--line2);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .lib-brand{display:flex;align-items:center;gap:16px;min-width:0}
 .lib-back{flex:none;font-size:12px}
@@ -318,6 +422,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .lib-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .lib-thumb{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer;overflow:hidden}
 .lib-thumb video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.lib-thumb img{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.lib-thumb .yh-mini{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;backdrop-filter:blur(6px)}
+.lib-badge.img{background:rgba(0,113,227,.82)}
+.lib-badge.vid{background:rgba(0,0,0,.55)}
 .lib-badge{position:absolute;left:10px;top:10px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(6px)}
 .lib-badge.busy{background:var(--blue)}
 .lib-info{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px}
@@ -336,6 +444,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .lib-d-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(240px,350px) minmax(0,1fr);gap:24px;align-items:start}
 .lib-d-video{background:#000;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-height:calc(100vh - 110px)}
 .lib-d-video video{width:100%;max-height:calc(100vh - 110px);aspect-ratio:9/16;object-fit:contain;display:block;background:#000}
+.lib-d-video img{width:100%;max-height:calc(100vh - 110px);aspect-ratio:9/16;object-fit:contain;display:block;background:#000}
 .lib-d-form{min-height:0;overflow-y:auto;padding-right:4px;display:flex;flex-direction:column;gap:12px}
 .lib-d-form .field{margin:0}
 .lib-d-form textarea.inp{line-height:1.75;font-size:12px;min-height:170px;background:var(--card)}
@@ -355,9 +464,26 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   .lib-d-body{grid-template-columns:1fr;overflow-y:auto}
   .lib-d-video{max-height:52vh}
   .lib-d-video video{max-height:52vh;width:auto;margin:0 auto}
+  .lib-d-video img{max-height:52vh;width:auto;margin:0 auto}
 }
 
 /* ---------- smaller screens ---------- */
+@media (max-width:900px){
+  html,body{height:auto;overflow:auto}
+  .shell{flex-direction:column;height:auto;min-height:100vh}
+  .side{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line2);padding:8px 10px;gap:6px}
+  .side-brand{border-bottom:0;padding:0 6px 0 2px}
+  .side-nav{flex-direction:row;flex:1;gap:4px;overflow-x:auto}
+  .side-item{padding:7px 9px;width:auto}
+  .side-item span{display:none}
+  .side-foot{margin:0;flex-direction:row;align-items:center;border-top:0;padding:0;gap:6px}
+  .save-tag{display:none}
+  .main{height:auto;min-height:calc(100vh - 58px);position:relative}
+  .view{position:relative;min-height:calc(100vh - 58px)}
+  #viewWork .app{height:auto;min-height:calc(100vh - 58px)}
+  .home-main{padding:30px 16px 44px}
+  .home-grid,.prodlib-grid{grid-template-columns:1fr}
+}
 @media (max-width:1180px){
   html,body{height:auto;overflow:auto}
   .app{height:auto;min-height:100vh}
@@ -388,248 +514,353 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 </head>
 <body>
 
-<div class="app" id="top">
-  <header class="top">
-    <a class="mini-brand" href="#top">产拍拆解工作台-Wendy</a>
-
-    <nav class="pillnav" id="stepNav" aria-label="步骤">
-      <a href="#s1" class="on"><i>01</i>素材</a>
-      <a href="#s2"><i>02</i>产品</a>
-      <a href="#s3"><i>03</i>提示词</a>
-      <a href="#s4"><i>04</i>导出</a>
+<div class="shell">
+  <!-- ============ 左侧三个工作台页面 ============ -->
+  <aside class="side">
+    <div class="side-brand"><span class="dot"></span><div><b>产拍拆解工作台</b><em>Wendy</em></div></div>
+    <nav class="side-nav" id="sideNav" aria-label="工作台页面">
+      <button class="side-item on" data-view="arch" title="读档：选择之前保存的项目"><i>01</i><div><b>读档</b><span>选择项目</span></div></button>
+      <button class="side-item" data-view="work" title="操作台：拆关键帧 · 产品 · 提示词 · 出图出视频"><i>02</i><div><b>操作台</b><span>拆帧 · 提示词 · 出图</span></div></button>
+      <button class="side-item" data-view="lib" title="成片存档：操作台确认存入的图片和视频"><i>03</i><div><b>成片存档</b><span>已确认存入的图片 / 视频</span></div><b class="side-count" id="libCount">0</b></button>
+      <button class="side-item" data-view="prod" title="产品库：录入产品与多种拍摄角度，操作台一键提取"><i>04</i><div><b>产品库</b><span>命名产品 · 多角度录入</span></div><b class="side-count" id="prodCountNav">0</b></button>
     </nav>
-
-    <div class="top-right">
-      <span class="ai-pill" id="yhPill" title="亦画连接状态"><i></i><span id="yhPillText">检测亦画…</span></span>
-      <span class="ai-pill" id="aiPill" title="AI 接口状态"><i></i><span id="aiPillText">检测 AI 状态…</span></span>
-      <button class="icon-btn" id="btnAi" title="Gemini 接口设置" aria-label="Gemini 接口设置">⚙</button>
-      <div class="dock" role="toolbar" aria-label="外观与快捷操作">
-        <button class="dock-btn" id="btnLib" title="成片库：存放已生成的视频，可改文件名、改提示词返工">成片库 <b id="libCount">0</b></button>
-        <button class="dock-btn" id="themeToggle" title="切换深浅主题"><span id="themeIcon">☾</span></button>
-        <button class="dock-btn solid" id="btnExportTop" title="导出完整包">导出</button>
+    <div class="side-foot">
+      <div class="side-pills">
+        <span class="ai-pill" id="yhPill" title="亦画连接状态"><i></i><span id="yhPillText">检测亦画…</span></span>
+        <span class="ai-pill" id="aiPill" title="Gemini 接口状态"><i></i><span id="aiPillText">检测 AI 状态…</span></span>
       </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-left">
-      <p class="eyebrow">产拍素材 · 关键帧 · 提示词</p>
-      <h1>把素材，拆成关键帧与提示词。</h1>
-    </div>
-    <p class="lead">上传产拍素材，自动拆出非人像关键帧；再上传你的产品，自动写好图片提示词与视频提示词。</p>
-    <div class="proj-line">
-      <label for="projName">项目</label>
-      <input id="projName" type="text" placeholder="给这次拆解起个名字" autocomplete="off">
-    </div>
-  </section>
-
-  <main class="workspace">
-
-    <!-- ============ STEP 1 ============ -->
-    <section id="s1" class="step" title="支持多个角度、多条视频；浏览器本地切镜取帧，人物出镜自动识别或一键排除">
-      <div class="sec-head">
-        <div class="sec-no">01</div>
-        <div class="sec-txt"><h2>拆出非人像关键帧</h2></div>
+      <div class="side-btns">
+        <button class="side-btn" id="btnAi" title="Gemini 接口设置">⚙ 设置</button>
+        <button class="side-btn" id="themeToggle" title="切换深浅主题"><span id="themeIcon">☾</span></button>
+        <button class="side-btn solid" id="btnExportTop" title="导出完整包">导出</button>
       </div>
-      <div class="cols">
-        <div class="glass pad">
-          <label class="drop" id="dropVideos">
-            <span class="ico">＋</span>
-            <b>上传 / 拖入产拍视频</b>
-            <span>MP4 · MOV · WebM，可多选</span>
-            <input id="fileVideos" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" multiple>
-          </label>
+      <span class="save-tag" id="saveState" title="改动会自动存档在这台电脑的浏览器里，刷新不丢">自动存档</span>
+    </div>
+  </aside>
 
-          <div class="row between" style="margin-top:10px">
-            <span class="mini-label">切点灵敏度</span>
-            <select id="sensitivity" class="inp slim" style="width:auto">
-              <option value="mid" selected>标准</option>
-              <option value="low">保守</option>
-              <option value="high">灵敏</option>
-            </select>
-          </div>
+  <div class="main" id="mainArea">
 
-          <div class="vlist" id="videoList"></div>
-          <div class="hint" id="vidCount" style="margin-top:8px">还没有视频。</div>
-        </div>
-
-        <div class="glass shots-panel">
-          <div class="shot-toolbar" id="shotToolbar">
-            <button class="chip on" data-filter="all">全部 <b id="cAll">0</b></button>
-            <button class="chip" data-filter="keep"><span class="dot" style="background:#8fce5c"></span>保留 <b id="cKeep">0</b></button>
-            <button class="chip" data-filter="exclude"><span class="dot" style="background:#c3c7da"></span>已排除 <b id="cEx">0</b></button>
-            <button class="chip" data-filter="suspect"><span class="dot" style="background:#e3b25a"></span>疑似人像 <b id="cSus">0</b></button>
-            <span style="flex:1"></span>
-            <button class="tlink" id="btnPortraitAI" title="需要连接 AI；自动判断人像并排除">AI 预筛人像</button>
-            <button class="tlink" id="btnExcludeSuspect">排除疑似</button>
-            <button class="tlink" id="btnKeepAll">全部保留</button>
+    <!-- ============ 页面 01：读档（选择项目） ============ -->
+    <section class="view on" id="homePage" aria-hidden="false">
+      <div class="home-main">
+        <section class="home-hero">
+          <p class="eyebrow">读档 · 产拍素材 · 关键帧 · 提示词 · 成片</p>
+          <h1>把素材，拆成关键帧与提示词。</h1>
+          <p class="home-lead">每次拆解都会自动存档在这台电脑的浏览器里：刷新、关页面再打开都不会丢，从下面选择存档继续做。</p>
+          <div class="home-actions">
+            <button class="pill-btn ink" id="homeNew">＋ 新建拆解项目</button>
+            <button class="pill-btn line" id="homeContinue" style="display:none">继续上次</button>
           </div>
-          <div id="shotStatus" class="hint" style="padding:8px 12px 0;display:none"></div>
-          <div class="shot-grid" id="shotGrid"></div>
-          <div class="empty" id="emptyShots">
-            <div class="big">◌</div>
-            <b>这里会出现拆出来的关键帧</b>
-            上传左侧视频后自动切镜、取帧并标出疑似人像。
+        </section>
+        <section class="home-list">
+          <div class="home-list-head"><b>我的存档</b><span id="homeArchCount">0 个</span></div>
+          <div class="home-grid" id="homeGrid"></div>
+          <div class="home-empty" id="homeEmpty">
+            <div class="big">◫</div>
+            <b>还没有存档</b>
+            点上面「新建拆解项目」开始：上传视频、上传产品图、生成提示词，关键帧、提示词和产品图都会自动保存。
           </div>
-        </div>
+        </section>
       </div>
     </section>
 
-    <!-- ============ STEP 2 ============ -->
-    <section id="s2" class="step" title="上传新品参考图后 AI 会先写产品锚点，再和保留的关键帧一起生成提示词">
-      <div class="sec-head">
-        <div class="sec-no">02</div>
-        <div class="sec-txt"><h2>上传替换产品</h2></div>
-      </div>
-      <div class="cols2">
-        <div class="glass pad">
-          <div class="row between">
-            <b class="card-title">产品 / 道具参考图</b>
-            <span class="mini-label">正面 · 背面 · 瓶盖 · 质地</span>
-          </div>
-          <label class="drop compact" id="dropProd">
-            <span class="ico">＋</span>
-            <b>上传产品参考图</b>
-            <span>PNG · JPG · WebP，可多选</span>
-            <input id="fileProd" type="file" accept="image/*" multiple>
-          </label>
-          <div class="prod-grid" id="prodGallery"></div>
-          <div class="hint" id="emptyProd" style="margin-top:8px">尚未上传产品图。不上传也可以直接手写锚点。</div>
-        </div>
+    <!-- ============ 页面 02：操作台（原工作台） ============ -->
+    <section class="view" id="viewWork" aria-hidden="true">
+      <div class="app" id="top">
+        <header class="top">
+          <span class="mini-brand">操作台</span>
+          <nav class="pillnav" id="stepNav" aria-label="步骤">
+            <a href="#s1" class="on"><i>01</i>素材</a>
+            <a href="#s2"><i>02</i>产品</a>
+            <a href="#s3"><i>03</i>提示词</a>
+            <a href="#s4"><i>04</i>导出</a>
+          </nav>
+          <div class="top-right"><span class="hint" id="topProjName" style="font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px"></span></div>
+        </header>
 
-        <div class="glass pad">
-          <div class="row between" style="margin-bottom:8px">
-            <b class="card-title">产品锚点与全局要求</b>
-            <span class="tag-soft" id="anchorTag">待上传产品图后自动识别</span>
+        <section class="hero">
+          <div class="hero-left">
+            <p class="eyebrow">产拍素材 · 关键帧 · 提示词</p>
+            <h1>把素材，拆成关键帧与提示词。</h1>
+          </div>
+          <p class="lead">上传产拍素材，自动拆出非人像关键帧；再上传你的产品，自动写好图片提示词与视频提示词。</p>
+          <div class="proj-line">
+            <label for="projName">项目</label>
+            <input id="projName" type="text" placeholder="给这次拆解起个名字" autocomplete="off">
+          </div>
+        </section>
+
+        <main class="workspace">
+
+          <!-- STEP 1 -->
+          <section id="s1" class="step" title="支持多个角度、多条视频；浏览器本地切镜取帧，人物出镜自动识别或一键排除">
+            <div class="sec-head">
+              <div class="sec-no">01</div>
+              <div class="sec-txt"><h2>拆出非人像关键帧</h2></div>
+            </div>
+            <div class="cols">
+              <div class="glass pad">
+                <label class="drop" id="dropVideos">
+                  <span class="ico">＋</span>
+                  <b>上传 / 拖入产拍视频</b>
+                  <span>MP4 · MOV · WebM，可多选</span>
+                  <input id="fileVideos" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" multiple>
+                </label>
+
+                <div class="row between" style="margin-top:10px">
+                  <span class="mini-label">切点灵敏度</span>
+                  <select id="sensitivity" class="inp slim" style="width:auto">
+                    <option value="mid" selected>标准</option>
+                    <option value="low">保守</option>
+                    <option value="high">灵敏</option>
+                  </select>
+                </div>
+
+                <div class="vlist" id="videoList"></div>
+                <div class="hint" id="vidCount" style="margin-top:8px">还没有视频。</div>
+              </div>
+
+              <div class="glass shots-panel">
+                <div class="shot-toolbar" id="shotToolbar">
+                  <button class="chip on" data-filter="all">全部 <b id="cAll">0</b></button>
+                  <button class="chip" data-filter="keep"><span class="dot" style="background:#8fce5c"></span>保留 <b id="cKeep">0</b></button>
+                  <button class="chip" data-filter="exclude"><span class="dot" style="background:#c3c7da"></span>已排除 <b id="cEx">0</b></button>
+                  <button class="chip" data-filter="suspect"><span class="dot" style="background:#e3b25a"></span>疑似人像 <b id="cSus">0</b></button>
+                  <span style="flex:1"></span>
+                  <button class="tlink" id="btnPortraitAI" title="需要连接 AI；自动判断人像并排除">AI 预筛人像</button>
+                  <button class="tlink" id="btnExcludeSuspect">排除疑似</button>
+                  <button class="tlink" id="btnKeepAll">全部保留</button>
+                </div>
+                <div id="shotStatus" class="hint" style="padding:8px 12px 0;display:none"></div>
+                <div class="shot-grid" id="shotGrid"></div>
+                <div class="empty" id="emptyShots">
+                  <div class="big">◌</div>
+                  <b>这里会出现拆出来的关键帧</b>
+                  上传左侧视频后自动切镜、取帧并标出疑似人像。
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section id="s2" class="step" title="上传新品参考图后 AI 会先写产品锚点，再和保留的关键帧一起生成提示词">
+            <div class="sec-head">
+              <div class="sec-no">02</div>
+              <div class="sec-txt"><h2>上传替换产品</h2></div>
+            </div>
+            <div class="cols2">
+              <div class="glass pad">
+                <div class="row between">
+                  <b class="card-title">产品 / 道具参考图</b>
+                  <span class="row" style="gap:6px;flex-wrap:nowrap">
+                    <button class="pill-btn line" id="btnPickProd" title="从左侧「04 产品库」选一个产品，一次带入它所有拍摄角度" style="padding:4px 11px;font-size:11px">从产品库提取</button>
+                  </span>
+                </div>
+                <div class="hint" style="margin:4px 0 2px">可从产品库直接提取已录入的产品角度图；也可手动上传。</div>
+                <label class="drop compact" id="dropProd">
+                  <span class="ico">＋</span>
+                  <b>上传产品参考图</b>
+                  <span>PNG · JPG · WebP，可多选</span>
+                  <input id="fileProd" type="file" accept="image/*" multiple>
+                </label>
+                <div class="prod-grid" id="prodGallery"></div>
+                <div class="hint" id="emptyProd" style="margin-top:8px">尚未上传产品图。不上传也可以直接手写锚点。</div>
+              </div>
+
+              <div class="glass pad">
+                <div class="row between" style="margin-bottom:8px">
+                  <b class="card-title">产品锚点与全局要求</b>
+                  <span class="tag-soft" id="anchorTag">待上传产品图后自动识别</span>
+                </div>
+
+                <div class="field">
+                  <label for="anchorCN">中文产品锚点</label>
+                  <textarea id="anchorCN" class="inp" rows="4" placeholder="上传产品图后自动写入；也可以直接手写：外形、材质与透明度、瓶盖、瓶身文字、底部小字……"></textarea>
+                </div>
+                <div class="field" style="margin-top:8px">
+                  <label for="globalNote">道具 / 全局要求（每个镜头都会带上，可留空）</label>
+                  <textarea id="globalNote" class="inp" rows="2" placeholder="例：冰箱上层冰块＝方形透明冰块；冰箱下层每支产品需整支包裹透明冰壳……"></textarea>
+                </div>
+                <div class="row" style="margin-top:8px">
+                  <button class="tlink" id="btnResetAnchor">填入上次示例（Z:SEA 爽肤水）</button>
+                  <span class="hint">改动自动保存在本机</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section id="s3" class="step" title="保留镜头 + 产品图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文">
+            <div class="sec-head">
+              <div class="sec-no">03</div>
+              <div class="sec-txt"><h2>图片提示词 &amp; 视频提示词</h2></div>
+            </div>
+
+            <div class="glass prompts-panel">
+              <div class="genbar">
+                <button class="pill-btn ink" id="btnGenAll">全部重新生成</button>
+                <button class="pill-btn line" id="btnYhAll" title="把有图片提示词的保留镜头逐个提交给亦画出图">全部亦画出图</button>
+                <span class="status" id="genStatus"></span>
+                <span class="err" id="genErr"></span>
+                <span style="flex:1"></span>
+                <span class="hint" id="genTip"></span>
+              </div>
+              <div class="banner" id="noKeyBanner" style="display:none"></div>
+              <div id="promptList"></div>
+              <div class="empty" id="emptyPrompts">
+                <div class="big">✎</div>
+                <b>还没有可生成提示词的镜头</b>
+                先在左侧拆出关键帧，并把非人像镜头标为「保留」。
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- STEP 4 -->
+        <section id="s4" class="step exportbar glass">
+          <div class="sec-head">
+            <div class="sec-no">04</div>
+            <div class="sec-txt"><h2>按固定格式导出</h2></div>
           </div>
 
-          <div class="field">
-            <label for="anchorCN">中文产品锚点</label>
-            <textarea id="anchorCN" class="inp" rows="4" placeholder="上传产品图后自动写入；也可以直接手写：外形、材质与透明度、瓶盖、瓶身文字、底部小字……"></textarea>
+          <div class="exp-grid">
+            <div class="stat"><b id="stShots">0</b><span>保留镜头</span></div>
+            <div class="stat"><b id="stSources">0</b><span>素材视频</span></div>
+            <div class="stat"><b id="stProd">0</b><span>产品参考图</span></div>
+            <div class="stat"><b id="stReady">0</b><span>已生成提示词</span></div>
           </div>
-          <div class="field" style="margin-top:8px">
-            <label for="globalNote">道具 / 全局要求（每个镜头都会带上，可留空）</label>
-            <textarea id="globalNote" class="inp" rows="2" placeholder="例：冰箱上层冰块＝方形透明冰块；冰箱下层每支产品需整支包裹透明冰壳……"></textarea>
+
+          <div class="exp-btns">
+            <button class="pill-btn ink" id="btnFullZip">下载完整包 ZIP</button>
+            <button class="pill-btn line" id="btnMd">拆解文档 MD</button>
+            <button class="pill-btn line" id="btnTxt">提示词 TXT</button>
+            <button class="pill-btn line" id="btnFramesZip">关键帧图片 ZIP</button>
           </div>
-          <div class="row" style="margin-top:8px">
-            <button class="tlink" id="btnResetAnchor">填入上次示例（Z:SEA 爽肤水）</button>
-            <span class="hint">改动自动保存在本机</span>
-          </div>
-        </div>
+
+          <div class="hint" id="dlHint" style="display:none"></div>
+          <div class="hint export-hint">点击导出会弹出系统「另存为」窗口自选保存路径（Edge / Chrome）；完整包内含 <code>拆解_镜头与提示词.md</code> · <code>提示词.txt</code> · <code>关键帧图片.zip</code>，文档只含中文「图片提示词」+「视频提示词」。改动会自动存档，刷新不丢。</div>
+        </section>
       </div>
     </section>
 
-    <!-- ============ STEP 3 ============ -->
-    <section id="s3" class="step" title="保留镜头 + 产品图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文">
-      <div class="sec-head">
-        <div class="sec-no">03</div>
-        <div class="sec-txt"><h2>图片提示词 &amp; 视频提示词</h2></div>
-      </div>
-
-      <div class="glass prompts-panel">
-        <div class="genbar">
-          <button class="pill-btn ink" id="btnGenAll">全部重新生成</button>
-          <button class="pill-btn line" id="btnYhAll" title="把有图片提示词的保留镜头逐个提交给亦画出图">全部亦画出图</button>
-          <span class="status" id="genStatus"></span>
-          <span class="err" id="genErr"></span>
-          <span style="flex:1"></span>
-          <span class="hint" id="genTip"></span>
+    <!-- ============ 页面 03：成片存档（操作台确认存入的图片 / 视频） ============ -->
+    <section class="view libpage" id="libPage" aria-hidden="true">
+      <header class="lib-top">
+        <div class="lib-brand">
+          <div class="lib-title"><b>成片存档</b><span>在操作台点「存入存档」确认后，图片 / 视频才会进到这里 · 可改名、改提示词返工（视频）</span></div>
         </div>
-        <div class="banner" id="noKeyBanner" style="display:none"></div>
-        <div id="promptList"></div>
-        <div class="empty" id="emptyPrompts">
-          <div class="big">✎</div>
-          <b>还没有可生成提示词的镜头</b>
-          先在左侧拆出关键帧，并把非人像镜头标为「保留」。
+        <div class="lib-tools">
+          <span class="ai-pill" id="libPill"><i></i><span id="libPillText">检测亦画…</span></span>
+          <button class="pill-btn line" id="libRefresh">刷新</button>
+        </div>
+      </header>
+
+      <div class="lib-banner" id="libBanner" style="display:none"></div>
+
+      <div class="lib-scroll">
+        <div class="lib-grid" id="libGrid"></div>
+        <div class="lib-empty" id="libEmpty">
+          <div class="big">▣</div>
+          <b>成片存档还是空的</b>
+          到「操作台」第 03 步：亦画出图 / 出视频后，点结果下面的「存入存档」确认，图片或视频才会存进这里。
         </div>
       </div>
-    </section>
 
-  </main>
-
-  <!-- ============ STEP 4 ============ -->
-  <section id="s4" class="step exportbar glass">
-    <div class="sec-head">
-      <div class="sec-no">04</div>
-      <div class="sec-txt"><h2>按固定格式导出</h2></div>
-    </div>
-
-    <div class="exp-grid">
-      <div class="stat"><b id="stShots">0</b><span>保留镜头</span></div>
-      <div class="stat"><b id="stSources">0</b><span>素材视频</span></div>
-      <div class="stat"><b id="stProd">0</b><span>产品参考图</span></div>
-      <div class="stat"><b id="stReady">0</b><span>已生成提示词</span></div>
-    </div>
-
-    <div class="exp-btns">
-      <button class="pill-btn ink" id="btnFullZip">下载完整包 ZIP</button>
-      <button class="pill-btn line" id="btnMd">拆解文档 MD</button>
-      <button class="pill-btn line" id="btnTxt">提示词 TXT</button>
-      <button class="pill-btn line" id="btnFramesZip">关键帧图片 ZIP</button>
-    </div>
-
-    <div class="hint" id="dlHint" style="display:none"></div>
-    <div class="hint export-hint">点击导出会弹出系统「另存为」窗口自选保存路径（Edge / Chrome）；完整包内含 <code>拆解_镜头与提示词.md</code> · <code>提示词.txt</code> · <code>关键帧图片.zip</code>，文档只含中文「图片提示词」+「视频提示词」。全程本机处理，刷新会清空已拆素材。</div>
-  </section>
-</div>
-
-<!-- ============ 成片库（独立页面） ============ -->
-<div class="libpage" id="libPage" aria-hidden="true">
-  <header class="lib-top">
-    <div class="lib-brand">
-      <button class="tlink lib-back" id="libBack">← 返回工作台</button>
-      <div class="lib-title"><b>成片库</b><span>亦画 · banana3 出图 · seedance2.5稳定版 出片 · 可改名 / 改提示词返工</span></div>
-    </div>
-    <div class="lib-tools">
-      <span class="ai-pill" id="libPill"><i></i><span id="libPillText">检测亦画…</span></span>
-      <button class="pill-btn line" id="libRefresh">刷新</button>
-    </div>
-  </header>
-
-  <div class="lib-banner" id="libBanner" style="display:none"></div>
-
-  <div class="lib-scroll">
-    <div class="lib-grid" id="libGrid"></div>
-    <div class="lib-empty" id="libEmpty">
-      <div class="big">▣</div>
-      <b>成片库还是空的</b>
-      回到工作台第 03 步点「亦画出视频」，生成完成后视频会自动存进这里。
-    </div>
-  </div>
-
-  <!-- 成片详情 / 返工 -->
-  <div class="lib-detail" id="libDetail" aria-hidden="true">
-    <div class="lib-detail-card">
-      <div class="lib-d-head">
-        <button class="tlink" id="libDetailBack">← 返回成片库</button>
-        <span class="yh-tag">成片 · 可改名 / 改提示词返工</span>
-      </div>
-      <div class="lib-d-body">
-        <div class="lib-d-video"><video id="libVideo" controls playsinline preload="metadata"></video></div>
-        <div class="lib-d-form">
-          <div class="field">
-            <label for="libName">文件名（保存和下载时用这个名字）</label>
-            <div class="lib-rename">
-              <input id="libName" class="inp" type="text" spellcheck="false" autocomplete="off">
-              <button class="pill-btn line" id="libNameSave">保存文件名</button>
+      <!-- 存档详情 / 返工 -->
+      <div class="lib-detail" id="libDetail" aria-hidden="true">
+        <div class="lib-detail-card">
+          <div class="lib-d-head">
+            <button class="tlink" id="libDetailBack">← 返回成片存档</button>
+            <span class="yh-tag" id="libKindTag">成片 · 可改名 / 改提示词返工</span>
+          </div>
+          <div class="lib-d-body">
+            <div class="lib-d-video">
+              <video id="libVideo" controls playsinline preload="metadata"></video>
+              <img id="libImg" alt="存档图片" style="display:none">
+            </div>
+            <div class="lib-d-form">
+              <div class="field">
+                <label for="libName">文件名（保存和下载时用这个名字）</label>
+                <div class="lib-rename">
+                  <input id="libName" class="inp" type="text" spellcheck="false" autocomplete="off">
+                  <button class="pill-btn line" id="libNameSave">保存文件名</button>
+                </div>
+              </div>
+              <div class="field lib-prompt-field">
+                <label for="libPrompt" id="libPromptLabel">视频提示词（在这里改，改完点「返工重生成」用新提示词重新出片）</label>
+                <textarea id="libPrompt" class="inp" rows="8" spellcheck="false"></textarea>
+              </div>
+              <div class="lib-d-meta" id="libMeta"></div>
+              <div class="ai-result" id="libMsg"></div>
+              <div class="lib-d-actions">
+                <button class="pill-btn ink" id="libRework">返工重生成</button>
+                <button class="pill-btn line" id="libSavePrompt">只保存提示词</button>
+                <button class="pill-btn line" id="libDownload">下载</button>
+                <span style="flex:1"></span>
+                <button class="tlink lib-del" id="libDelete">删除</button>
+              </div>
             </div>
           </div>
-          <div class="field lib-prompt-field">
-            <label for="libPrompt">视频提示词（在这里改，改完点「返工重生成」用新提示词重新出片）</label>
-            <textarea id="libPrompt" class="inp" rows="8" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面 04：产品库（命名产品 + 多种拍摄角度录入，供操作台提取） ============ -->
+    <section class="view libpage" id="prodPage" aria-hidden="true">
+      <header class="lib-top">
+        <div class="lib-brand">
+          <div class="lib-title"><b>产品库</b><span>录入产品与多种拍摄角度（可命名）· 到「02 操作台」第 02 步点「从产品库提取」直接带入</span></div>
+        </div>
+        <div class="lib-tools">
+          <span class="tag-soft" id="prodCount">0 个产品</span>
+          <button class="pill-btn ink" id="prodNew">＋ 新建产品</button>
+        </div>
+      </header>
+
+      <div class="lib-scroll">
+        <div class="prodlib-grid" id="prodLibGrid"></div>
+        <div class="lib-empty" id="prodEmpty">
+          <div class="big">◫</div>
+          <b>还没有录入产品</b>
+          点右上角「新建产品」，填产品名称，再把这个产品的各个拍摄角度（正面 / 45°侧角 / 背面 / 瓶盖 / 瓶身文字 / 质地 …）一次或分批传进来；改动自动保存。
+        </div>
+      </div>
+
+      <!-- 产品编辑 -->
+      <div class="lib-detail" id="prodEditor" aria-hidden="true">
+        <div class="lib-detail-card">
+          <div class="lib-d-head">
+            <button class="tlink" id="prodEdBack">← 返回产品库</button>
+            <span class="yh-tag" id="prodEdTag">产品信息</span>
           </div>
-          <div class="lib-d-meta" id="libMeta"></div>
-          <div class="ai-result" id="libMsg"></div>
-          <div class="lib-d-actions">
-            <button class="pill-btn ink" id="libRework">返工重生成</button>
-            <button class="pill-btn line" id="libSavePrompt">只保存提示词</button>
-            <button class="pill-btn line" id="libDownload">下载成片</button>
+          <div class="prod-ed-body">
+            <div class="field">
+              <label for="prodName">产品名称（命名，用于在操作台区分）</label>
+              <input id="prodName" class="inp" type="text" placeholder="例：Z:SEA 光耀控油美白爽肤水" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="prodNote">备注 / 产品锚点（可选；操作台锚点为空时提取会自动带入）</label>
+              <textarea id="prodNote" class="inp" rows="3" placeholder="外形、材质、瓶盖、瓶身文字、卖点……可留空"></textarea>
+            </div>
+            <div class="prod-ang-head">
+              <b>拍摄角度 <span id="prodAngCount">0 张</span></b>
+              <label class="pill-btn line prod-add-btn" for="prodAngFiles">＋ 上传角度图片（可多选）
+                <input id="prodAngFiles" type="file" accept="image/*" multiple>
+              </label>
+            </div>
+            <div class="prod-ang-grid" id="prodAngGrid"></div>
+            <div class="hint">每个角度上传后可在图片下方选择角度名称；点图片可放大查看；改动会自动保存。</div>
+          </div>
+          <div class="lib-d-actions" style="flex:none;max-width:980px;width:100%;margin:10px auto 0">
+            <button class="pill-btn ink" id="prodSave">保存并返回</button>
             <span style="flex:1"></span>
-            <button class="tlink lib-del" id="libDelete">删除</button>
+            <button class="tlink lib-del" id="prodDelete">删除产品</button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
   </div>
 </div>
 
@@ -655,7 +886,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 <div class="modal" id="yhModal" role="dialog" aria-modal="true" aria-labelledby="yhTitle">
   <div class="modal-card">
     <h3 id="yhTitle">亦画连接</h3>
-    <p>工作台通过本机桥接调用你的亦画账号：banana3 出图 → seedance2.5稳定版 出视频；生成的视频自动存入「成片库」。</p>
+    <p>工作台通过本机桥接调用你的亦画账号：banana3 出图 → seedance2.5稳定版 出视频。生成的图片 / 视频不会自动进存档，在操作台点「存入存档」确认后才会进左侧「成片存档」。</p>
     <div class="yh-steps">
       <div><b>①</b><span>双击工作台同目录的 <code>start-yihua-bridge.cmd</code>（黑窗保持开着）。</span></div>
       <div><b>②</b><span>会自动弹出一个独立的 Edge 窗口，在里面用钉钉扫码登录亦画；只需登录一次，窗口别关。</span></div>
@@ -670,6 +901,19 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <button class="tlink" id="yhOpen">打开登录窗口</button>
       <button class="tlink" id="yhRecheck">重新检测</button>
       <button class="pill-btn ink" id="yhClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="prodPickModal" role="dialog" aria-modal="true" aria-labelledby="prodPickTitle">
+  <div class="modal-card prod-pick-card">
+    <h3 id="prodPickTitle">从产品库提取产品</h3>
+    <p>选择产品后，会把它已录入的全部拍摄角度图加入操作台第 02 步「产品 / 道具参考图」，并保留角度名称。</p>
+    <div class="prod-pick-list" id="prodPickList"></div>
+    <div class="hint" id="prodPickEmpty" style="display:none;padding:8px 0 12px">产品库还是空的：先到左侧「04 产品库」录入产品与拍摄角度。</div>
+    <div class="modal-foot">
+      <button class="tlink" id="prodPickGo">去产品库录入</button>
+      <button class="pill-btn ink" id="prodPickClose">关闭</button>
     </div>
   </div>
 </div>
@@ -989,7 +1233,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     aiSeg: 'gemini',
     yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
     yhModels: null, yhCfg: { imgSub: YH_IMG_SUB, vidSub: YH_VID_SUB },
-    autoTimer: null, busy: false
+    autoTimer: null, busy: false,
+    // 当前打开的本地存档（IndexedDB）
+    currentProjectId: '', archName: '', archDefaultName: '', archCreatedAt: 0, archUpdatedAt: 0
   };
 
   /* ---------- 持久化（仅文本类设置） ---------- */
@@ -1352,6 +1598,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     }).join('');
     const n = state.videos.length;
     $('#vidCount').textContent = n ? `共 ${n} 条视频 · 已拆出 ${state.shots.length} 个镜头` : '还没有视频，先上传一条试试。';
+    scheduleArchive();
   }
 
   /* =========================================================
@@ -1394,6 +1641,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><b>这个分类下没有镜头</b>换个筛选条件看看。</div>`;
     }
     updateCounts();
+    scheduleArchive();
   }
 
   /* =========================================================
@@ -1401,18 +1649,22 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
      ========================================================= */
   function renderProducts() {
     const g = $('#prodGallery'); if (!g) return;
-    g.innerHTML = state.productImgs.map(p => `
-      <div class="pcard" data-pid="${p.id}">
+    g.innerHTML = state.productImgs.map(p => {
+      const labels = PRODUCT_LABELS.includes(p.label) ? PRODUCT_LABELS : [p.label, ...PRODUCT_LABELS];
+      return `
+      <div class="pcard${p.fromName ? ' islib' : ''}" data-pid="${p.id}" title="${esc(p.fromName ? '来自产品库：' + p.fromName + (p.angle ? ' · ' + p.angle : '') : (p.name || ''))}">
         <div class="pic">
-          <img src="${p.url}" alt="${esc(p.label)}" data-zoom-prod="${p.id}">
+          <img src="${p.url}" alt="${esc(p.label)}${p.fromName ? ' · ' + esc(p.fromName) : ''}" data-zoom-prod="${p.id}">
           <button class="rm" data-pdel="${p.id}" title="移除">×</button>
         </div>
         <div class="lab">
           <select data-plabel="${p.id}">
-            ${PRODUCT_LABELS.map(l => `<option ${l === p.label ? 'selected' : ''}>${l}</option>`).join('')}
+            ${labels.map(l => `<option ${l === p.label ? 'selected' : ''}>${esc(l)}</option>`).join('')}
           </select>
         </div>
-      </div>`).join('');
+        ${p.fromName ? `<div class="pfrom">${esc(p.fromName)}</div>` : ''}
+      </div>`;
+    }).join('');
     $('#emptyProd').style.display = state.productImgs.length ? 'none' : 'block';
     updateStats();
   }
@@ -1501,6 +1753,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     set('#stShots', keeps.length); set('#stSources', state.videos.length);
     set('#stProd', state.productImgs.length); set('#stReady', ready);
     updateCounts();
+    scheduleArchive();
   }
 
   /* =========================================================
@@ -1891,7 +2144,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
      亦画生成（本机桥接 127.0.0.1:8766：关键帧+产品图 → 出图 → 视频）
      ========================================================= */
   function yhState(s) {
-    if (!s.yh) s.yh = { imgId: '', imgStatus: '', imgResults: [], imgErr: '', imgModel: '', vidId: '', vidStatus: '', vidResults: [], vidErr: '', vidModel: '' };
+    if (!s.yh) s.yh = { imgId: '', imgStatus: '', imgResults: [], imgErr: '', imgModel: '', vidId: '', vidStatus: '', vidResults: [], vidErr: '', vidModel: '', imgSaved: [], vidSaved: [] };
+    if (!Array.isArray(s.yh.imgSaved)) s.yh.imgSaved = [];
+    if (!Array.isArray(s.yh.vidSaved)) s.yh.vidSaved = [];
     return s.yh;
   }
   function yhStatusText(s) {
@@ -1922,10 +2177,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         <span class="yh-st${errCls}">${esc(yhStatusText(s))}</span>
       </div>`;
     if (y.imgResults.length) {
-      html += `<div class="yh-res">${y.imgResults.map(u => `<div class="yh-item"><img src="${esc(u)}" alt="亦画生成的图片" data-yh-zoom="${esc(u)}" data-id="${s.id}" loading="lazy"><button class="yh-mini" data-yh-dl="${esc(u)}" data-yh-kind="image" data-id="${s.id}">保存图</button></div>`).join('')}</div>`;
+      html += `<div class="yh-res">${y.imgResults.map(u => `<div class="yh-item"><img src="${esc(u)}" alt="亦画生成的图片" data-yh-zoom="${esc(u)}" data-id="${s.id}" loading="lazy"><div class="yh-vacts"><button class="yh-mini" data-yh-dl="${esc(u)}" data-yh-kind="image" data-id="${s.id}">保存图</button><button class="yh-mini" data-lib-put="image" data-url="${esc(u)}" data-id="${s.id}">${y.imgSaved.includes(u) ? '✓ 已存入存档' : '存入存档'}</button></div></div>`).join('')}</div>`;
     }
     if (y.vidResults.length) {
-      html += `<div class="yh-res">${y.vidResults.map(u => `<div class="yh-item vid"><div class="yh-vwrap" data-yh-vplay="${esc(u)}" data-id="${s.id}" title="点击放大预览 9:16 成片"><video src="${esc(u)}" muted loop autoplay playsinline preload="metadata"></video><span class="yh-vbig">▶ 放大预览</span></div><div class="yh-vacts"><button class="yh-mini" data-yh-vplay="${esc(u)}" data-id="${s.id}">放大看</button><button class="yh-mini" data-yh-dl="${esc(u)}" data-yh-kind="video" data-id="${s.id}">保存视频</button></div></div>`).join('')}</div>`;
+      html += `<div class="yh-res">${y.vidResults.map(u => `<div class="yh-item vid"><div class="yh-vwrap" data-yh-vplay="${esc(u)}" data-id="${s.id}" title="点击放大预览 9:16 成片"><video src="${esc(u)}" muted loop autoplay playsinline preload="metadata"></video><span class="yh-vbig">▶ 放大预览</span></div><div class="yh-vacts"><button class="yh-mini" data-yh-vplay="${esc(u)}" data-id="${s.id}">放大看</button><button class="yh-mini" data-yh-dl="${esc(u)}" data-yh-kind="video" data-id="${s.id}">保存视频</button><button class="yh-mini" data-lib-put="video" data-url="${esc(u)}" data-id="${s.id}">${y.vidSaved.includes(u) ? '✓ 已存入存档' : '存入存档'}</button></div></div>`).join('')}</div>`;
     }
     html += `</div>`;
     return html;
@@ -2036,7 +2291,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
       const prompt = (s.img || '').trim();
       if (!prompt) { toast('先生成或填写图片提示词'); return; }
-      y.imgErr = ''; y.imgResults = []; y.imgStatus = 'uploading'; refreshYhBox(s);
+      y.imgErr = ''; y.imgResults = []; y.imgSaved = []; y.imgStatus = 'uploading'; refreshYhBox(s);
       try {
         const images = [await blobToJpegDataURL(s.blob, 1280, 0.9)];
         for (const p of state.productImgs.slice(0, 4)) images.push(await blobToJpegDataURL(p.blob, 800, 0.88));
@@ -2055,7 +2310,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!y.imgResults.length) { toast('先用亦画出图，再用结果图做视频首帧'); return; }
     const prompt = (s.vid || '').trim();
     if (!prompt) { toast('先生成或填写视频提示词'); return; }
-    y.vidErr = ''; y.vidResults = []; y.vidStatus = 'uploading'; refreshYhBox(s);
+    y.vidErr = ''; y.vidResults = []; y.vidSaved = []; y.vidStatus = 'uploading'; refreshYhBox(s);
     try {
       const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'video', prompt, images: [y.imgResults[0]], aspect: aspectOfShot(s), resolution: '1080p', duration: 5, count: 1, subType: YH_VID_SUB }) }, 240000);
       if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
@@ -2088,13 +2343,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
   function yhFinish(s, kind, results, err) {
     const y = yhState(s);
-    if (kind === 'img') { y.imgStatus = ''; y.imgResults = results; y.imgErr = err || ''; }
+    if (kind === 'img') { y.imgStatus = ''; y.imgResults = results; y.imgErr = err || ''; y.imgSaved = []; }
     else {
-      y.vidStatus = ''; y.vidResults = results; y.vidErr = err || '';
-      if (results.length) saveShotVideoToLib(s, results[0]).catch(() => { });
+      y.vidStatus = ''; y.vidResults = results; y.vidErr = err || ''; y.vidSaved = [];
     }
     refreshYhBox(s);
-    if (results.length) toast(kind === 'img' ? `亦画出图完成（${results.length} 张）` : '亦画视频生成完成，正在存入成片库…');
+    scheduleArchive();
+    if (results.length) toast(kind === 'img' ? `亦画出图完成（${results.length} 张），点图片下面「存入存档」确认后才会进成片存档` : '亦画视频生成完成：先点「放大看」确认动作，满意再点「存入存档」');
     else if (err) toast((kind === 'img' ? '出图' : '视频') + '失败：' + err);
   }
   async function batchYhImages() {
@@ -2134,6 +2389,283 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   /* =========================================================
+     存档（IndexedDB）：刷新 / 关页不丢 + 主页面入口
+     每个项目存一份：源视频文件、关键帧、镜头状态、提示词、产品图、亦画结果链接
+     ========================================================= */
+  const ARCH_DB = 'wb-archive-v1';
+  let archDbP = null, archList = [], archTimer = null, archSaving = false, archDirty = false, homeUrls = [];
+
+  function archOpen() {
+    if (archDbP) return archDbP;
+    archDbP = new Promise((resolve, reject) => {
+      try {
+        if (!window.indexedDB) { reject(new Error('当前浏览器不支持本地存档')); return; }
+        const req = indexedDB.open(ARCH_DB, 2);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('products')) db.createObjectStore('products', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('本地存档不可用'));
+      } catch (e) { reject(e); }
+    });
+    return archDbP;
+  }
+  async function idbPut(rec) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('projects', 'readwrite'); tx.objectStore('projects').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error || new Error('存档写入失败'));
+      tx.onabort = () => rej(tx.error || new Error('存档写入被中止（可能浏览器空间不足）'));
+    });
+  }
+  async function idbGet(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('projects', 'readonly').objectStore('projects').get(id); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error || new Error('读取存档失败')); });
+  }
+  async function idbDel(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const tx = db.transaction('projects', 'readwrite'); tx.objectStore('projects').delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error || new Error('删除存档失败')); });
+  }
+  async function idbAll() {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('projects', 'readonly').objectStore('projects').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error || new Error('读取存档失败')); });
+  }
+  /* 产品库（IndexedDB products：命名产品 + 多角度图片 blob） */
+  async function prodIdbAll() {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('products', 'readonly').objectStore('products').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error || new Error('读取产品库失败')); });
+  }
+  async function prodIdbPut(rec) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('products', 'readwrite'); tx.objectStore('products').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error || new Error('产品保存失败'));
+      tx.onabort = () => rej(tx.error || new Error('产品保存被中止（可能浏览器空间不足）'));
+    });
+  }
+  async function prodIdbDel(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const tx = db.transaction('products', 'readwrite'); tx.objectStore('products').delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error || new Error('删除产品失败')); });
+  }
+  function defaultArchName() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `拆解 ${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+  function archId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function archHasContent() { return !!(state.shots.length || state.videos.length || state.productImgs.length); }
+  function fmtArchTime(ts) { const d = new Date(ts || 0), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+  function setSaveTag(text) { const t = $('#saveState'); if (t) t.textContent = text; }
+  function syncProjChrome() {
+    const tp = $('#topProjName');
+    if (tp) tp.textContent = (state.projectName || '').trim() ? '项目 · ' + state.projectName.trim() : (state.archName ? '存档 · ' + state.archName : '');
+  }
+  function archSnapshot() {
+    const pid = state.currentProjectId;
+    const name = (state.projectName || '').trim() || state.archName || state.archDefaultName || defaultArchName();
+    return {
+      id: pid, name, defaultName: state.archDefaultName || '',
+      createdAt: state.archCreatedAt || Date.now(), updatedAt: Date.now(),
+      projectName: state.projectName || '', anchorCN: state.anchorCN || '', globalNote: state.globalNote || '',
+      anchorAuto: state.anchorAuto !== false, sensitivity: state.sensitivity || 'mid', schema: 1,
+      videos: state.videos.filter(v => v.file).map(v => ({ id: v.id, name: v.name, file: v.file, w: v.w || 0, h: v.h || 0, duration: v.duration || 0, thumb: v.thumb || '', shotCount: v.shotCount || 0 })),
+      shots: state.shots.filter(s => s.blob).map(s => ({
+        id: s.id, videoId: s.videoId, vname: s.vname, idx: s.idx, start: s.start, end: s.end, mid: s.mid, w: s.w, h: s.h,
+        state: s.state, suspect: !!s.suspect, manualExclude: !!s.manualExclude, aiPortrait: s.aiPortrait,
+        title: s.title || '', img: s.img || '', vid: s.vid || '', plan: s.plan || '', gen: !!s.gen, manualPrompt: !!s.manualPrompt,
+        blob: s.blob,
+        yh: s.yh ? { imgResults: (s.yh.imgResults || []).slice(), vidResults: (s.yh.vidResults || []).slice(), imgModel: s.yh.imgModel || '', vidModel: s.yh.vidModel || '', imgSaved: (s.yh.imgSaved || []).slice(), vidSaved: (s.yh.vidSaved || []).slice() } : null
+      })),
+      products: state.productImgs.filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob }))
+    };
+  }
+  function scheduleArchive() {
+    if (!state.currentProjectId && !archHasContent()) return;
+    clearTimeout(archTimer);
+    try { setSaveTag('待保存…'); } catch (e) { }
+    archTimer = setTimeout(() => { archiveNow(); }, 1200);
+  }
+  async function archiveNow() {
+    if (!state.currentProjectId) {
+      if (!archHasContent()) return;
+      state.currentProjectId = archId(); state.archCreatedAt = Date.now();
+      if (!state.archDefaultName) state.archDefaultName = defaultArchName();
+      if (!state.archName) state.archName = state.archDefaultName;
+    }
+    if (state.videos.some(v => v.status === 'analyzing' || v.status === 'pending')) { scheduleArchive(); return; }
+    if (archSaving) { archDirty = true; return; }
+    archSaving = true;
+    try {
+      if (!state.archDefaultName) state.archDefaultName = defaultArchName();
+      const rec = archSnapshot();
+      await idbPut(rec);
+      state.archName = rec.name; state.archUpdatedAt = rec.updatedAt;
+      const d = new Date(rec.updatedAt), p = n => String(n).padStart(2, '0');
+      setSaveTag('已存档 ' + p(d.getHours()) + ':' + p(d.getMinutes()));
+    } catch (e) {
+      setSaveTag('存档失败');
+      if (!archiveNow._warned) { archiveNow._warned = true; toast('自动存档失败：' + ((e && e.message) || e)); }
+    } finally {
+      archSaving = false;
+      if (archDirty) { archDirty = false; scheduleArchive(); }
+      refreshHome().catch(() => { });
+    }
+  }
+  function releaseCurrentUrls() {
+    try { state.shots.forEach(s => { try { URL.revokeObjectURL(s.url); } catch (e) { } }); } catch (e) { }
+    try { state.productImgs.forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) { } }); } catch (e) { }
+    try { state.videos.forEach(v => { try { URL.revokeObjectURL(v.objectUrl); } catch (e) { } }); } catch (e) { }
+  }
+  function resetWorkbenchBlank() {
+    clearTimeout(archTimer);
+    releaseCurrentUrls();
+    state.currentProjectId = ''; state.archName = ''; state.archDefaultName = ''; state.archCreatedAt = 0; state.archUpdatedAt = 0;
+    state.projectName = ''; state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true;
+    state.shots = []; state.videos = []; state.productImgs = []; state.busy = false; state.yhBusy = false;
+    const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
+    setV('#projName', ''); setV('#anchorCN', ''); setV('#globalNote', '');
+    updateAnchorTag(); renderAll(); setSaveTag('自动存档'); syncProjChrome();
+  }
+  async function newArchiveProject() {
+    if (state.currentProjectId && archHasContent()) { clearTimeout(archTimer); await archiveNow(); }
+    resetWorkbenchBlank();
+    state.currentProjectId = archId(); state.archCreatedAt = Date.now();
+    state.archDefaultName = defaultArchName(); state.archName = state.archDefaultName;
+    hideHome();
+    syncProjChrome();
+    setSaveTag('新项目：上传素材后自动存档');
+    refreshHome().catch(() => { });
+  }
+  async function openArchive(id) {
+    let rec;
+    try { rec = await idbGet(id); } catch (e) { toast('读取存档失败：' + ((e && e.message) || e)); return; }
+    if (!rec) { toast('存档不存在（可能已被删除）'); refreshHome().catch(() => { }); return; }
+    clearTimeout(archTimer);
+    releaseCurrentUrls();
+    state.currentProjectId = rec.id;
+    state.archName = rec.name || ''; state.archDefaultName = rec.defaultName || ''; state.archCreatedAt = rec.createdAt || Date.now(); state.archUpdatedAt = rec.updatedAt || 0;
+    state.projectName = rec.projectName || ''; state.anchorCN = rec.anchorCN || ''; state.globalNote = rec.globalNote || '';
+    state.anchorAuto = rec.anchorAuto !== false; state.sensitivity = rec.sensitivity || 'mid';
+    state.videos = (rec.videos || []).map(v => ({
+      id: v.id, name: v.name, file: v.file, objectUrl: v.file ? URL.createObjectURL(v.file) : '',
+      duration: v.duration || 0, w: v.w || 0, h: v.h || 0, thumb: v.thumb || '', status: 'done', progress: 100, shotCount: v.shotCount || 0, error: ''
+    }));
+    state.shots = (rec.shots || []).filter(s => s.blob).map(s => {
+      const y = s.yh || {};
+      return {
+        id: s.id, videoId: s.videoId, vname: s.vname, idx: s.idx, start: s.start, end: s.end, mid: s.mid,
+        blob: s.blob, url: URL.createObjectURL(s.blob), w: s.w, h: s.h,
+        state: s.state || 'keep', suspect: !!s.suspect, manualExclude: !!s.manualExclude, aiPortrait: s.aiPortrait,
+        title: s.title || '', img: s.img || '', vid: s.vid || '', plan: s.plan || '', gen: !!s.gen, manualPrompt: !!s.manualPrompt,
+        busy: false,
+        yh: { imgId: '', imgStatus: '', imgResults: y.imgResults || [], imgErr: '', imgModel: y.imgModel || '', vidId: '', vidStatus: '', vidResults: y.vidResults || [], vidErr: '', vidModel: y.vidModel || '', imgSaved: Array.isArray(y.imgSaved) ? y.imgSaved.slice() : [], vidSaved: Array.isArray(y.vidSaved) ? y.vidSaved.slice() : [] }
+      };
+    });
+    state.productImgs = (rec.products || []).filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob, url: URL.createObjectURL(p.blob) }));
+    state.busy = false; state.yhBusy = false;
+    const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
+    setV('#projName', state.projectName); setV('#anchorCN', state.anchorCN); setV('#globalNote', state.globalNote); setV('#sensitivity', state.sensitivity);
+    updateAnchorTag(); renderAll(); syncProjChrome(); hideHome();
+    setSaveTag('已打开存档');
+    toast('已打开存档：' + (rec.name || '未命名'));
+  }
+  async function renameArchive(id) {
+    const rec = archList.find(p => p.id === id); if (!rec) return;
+    const nv = window.prompt('存档名称（同时作为项目名）', rec.name || '');
+    if (nv == null) return;
+    const nm = nv.trim(); if (!nm) { toast('名称不能为空'); return; }
+    rec.name = nm;
+    if (state.currentProjectId === id) {
+      state.projectName = nm; state.archName = nm;
+      const el = $('#projName'); if (el) el.value = nm;
+      saveSettings(); syncProjChrome();
+    }
+    try { await idbPut(rec); } catch (e) { toast('改名失败：' + ((e && e.message) || e)); return; }
+    await refreshHome().catch(() => { });
+    toast('已改名为：' + nm);
+  }
+  async function deleteArchive(id) {
+    const rec = archList.find(p => p.id === id); if (!rec) return;
+    if (!window.confirm('确定删除存档「' + (rec.name || '未命名') + '」吗？\n会删除该项目保存在浏览器里的视频、关键帧、产品图和提示词，删除后不可恢复（成片库里的成片不受影响）。')) return;
+    try { await idbDel(id); } catch (e) { toast('删除失败：' + ((e && e.message) || e)); return; }
+    if (state.currentProjectId === id) resetWorkbenchBlank();
+    await refreshHome().catch(() => { });
+    toast('已删除存档');
+  }
+  /* ---------- 左侧四个页面：01 读档 / 02 操作台 / 03 成片存档 / 04 产品库 ---------- */
+  const VIEW_IDS = { arch: 'homePage', work: 'viewWork', lib: 'libPage', prod: 'prodPage' };
+  let curView = 'arch';
+  function go(view) {
+    if (!VIEW_IDS[view]) view = 'arch';
+    const prev = curView;
+    curView = view;
+    $$('#sideNav .side-item').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+    Object.keys(VIEW_IDS).forEach(k => {
+      const el = document.getElementById(VIEW_IDS[k]); if (!el) return;
+      const on = k === view;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    try { history.replaceState(null, '', '#' + view); } catch (e) { }
+    if (view === 'arch') {
+      if (state.currentProjectId && archHasContent()) { clearTimeout(archTimer); archiveNow().catch(() => { }); }
+      refreshHome().catch(() => { });
+    } else if (view === 'lib') {
+      refreshLib(false);
+      checkYihua().then(refreshYhUi);
+    } else if (view === 'prod') {
+      refreshProdLib().catch(() => { });
+    } else if (view === 'work' && prev !== 'work') {
+      // 切回操作台时保持滚动位置；无需重绘
+    }
+  }
+  function showHome() { go('arch'); }
+  function hideHome() { go('work'); }
+  async function refreshHome() {
+    let all = [];
+    try { all = await idbAll(); } catch (e) { all = []; }
+    archList = all.filter(p => (p.videos && p.videos.length) || (p.shots && p.shots.length) || (p.products && p.products.length))
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    renderHome();
+  }
+  function renderHome() {
+    const grid = $('#homeGrid'), empty = $('#homeEmpty'); if (!grid) return;
+    const cnt = $('#homeArchCount'); if (cnt) cnt.textContent = archList.length + ' 个';
+    const cont = $('#homeContinue');
+    if (cont) {
+      if (archList.length) { cont.style.display = 'inline-flex'; cont.textContent = '继续上次：' + (archList[0].name || '未命名'); }
+      else cont.style.display = 'none';
+    }
+    if (empty) empty.style.display = archList.length ? 'none' : 'block';
+    try { homeUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    homeUrls = [];
+    grid.innerHTML = archList.map(p => {
+      const shots = p.shots || [];
+      const keepShots = shots.filter(s => s.state === 'keep');
+      const ready = keepShots.filter(s => s.gen || (s.img && String(s.img).trim())).length;
+      let cover = '';
+      const cs = keepShots.find(s => s.blob) || shots.find(s => s.blob);
+      if (cs && cs.blob) { try { cover = URL.createObjectURL(cs.blob); homeUrls.push(cover); } catch (e) { cover = ''; } }
+      const src = p.videos && p.videos[0] ? String(p.videos[0].name || '').replace(/\.[^.]+$/, '').slice(0, 18) : '';
+      const hasImg = shots.some(s => s.yh && (s.yh.imgResults || []).length);
+      return `<div class="arch-card" data-arch="${esc(p.id)}">
+        <div class="arch-cover">${cover ? `<img src="${esc(cover)}" alt="">` : `<span>无画面</span>`}<b>${keepShots.length} 镜</b></div>
+        <div class="arch-info">
+          <div>
+            <div class="arch-name" title="${esc(p.name || '未命名')}">${esc(p.name || '未命名')}</div>
+            <div class="arch-meta">${esc(fmtArchTime(p.updatedAt))}${src ? ' · ' + esc(src) : ''}<br>保留 ${keepShots.length} 镜头 · 产品图 ${(p.products || []).length} · 提示词 ${ready}${hasImg ? ' · 已出图' : ''}</div>
+          </div>
+          <div class="arch-acts">
+            <button class="pill-btn ink" data-arch-open="${esc(p.id)}">打开</button>
+            <button class="pill-btn line" data-arch-rename="${esc(p.id)}">改名</button>
+            <button class="tlink arch-del" data-arch-del="${esc(p.id)}">删除</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  /* =========================================================
      成片库（独立页面）：视频落盘在本机桥接的 成片库/ 目录
      可改文件名；可进入条目修改提示词后「返工重生成」（亦画 seedance2.5稳定版）
      ========================================================= */
@@ -2156,7 +2688,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const d = new Date(ts), p = n => String(n).padStart(2, '0');
     return `${d.getMonth() + 1}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
-  function libModelName(it) { return (it && it.model && it.model.name) || YH_VID_NAME; }
+  function libModelName(it) { return (it && it.model && it.model.name) || (it && it.kind === 'image' ? YH_IMG_NAME : YH_VID_NAME); }
+  function libIsImg(it) { return !!(it && it.kind === 'image'); }
   async function libPost(path, body, timeoutMs) {
     return await yhFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }, timeoutMs || 30000);
   }
@@ -2185,17 +2718,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     lib.items.forEach(it => { if (it.pending && it.pending.recordId) pollLibRework(it); });
   }
   function openLib() {
-    const p = $('#libPage'); if (!p) return;
-    p.classList.add('on'); p.setAttribute('aria-hidden', 'false');
-    try { if (location.hash !== '#lib') history.replaceState(null, '', '#lib'); } catch (e) { }
-    refreshLib(false);
-    checkYihua().then(refreshYhUi);
+    go('lib');
   }
   function closeLib() {
-    const p = $('#libPage'); if (!p) return;
-    closeLibDetail();
-    p.classList.remove('on'); p.setAttribute('aria-hidden', 'true');
-    try { if (location.hash === '#lib') history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    if (curView === 'lib') go('arch');
   }
   function renderLib() {
     const grid = $('#libGrid'), empty = $('#libEmpty'); if (!grid) return;
@@ -2203,19 +2729,23 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (empty) empty.style.display = items.length ? 'none' : 'flex';
     grid.innerHTML = items.map(it => {
       const busy = !!(it.pending && it.pending.recordId);
+      const isImg = libIsImg(it);
       const v = (it.versions || []).length;
       const meta = [it.meta && it.meta.shotTitle, libModelName(it), libTime(it.updatedAt) + (v ? ' · 已返工 ' + v + ' 次' : '')].filter(Boolean).join(' · ');
+      const thumb = isImg
+        ? `<img src="${esc(libItemUrl(it))}" alt="存档图片" loading="lazy">`
+        : `<video src="${esc(libItemUrl(it))}"${it.poster ? ` poster="${esc(libPosterUrl(it))}"` : ''} muted playsinline preload="metadata"></video>`;
       return `<div class="lib-card" data-libid="${esc(it.id)}">
-        <div class="lib-thumb" data-lib-open="${esc(it.id)}" title="打开成片（可改名 / 改提示词返工）">
-          <video src="${esc(libItemUrl(it))}"${it.poster ? ` poster="${esc(libPosterUrl(it))}"` : ''} muted playsinline preload="metadata"></video>
-          <span class="lib-badge${busy ? ' busy' : ''}">${busy ? '返工中…' : '成片'}</span>
+        <div class="lib-thumb" data-lib-open="${esc(it.id)}" title="${isImg ? '打开图片（可改名 / 改提示词）' : '打开成片（可改名 / 改提示词返工）'}">
+          ${thumb}
+          <span class="lib-badge ${isImg ? 'img' : 'vid'}${busy ? ' busy' : ''}">${busy ? '返工中…' : (isImg ? '图片' : '视频')}</span>
         </div>
         <div class="lib-info">
           <div class="lib-fn" title="${esc(it.fileName)}">${esc(it.fileName)}</div>
           <div class="lib-meta" title="${esc(meta)}">${esc(meta)}</div>
           ${it.lastError && !busy ? `<div class="lib-meta bad">上次返工失败：${esc(it.lastError)}</div>` : ''}
           <div class="lib-actions">
-            <button class="yh-mini" data-lib-open="${esc(it.id)}">打开 / 返工</button>
+            <button class="yh-mini" data-lib-open="${esc(it.id)}">${isImg ? '打开' : '打开 / 返工'}</button>
             <button class="yh-mini" data-lib-rename="${esc(it.id)}">改名</button>
             <button class="yh-mini" data-lib-dl="${esc(it.id)}">下载</button>
           </div>
@@ -2228,38 +2758,61 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     lib.openId = id;
     const d = $('#libDetail'); if (!d) return;
     d.classList.add('on'); d.setAttribute('aria-hidden', 'false');
-    const v = $('#libVideo'); if (v) { v.src = libItemUrl(it); try { v.load(); } catch (e) { } }
+    const isImg = libIsImg(it);
+    const v = $('#libVideo'), im = $('#libImg');
+    if (v) {
+      if (isImg) { try { v.pause(); } catch (e) { } v.removeAttribute('src'); try { v.load(); } catch (e) { } v.style.display = 'none'; }
+      else { v.style.display = ''; v.src = libItemUrl(it); try { v.load(); } catch (e) { } }
+    }
+    if (im) {
+      if (isImg) { im.style.display = ''; im.src = libItemUrl(it); }
+      else { im.style.display = 'none'; im.removeAttribute('src'); }
+    }
     const nameEl = $('#libName'); if (nameEl) nameEl.value = it.fileName || '';
     const promptEl = $('#libPrompt'); if (promptEl) promptEl.value = it.prompt || '';
     libMsg('', '');
     libSyncDetail();
-    if (focusName && nameEl) setTimeout(() => { nameEl.focus(); try { nameEl.setSelectionRange(0, nameEl.value.replace(/\.mp4$/i, '').length); } catch (e) { } }, 60);
+    if (focusName && nameEl) setTimeout(() => { nameEl.focus(); try { nameEl.setSelectionRange(0, nameEl.value.replace(/\.[A-Za-z0-9]{1,5}$/, '').length); } catch (e) { } }, 60);
   }
   function closeLibDetail() {
     lib.openId = '';
     const d = $('#libDetail'); if (d) { d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }
     const v = $('#libVideo'); if (v) { try { v.pause(); } catch (e) { } v.removeAttribute('src'); try { v.load(); } catch (e) { } }
+    const im = $('#libImg'); if (im) { im.removeAttribute('src'); im.style.display = 'none'; }
     libMsg('', '');
   }
   function libSyncDetail() {
     const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    const isImg = libIsImg(it);
     const busy = !!(it.pending && it.pending.recordId);
     const promptEl = $('#libPrompt');
     if (promptEl && document.activeElement !== promptEl) promptEl.value = it.prompt || '';
     const nameEl = $('#libName');
     if (nameEl && document.activeElement !== nameEl) nameEl.value = it.fileName || '';
+    const kindTag = $('#libKindTag');
+    if (kindTag) kindTag.textContent = isImg ? '图片 · 可改名 / 改提示词' : '成片 · 可改名 / 改提示词返工';
+    const pLab = $('#libPromptLabel');
+    if (pLab) pLab.textContent = isImg ? '图片提示词（在这里看 / 改，改完点「只保存提示词」）' : '视频提示词（在这里改，改完点「返工重生成」用新提示词重新出片）';
+    const v = $('#libVideo'), im = $('#libImg');
+    if (v) v.style.display = isImg ? 'none' : '';
+    if (im) { im.style.display = isImg ? '' : 'none'; if (isImg && !im.getAttribute('src')) im.src = libItemUrl(it); }
     const meta = $('#libMeta');
     if (meta) {
       const parts = [];
       if (it.meta && it.meta.shotTitle) parts.push('来源镜头：' + it.meta.shotTitle + (it.meta.source ? '（' + it.meta.source + '）' : ''));
-      parts.push('模型：' + libModelName(it));
+      parts.push('类型：' + (isImg ? '图片' : '视频') + ' · 模型：' + libModelName(it));
       parts.push('创建：' + new Date(it.createdAt).toLocaleString('zh-CN', { hour12: false }));
       if ((it.versions || []).length) parts.push('已返工 ' + it.versions.length + ' 次（旧版存在 成片库/旧版/）');
       parts.push('保存位置：成片库/成片/' + (it.fileName || ''));
       meta.innerHTML = parts.map(esc).join('<br>');
     }
     const btn = $('#libRework');
-    if (btn) { btn.disabled = busy; btn.textContent = busy ? '返工生成中…' : '返工重生成'; }
+    if (btn) {
+      btn.style.display = isImg ? 'none' : '';
+      btn.disabled = busy; btn.textContent = busy ? '返工生成中…' : '返工重生成';
+    }
+    const saveBtn = $('#libSavePrompt');
+    if (saveBtn) saveBtn.textContent = isImg ? '只保存提示词' : '只保存提示词';
     const cur = $('#libMsg');
     const curText = cur ? (cur.textContent || '') : '';
     if (busy) {
@@ -2276,7 +2829,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const el = $('#libName'); if (!el) return;
     let name = el.value.trim();
     if (!name) { toast('文件名不能为空'); return; }
-    if (!/\.mp4$/i.test(name)) name += '.mp4';
+    if (!/\.[A-Za-z0-9]{1,5}$/.test(name)) name += (libIsImg(it) ? '.jpg' : '.mp4');
     if (name === it.fileName) { toast('文件名没有变化'); return; }
     try {
       const j = await libPost('/library/rename', { id: it.id, fileName: name });
@@ -2293,12 +2846,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const j = await libPost('/library/prompt', { id: it.id, prompt });
       if (!j || !j.ok) throw new Error((j && j.error) || '保存失败');
       await libApplyItem(j.item);
-      libMsg('提示词已保存（还没有重新出片；要重新出片请点「返工重生成」）。', 'ok');
+      libMsg(libIsImg(it) ? '图片提示词已保存。' : '提示词已保存（还没有重新出片；要重新出片请点「返工重生成」）。', 'ok');
       toast('提示词已保存');
     } catch (e) { libMsg('保存失败：' + ((e && e.message) || e), 'bad'); }
   }
   async function libRework() {
     const it = lib.items.find(x => x.id === lib.openId); if (!it) return;
+    if (libIsImg(it)) { toast('图片存档不支持返工：回操作台改图片提示词重新出图，再存入存档'); return; }
     if (it.pending && it.pending.recordId) { toast('这条成片正在返工中'); return; }
     if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
     const prompt = (($('#libPrompt') || {}).value || '').trim();
@@ -2361,12 +2915,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
   async function libDownload(it) {
     try {
-      toast('正在下载成片…');
+      toast(libIsImg(it) ? '正在下载图片…' : '正在下载成片…');
       const res = await fetch(libItemUrl(it));
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const blob = await res.blob();
-      const r = await saveBlob(blob, it.fileName || '成片.mp4', 'mp4');
-      toastSaved(r, '成片');
+      const ext = libIsImg(it) ? ((/\.(jpe?g|png|webp)$/i.exec(it.fileName || '') || [0, 'jpg'])[1].toLowerCase().replace('jpeg', 'jpg')) : 'mp4';
+      const r = await saveBlob(blob, it.fileName || (libIsImg(it) ? '图片.jpg' : '成片.mp4'), ext);
+      toastSaved(r, libIsImg(it) ? '图片' : '成片');
     } catch (e) { toast('下载失败：' + ((e && e.message) || e)); }
   }
   async function libDelete() {
@@ -2380,33 +2935,283 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       closeLibDetail(); renderLib(); toast('已删除：' + it.fileName);
     } catch (e) { toast('删除失败：' + ((e && e.message) || e)); }
   }
-  // 亦画出视频完成后自动存入成片库（视频文件 + 首帧图 + 视频提示词）
-  async function saveShotVideoToLib(s, url) {
-    try {
-      const keeps = state.shots.filter(x => x.state === 'keep');
-      const idx = keeps.findIndex(x => x.id === s.id);
-      const no = idx >= 0 ? pad2(idx + 1) : '';
-      const y = yhState(s);
-      const body = {
-        url, recordId: y.vidId || '',
-        fileName: (no ? no + '_' : '') + cleanName(effTitle(s)) + '_成片.mp4',
+  // 操作台「存入存档」：用户点确认后，把亦画生成的图片 / 视频存进成片存档（落盘到 成片库/）
+  async function saveToLib(s, kind, url) {
+    const y = yhState(s);
+    const isVid = kind === 'video';
+    const saved = isVid ? y.vidSaved : y.imgSaved;
+    if (saved.includes(url)) { toast('这张已经在成片存档里了'); return; }
+    if (!state.yhBridgeUp) { try { await checkYihua(true); } catch (e) { } }
+    const keeps = state.shots.filter(x => x.state === 'keep');
+    const idx = keeps.findIndex(x => x.id === s.id);
+    const no = idx >= 0 ? pad2(idx + 1) : '';
+    const title = cleanName(effTitle(s));
+    let body;
+    if (isVid) {
+      body = {
+        kind: 'video', url,
+        recordId: y.vidId || ('vid:' + s.id + ':' + url),
+        fileName: (no ? no + '_' : '') + title + '_成片.mp4',
         prompt: (s.vid || '').trim(),
         model: { subType: YH_VID_SUB, name: y.vidModel || YH_VID_NAME },
         posterUrl: (y.imgResults || [])[0] || '',
+        posterDataUrl: '',
         aspect: aspectOfShot(s), resolution: '1080p', duration: 5,
-        meta: { project: state.projectName || '', source: s.vname || '', shotNo: no, shotTitle: effTitle(s), mid: s.mid }
+        meta: { project: state.projectName || '', source: s.vname || '', shotNo: no, shotTitle: effTitle(s), mid: s.mid, kind: 'video' }
       };
+    } else {
+      body = {
+        kind: 'image', url,
+        recordId: 'img:' + s.id + ':' + (y.imgId || '') + ':' + (y.imgResults.indexOf(url) + 1),
+        fileName: (no ? no + '_' : '') + title + '_出图.jpg',
+        prompt: (s.img || '').trim(),
+        model: { subType: YH_IMG_SUB, name: y.imgModel || YH_IMG_NAME },
+        posterUrl: '', posterDataUrl: '',
+        aspect: aspectOfShot(s), resolution: '2k', duration: 0,
+        meta: { project: state.projectName || '', source: s.vname || '', shotNo: no, shotTitle: effTitle(s), mid: s.mid, kind: 'image' }
+      };
+    }
+    toast(isVid ? '正在存入视频存档…' : '正在存入图片存档…');
+    try {
       const j = await libPost('/library/save', body, 300000);
       if (!j || !j.ok) throw new Error((j && j.error) || '保存失败');
-      if (j.existed) return;
-      const i = lib.items.findIndex(x => x.id === j.item.id);
-      if (i < 0) lib.items.unshift(j.item); else lib.items[i] = j.item;
+      if (!lib.items.some(x => x.id === j.item.id)) lib.items.unshift(j.item);
+      else { const i = lib.items.findIndex(x => x.id === j.item.id); if (i >= 0) lib.items[i] = j.item; }
       const cnt = $('#libCount'); if (cnt) cnt.textContent = lib.items.length;
+      if (!saved.includes(url)) saved.push(url);
+      refreshYhBox(s);
       renderLib();
-      toast('已存入成片库：' + j.item.fileName + '（右上角「成片库」可查看 / 改名 / 返工）');
+      scheduleArchive();
+      toast('已存入存档：' + j.item.fileName + '（左侧「03 成片存档」可查看）');
     } catch (e) {
-      toast('视频已生成，但存入成片库失败：' + ((e && e.message) || e));
+      toast((isVid ? '视频' : '图片') + '已生成，但存入存档失败：' + ((e && e.message) || e));
     }
+  }
+
+  /* =========================================================
+     产品库（04 页）：命名产品 + 多角度拍摄图，存本机 IndexedDB
+     操作台第 02 步「从产品库提取」可一键带入某产品的全部角度
+     ========================================================= */
+  const PROD_ANGLES = ['正面', '45°侧角', '左侧面', '右侧面', '背面', '瓶盖 / 顶部', '瓶身文字', '瓶底', '质地 / 内容物', '手持参考', '场景氛围', '其他'];
+  let prods = [];
+  let prodCoverUrls = [], pickUrls = [];
+  let prodEd = null, prodEdUrls = {};
+
+  function prodGuessAngle(name, existing) {
+    const n = String(name || '');
+    if (/45|侧角/i.test(n)) return '45°侧角';
+    if (/左|left/i.test(n)) return '左侧面';
+    if (/右|right/i.test(n)) return '右侧面';
+    if (/背|back|backside/i.test(n)) return '背面';
+    if (/盖|cap|lid|top|顶/i.test(n)) return '瓶盖 / 顶部';
+    if (/底|bottom|base/i.test(n)) return '瓶底';
+    if (/质|texture|gel|凝|滴|液/i.test(n)) return '质地 / 内容物';
+    if (/字|text|label|print|文案/i.test(n)) return '瓶身文字';
+    if (/手|hand|hold/i.test(n)) return '手持参考';
+    if (/场景|scene|氛围/i.test(n)) return '场景氛围';
+    if (/正|front/i.test(n)) return '正面';
+    const labels = (existing || []).map(a => a.label);
+    if (!labels.includes('正面')) return '正面';
+    if (!labels.includes('45°侧角')) return '45°侧角';
+    if (!labels.includes('背面')) return '背面';
+    return '其他';
+  }
+  function mapProdLabel(l) {
+    const t = String(l || '').trim();
+    if (!t) return '正面';
+    if (PRODUCT_LABELS.includes(t)) return t;
+    // 保留产品库里的细分角度名（左侧面 / 45°侧角 / 瓶盖 / 顶部 …），操作台下拉会把原标题作为选项显示
+    return t;
+  }
+  async function refreshProdLib() {
+    let all = [];
+    try { all = await prodIdbAll(); } catch (e) { all = []; }
+    prods = all.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    renderProdLib();
+  }
+  function renderProdLib() {
+    const grid = $('#prodLibGrid'), empty = $('#prodEmpty'); if (!grid) return;
+    const n = prods.length;
+    const cnt = $('#prodCount'); if (cnt) cnt.textContent = n + ' 个产品';
+    const nav = $('#prodCountNav'); if (nav) nav.textContent = n;
+    if (empty) empty.style.display = n ? 'none' : 'flex';
+    try { prodCoverUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    prodCoverUrls = [];
+    grid.innerHTML = prods.map(p => {
+      const angs = p.angles || [];
+      let cover = '';
+      const a0 = angs.find(a => a.blob);
+      if (a0) { try { cover = URL.createObjectURL(a0.blob); prodCoverUrls.push(cover); } catch (e) { cover = ''; } }
+      const chips = angs.slice(0, 6).map(a => `<span>${esc(a.label || '其他')}</span>`).join('') + (angs.length > 6 ? `<span>+${angs.length - 6}</span>` : '');
+      return `<div class="prod-card" data-prod="${esc(p.id)}">
+        <div class="prod-cover">${cover ? `<img src="${esc(cover)}" alt="">` : '无图'}<b>${angs.length} 角度</b></div>
+        <div class="prod-info">
+          <div>
+            <div class="prod-pname" title="${esc(p.name || '未命名产品')}">${esc(p.name || '未命名产品')}</div>
+            <div class="prod-pmeta">更新 ${esc(fmtArchTime(p.updatedAt))}${p.note ? ' · 已填备注' : ''}</div>
+            <div class="prod-ang-chips">${chips || '<span>还没有角度图</span>'}</div>
+          </div>
+          <div class="arch-acts">
+            <button class="pill-btn ink" data-prod-edit="${esc(p.id)}">编辑</button>
+            <button class="pill-btn line" data-prod-add="${esc(p.id)}">补角度</button>
+            <button class="tlink arch-del" data-prod-del="${esc(p.id)}">删除</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function prodEdReleaseUrls() { try { Object.values(prodEdUrls).forEach(u => URL.revokeObjectURL(u)); } catch (e) { } prodEdUrls = {}; }
+  function prodAngleUrl(a) {
+    if (!a || !a.blob) return '';
+    if (!prodEdUrls[a.id]) prodEdUrls[a.id] = URL.createObjectURL(a.blob);
+    return prodEdUrls[a.id];
+  }
+  function openProdEditor(id) {
+    prodEdReleaseUrls();
+    if (id) {
+      const p = prods.find(x => x.id === id);
+      if (!p) { toast('产品不存在（可能已被删除）'); return; }
+      prodEd = {
+        id: p.id, name: p.name || '', note: p.note || '',
+        angles: (p.angles || []).filter(a => a.blob).map(a => ({ id: a.id, label: a.label || '其他', name: a.name || '', blob: a.blob })),
+        createdAt: p.createdAt || Date.now(), updatedAt: p.updatedAt || 0
+      };
+    } else {
+      prodEd = { id: '', name: '', note: '', angles: [], createdAt: Date.now(), updatedAt: 0 };
+    }
+    const ed = $('#prodEditor'); if (!ed) return;
+    const nEl = $('#prodName'), ntEl = $('#prodNote');
+    if (nEl) nEl.value = prodEd.name;
+    if (ntEl) ntEl.value = prodEd.note;
+    const tag = $('#prodEdTag'); if (tag) tag.textContent = prodEd.id ? '编辑产品 · 改动自动保存' : '新建产品 · 输入名称或上传角度后自动保存';
+    renderProdEditor();
+    ed.classList.add('on'); ed.setAttribute('aria-hidden', 'false');
+    if (!id) setTimeout(() => { if (nEl) nEl.focus(); }, 60);
+  }
+  function closeProdEditor() {
+    const ed = $('#prodEditor'); if (ed) { ed.classList.remove('on'); ed.setAttribute('aria-hidden', 'true'); }
+    prodEd = null; prodEdReleaseUrls();
+  }
+  function renderProdEditor() {
+    if (!prodEd) return;
+    const grid = $('#prodAngGrid'); if (!grid) return;
+    const cnt = $('#prodAngCount'); if (cnt) cnt.textContent = prodEd.angles.length + ' 张';
+    if (!prodEd.angles.length) {
+      grid.innerHTML = `<div class="prod-ed-empty"><b>还没有角度图</b><br>点右上「＋ 上传角度图片」，一次可多选（正面 / 45°侧角 / 侧面 / 背面 / 瓶盖 / 瓶身文字 / 质地…），上传后可在每张图下面选择角度名称。</div>`;
+      return;
+    }
+    grid.innerHTML = prodEd.angles.map(a => {
+      const labels = PROD_ANGLES.includes(a.label) ? PROD_ANGLES : [a.label, ...PROD_ANGLES];
+      return `<div class="prod-ang" data-aid="${esc(a.id)}">
+        <div class="prod-ang-img"><img src="${esc(prodAngleUrl(a))}" alt="${esc(a.label)}" data-prod-zoom="${esc(a.id)}"><button type="button" data-prod-ang-del="${esc(a.id)}" title="删除这个角度">×</button></div>
+        <select data-prod-ang-label="${esc(a.id)}">${labels.map(l => `<option ${l === a.label ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+        <div class="prod-ang-name" title="${esc(a.name || '')}">${esc(a.name || '')}</div>
+      </div>`;
+    }).join('');
+  }
+  function prodEdCollect() {
+    if (!prodEd) return;
+    const n = $('#prodName'), nt = $('#prodNote');
+    if (n) prodEd.name = n.value.trim();
+    if (nt) prodEd.note = nt.value;
+  }
+  async function persistProdEd(showErr) {
+    if (!prodEd) return;
+    prodEdCollect();
+    if (!prodEd.id) {
+      if (!prodEd.name && !prodEd.angles.length) return;
+      prodEd.id = 'pd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+    const rec = {
+      id: prodEd.id, name: prodEd.name || '未命名产品', note: prodEd.note || '',
+      angles: prodEd.angles.map(a => ({ id: a.id, label: a.label || '其他', name: a.name || '', blob: a.blob })),
+      createdAt: prodEd.createdAt || Date.now(), updatedAt: Date.now()
+    };
+    try {
+      await prodIdbPut(rec);
+      if (prodEd && prodEd.id === rec.id) prodEd.updatedAt = rec.updatedAt;
+      const tag = $('#prodEdTag'); if (tag && prodEd && prodEd.id === rec.id) tag.textContent = '编辑产品 · 已自动保存';
+    } catch (e) { if (showErr) toast('产品保存失败：' + ((e && e.message) || e)); }
+    await refreshProdLib().catch(() => { });
+  }
+  const persistProdEdSoon = debounce(() => { persistProdEd(false); }, 600);
+  function addProdAngles(files) {
+    if (!prodEd) return;
+    const list = Array.from(files || []).filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name));
+    if (!list.length) { toast('没有可用的图片文件'); return; }
+    for (const f of list) prodEd.angles.push({ id: uid(), label: prodGuessAngle(f.name, prodEd.angles), name: f.name, blob: f });
+    renderProdEditor();
+    persistProdEd(true);
+    toast('已添加 ' + list.length + ' 个角度');
+  }
+  async function saveProdAndReturn() {
+    if (!prodEd) return;
+    prodEdCollect();
+    if (!prodEd.id && !prodEd.name && !prodEd.angles.length) { toast('产品名和角度图至少填一样'); return; }
+    await persistProdEd(true);
+    toast('已保存产品：' + ((prodEd && prodEd.name) || '未命名产品'));
+    closeProdEditor();
+    refreshProdLib().catch(() => { });
+  }
+  async function deleteProdById(id) {
+    const p = prods.find(x => x.id === id); if (!p) return;
+    if (!window.confirm('确定删除产品「' + (p.name || '未命名产品') + '」吗？\n会删除它录入的全部角度图，删除后不可恢复（已提取到操作台的不受影响）。')) return;
+    try { await prodIdbDel(id); } catch (e) { toast('删除失败：' + ((e && e.message) || e)); return; }
+    if (prodEd && prodEd.id === id) closeProdEditor();
+    await refreshProdLib().catch(() => { });
+    toast('已删除产品：' + (p.name || '未命名产品'));
+  }
+  function renderPickList() {
+    const box = $('#prodPickList'), empty = $('#prodPickEmpty'); if (!box) return;
+    try { pickUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    pickUrls = [];
+    if (!prods.length) { box.innerHTML = ''; if (empty) empty.style.display = 'block'; return; }
+    if (empty) empty.style.display = 'none';
+    box.innerHTML = prods.map(p => {
+      const angs = p.angles || [];
+      const a0 = angs.find(a => a.blob);
+      let u = '';
+      if (a0) { try { u = URL.createObjectURL(a0.blob); pickUrls.push(u); } catch (e) { u = ''; } }
+      return `<button type="button" class="prod-pick-item" data-pick-prod="${esc(p.id)}">
+        ${u ? `<img src="${esc(u)}" alt="">` : `<span class="prod-pick-noimg">无图</span>`}
+        <div><b>${esc(p.name || '未命名产品')}</b><span>${angs.length} 个角度${angs.length ? '：' + esc(angs.slice(0, 6).map(a => a.label || '其他').join(' / ')) + (angs.length > 6 ? ' …' : '') : '（还没有角度图）'}</span></div>
+        <em>${angs.length ? '提取 →' : '去补图'}</em>
+      </button>`;
+    }).join('');
+  }
+  async function openProdPick() {
+    await refreshProdLib().catch(() => { });
+    renderPickList();
+    const m = $('#prodPickModal'); if (m) m.classList.add('on');
+  }
+  function closeProdPick() {
+    const m = $('#prodPickModal'); if (m) m.classList.remove('on');
+    try { pickUrls.forEach(u => URL.revokeObjectURL(u)); } catch (e) { }
+    pickUrls = [];
+  }
+  function pickProduct(id) {
+    const p = prods.find(x => x.id === id); if (!p) return;
+    const angs = (p.angles || []).filter(a => a.blob);
+    if (!angs.length) { toast('这个产品还没有角度图，先去产品库补图'); return; }
+    for (const a of angs) {
+      const ext = (/\.[A-Za-z0-9]{1,5}$/.exec(a.name || '') || ['', '.jpg'])[1];
+      state.productImgs.push({
+        id: uid(), label: mapProdLabel(a.label), url: URL.createObjectURL(a.blob), blob: a.blob,
+        name: (p.name || '产品') + '_' + (a.label || '角度') + ext,
+        fromName: p.name || '', angle: a.label || '', _guessed: true
+      });
+    }
+    if (!anchorCN() && (p.note || '').trim()) {
+      state.anchorCN = p.note.trim(); state.anchorAuto = false;
+      const el = $('#anchorCN'); if (el) el.value = state.anchorCN; updateAnchorTag();
+    }
+    renderProducts(); scheduleArchive();
+    closeProdPick();
+    if (curView !== 'work') go('work');
+    const s2 = $('#s2');
+    if (s2 && s2.scrollIntoView) setTimeout(() => { try { s2.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { } }, 80);
+    toast(`已提取「${p.name || '未命名产品'}」的 ${angs.length} 张角度图到第 02 步`);
+    if (state.aiOnline) scheduleAutoGenerate();
   }
 
   /* =========================================================
@@ -2681,16 +3486,21 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     $('#globalNote').value = state.globalNote;
     $('#sensitivity').value = state.sensitivity;
 
-    // 项目名 / 锚点
-    $('#projName').addEventListener('input', e => { state.projectName = e.target.value; saveSettingsDebounced(); });
-    $('#anchorCN').addEventListener('input', e => { state.anchorCN = e.target.value; state.anchorAuto = false; saveSettingsDebounced(); updateAnchorTag(); });
-    $('#globalNote').addEventListener('input', e => { state.globalNote = e.target.value; saveSettingsDebounced(); });
+    // 项目名 / 锚点（改动同步进当前存档；项目名同时作为存档名）
+    $('#projName').addEventListener('input', e => {
+      state.projectName = e.target.value;
+      if (state.currentProjectId) state.archName = state.projectName.trim() || state.archDefaultName || '';
+      syncProjChrome();
+      saveSettingsDebounced(); scheduleArchive();
+    });
+    $('#anchorCN').addEventListener('input', e => { state.anchorCN = e.target.value; state.anchorAuto = false; saveSettingsDebounced(); updateAnchorTag(); scheduleArchive(); });
+    $('#globalNote').addEventListener('input', e => { state.globalNote = e.target.value; saveSettingsDebounced(); scheduleArchive(); });
     $('#btnResetAnchor').addEventListener('click', () => {
       state.anchorCN = SEED_ANCHOR_CN; state.globalNote = SEED_NOTE; state.anchorAuto = false;
       $('#anchorCN').value = state.anchorCN; $('#globalNote').value = state.globalNote;
-      saveSettings(); updateAnchorTag(); toast('已填入上次示例（Z:SEA 爽肤水），可继续修改');
+      saveSettings(); updateAnchorTag(); scheduleArchive(); toast('已填入上次示例（Z:SEA 爽肤水），可继续修改');
     });
-    $('#sensitivity').addEventListener('change', e => { state.sensitivity = e.target.value; saveSettings(); });
+    $('#sensitivity').addEventListener('change', e => { state.sensitivity = e.target.value; saveSettings(); scheduleArchive(); });
 
     // 上传
     bindDrop($('#dropVideos'), $('#fileVideos'), addVideos);
@@ -2741,8 +3551,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     });
     $('#prodGallery').addEventListener('change', e => {
       const sel = e.target.closest('[data-plabel]'); if (!sel) return;
-      const p = state.productImgs.find(x => x.id === sel.dataset.plabel); if (p) p.label = sel.value;
+      const p = state.productImgs.find(x => x.id === sel.dataset.plabel); if (p) { p.label = sel.value; scheduleArchive(); }
     });
+    const btnPickProd = $('#btnPickProd'); if (btnPickProd) btnPickProd.addEventListener('click', openProdPick);
 
     // 提示词区事件（输入 + 按钮 + 复制）
     $('#promptList').addEventListener('input', e => {
@@ -2753,6 +3564,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       updateStats();
     });
     $('#promptList').addEventListener('click', async e => {
+      const putBtn = e.target.closest('[data-lib-put]');
+      if (putBtn) {
+        const s = state.shots.find(x => x.id === putBtn.dataset.id); if (!s) return;
+        saveToLib(s, putBtn.dataset.libPut === 'video' ? 'video' : 'image', putBtn.dataset.url);
+        return;
+      }
       const yhBtn = e.target.closest('[data-yh]');
       if (yhBtn) {
         const s = state.shots.find(x => x.id === yhBtn.dataset.id); if (!s) return;
@@ -2836,9 +3653,24 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const yhOpenEl = $('#yhOpen'); if (yhOpenEl) yhOpenEl.addEventListener('click', openYhWindow);
     const yhReEl = $('#yhRecheck'); if (yhReEl) yhReEl.addEventListener('click', () => { checkYihua(true).then(ok => toast(ok ? '亦画已连接' : '还没连上，按弹窗里的 3 步检查')); });
     const yhModalEl = $('#yhModal'); if (yhModalEl) yhModalEl.addEventListener('click', e => { if (e.target.id === 'yhModal') closeYhModal(); });
-    // 成片库（独立页面）
-    const btnLib = $('#btnLib'); if (btnLib) btnLib.addEventListener('click', openLib);
-    const libBack = $('#libBack'); if (libBack) libBack.addEventListener('click', closeLib);
+    // 左侧四页面导航
+    const sideNav = $('#sideNav');
+    if (sideNav) sideNav.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) go(b.dataset.view); });
+    // 01 读档页
+    const homeNew = $('#homeNew'); if (homeNew) homeNew.addEventListener('click', () => { newArchiveProject().catch(err => toast('新建失败：' + ((err && err.message) || err))); });
+    const homeCont = $('#homeContinue'); if (homeCont) homeCont.addEventListener('click', () => { if (archList[0]) openArchive(archList[0].id); });
+    const homeGrid = $('#homeGrid');
+    if (homeGrid) homeGrid.addEventListener('click', e => {
+      const open = e.target.closest('[data-arch-open]');
+      if (open) { openArchive(open.dataset.archOpen); return; }
+      const rn = e.target.closest('[data-arch-rename]');
+      if (rn) { renameArchive(rn.dataset.archRename); return; }
+      const del = e.target.closest('[data-arch-del]');
+      if (del) { deleteArchive(del.dataset.archDel); return; }
+      const card = e.target.closest('.arch-card');
+      if (card && card.dataset.arch) openArchive(card.dataset.arch);
+    });
+    // 03 成片存档页
     const libRefresh = $('#libRefresh'); if (libRefresh) libRefresh.addEventListener('click', () => { checkYihua(true).then(refreshYhUi); refreshLib(false); });
     const libGrid = $('#libGrid');
     if (libGrid) libGrid.addEventListener('click', e => {
@@ -2857,6 +3689,57 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const libDownloadEl = $('#libDownload'); if (libDownloadEl) libDownloadEl.addEventListener('click', () => { const it = lib.items.find(x => x.id === lib.openId); if (it) libDownload(it); });
     const libDeleteEl = $('#libDelete'); if (libDeleteEl) libDeleteEl.addEventListener('click', libDelete);
 
+    // 04 产品库
+    const prodNewEl = $('#prodNew'); if (prodNewEl) prodNewEl.addEventListener('click', () => openProdEditor(null));
+    const prodLibGrid = $('#prodLibGrid');
+    if (prodLibGrid) prodLibGrid.addEventListener('click', e => {
+      const del = e.target.closest('[data-prod-del]');
+      if (del) { e.stopPropagation(); deleteProdById(del.dataset.prodDel); return; }
+      const add = e.target.closest('[data-prod-add]');
+      if (add) { openProdEditor(add.dataset.prodAdd); setTimeout(() => { const fi = $('#prodAngFiles'); if (fi) fi.click(); }, 160); return; }
+      const ed = e.target.closest('[data-prod-edit]');
+      if (ed) { openProdEditor(ed.dataset.prodEdit); return; }
+      const card = e.target.closest('.prod-card');
+      if (card && card.dataset.prod) openProdEditor(card.dataset.prod);
+    });
+    const prodEdBack = $('#prodEdBack'); if (prodEdBack) prodEdBack.addEventListener('click', async () => { if (prodEd) { prodEdCollect(); await persistProdEd(false); } closeProdEditor(); });
+    const prodSaveBtn = $('#prodSave'); if (prodSaveBtn) prodSaveBtn.addEventListener('click', saveProdAndReturn);
+    const prodDeleteBtn = $('#prodDelete'); if (prodDeleteBtn) prodDeleteBtn.addEventListener('click', () => { if (prodEd && prodEd.id) deleteProdById(prodEd.id); else { closeProdEditor(); toast('这个产品还没保存'); } });
+    const prodNameEl = $('#prodName'); if (prodNameEl) prodNameEl.addEventListener('input', () => { if (prodEd) { prodEd.name = prodNameEl.value.trim(); persistProdEdSoon(); } });
+    const prodNoteEl = $('#prodNote'); if (prodNoteEl) prodNoteEl.addEventListener('input', () => { if (prodEd) { prodEd.note = prodNoteEl.value; persistProdEdSoon(); } });
+    const prodAngFiles = $('#prodAngFiles');
+    if (prodAngFiles) prodAngFiles.addEventListener('change', e => { const fs = e.target.files; if (fs && fs.length) addProdAngles(fs); e.target.value = ''; });
+    const prodAngGrid = $('#prodAngGrid');
+    if (prodAngGrid) {
+      prodAngGrid.addEventListener('click', e => {
+        const del = e.target.closest('[data-prod-ang-del]');
+        if (del && prodEd) {
+          const aid = del.dataset.prodAngDel;
+          prodEd.angles = prodEd.angles.filter(a => a.id !== aid);
+          if (prodEdUrls[aid]) { try { URL.revokeObjectURL(prodEdUrls[aid]); } catch (err) { } delete prodEdUrls[aid]; }
+          renderProdEditor(); persistProdEd(true);
+          return;
+        }
+        const zoom = e.target.closest('img[data-prod-zoom]');
+        if (zoom && prodEd) {
+          const a = prodEd.angles.find(x => x.id === zoom.dataset.prodZoom); if (!a) return;
+          openLightbox(prodAngleUrl(a), (prodEd.name || '未命名产品') + ' · ' + (a.label || '角度'), a.name || '', '产品库 · 拍摄角度参考图');
+        }
+      });
+      prodAngGrid.addEventListener('change', e => {
+        const sel = e.target.closest('select[data-prod-ang-label]');
+        if (!sel || !prodEd) return;
+        const a = prodEd.angles.find(x => x.id === sel.dataset.prodAngLabel); if (!a) return;
+        a.label = sel.value; persistProdEd(true);
+      });
+    }
+    // 从产品库提取（操作台第 02 步）
+    const prodPickListEl = $('#prodPickList');
+    if (prodPickListEl) prodPickListEl.addEventListener('click', e => { const b = e.target.closest('[data-pick-prod]'); if (b) pickProduct(b.dataset.pickProd); });
+    const prodPickClose = $('#prodPickClose'); if (prodPickClose) prodPickClose.addEventListener('click', closeProdPick);
+    const prodPickGo = $('#prodPickGo'); if (prodPickGo) prodPickGo.addEventListener('click', () => { closeProdPick(); go('prod'); setTimeout(() => openProdEditor(null), 120); });
+    const prodPickModal = $('#prodPickModal'); if (prodPickModal) prodPickModal.addEventListener('click', e => { if (e.target.id === 'prodPickModal') closeProdPick(); });
+
     // 成片大窗播放
     const vCloseEl = $('#vClose'); if (vCloseEl) vCloseEl.addEventListener('click', closeVideoModal);
     const vModalEl = $('#vModal'); if (vModalEl) vModalEl.addEventListener('click', e => { if (e.target.id === 'vModal') closeVideoModal(); });
@@ -2871,6 +3754,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       if (vm && vm.classList.contains('on')) { closeVideoModal(); return; }
       const ld = $('#libDetail');
       if (ld && ld.classList.contains('on')) { closeLibDetail(); return; }
+      const pe = $('#prodEditor');
+      if (pe && pe.classList.contains('on')) { if (prodEd) { prodEdCollect(); persistProdEd(false).catch(() => { }); } closeProdEditor(); return; }
+      const pm = $('#prodPickModal');
+      if (pm && pm.classList.contains('on')) { closeProdPick(); return; }
       const lp = $('#libPage');
       if (lp && lp.classList.contains('on')) { closeLib(); return; }
       closeLightbox(); closeAiModal(); closeYhModal();
@@ -2902,8 +3789,18 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     checkAiConnection();
     checkYihua();
     refreshLib(true);
-    if (location.hash === '#lib') openLib();
+    refreshProdLib().catch(() => { });
+    refreshHome().catch(() => { });
+    // 入口：默认停在 01 读档（选择项目）；刷新后不会把用户丢在一个还没打开存档的空操作台
+    go('arch');
     setInterval(() => { if (!document.hidden) checkYihua(); }, 30000);
+    // 离开/刷新前把还没落盘的改动立刻存档
+    window.addEventListener('beforeunload', () => {
+      if (state.currentProjectId && archHasContent() && archTimer) { clearTimeout(archTimer); archTimer = null; archiveNow().catch(() => { }); }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.currentProjectId && archHasContent() && archTimer) { clearTimeout(archTimer); archTimer = null; archiveNow().catch(() => { }); }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
