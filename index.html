@@ -228,11 +228,23 @@ select.inp.slim{padding:4px 10px;border-radius:999px;font-size:11px;width:auto}
 /* ---------- modal / lightbox / toast ---------- */
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .modal.on{opacity:1;pointer-events:auto}
-.modal-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:24px;box-shadow:var(--shadow-lg)}
+.modal-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:24px;box-shadow:var(--shadow-lg);max-height:calc(100vh - 32px);overflow:auto}
 .modal-card h3{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.02em}
 .modal-card p{margin:0 0 16px;font-size:12px;color:var(--muted);line-height:1.7}
 .modal-card .field{margin-bottom:12px}
 .modal-foot{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 8px;font-size:11.5px;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button:hover{border-color:var(--faint)}
+.seg button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.ai-tip{font-size:11px;line-height:1.7;color:var(--muted);margin:-2px 0 10px}
+.ai-tip code{font-family:var(--mono);font-size:10.5px;background:var(--soft);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.ai-tip a{color:var(--blue);text-decoration:none}
+.ai-tip a:hover{text-decoration:underline}
+.ai-result{font-size:11.5px;line-height:1.6;color:var(--muted);word-break:break-word;margin:0 0 8px;min-height:0}
+.ai-result:empty{display:none}
+.ai-result.ok{color:var(--ok)}
+.ai-result.bad{color:var(--danger)}
 .lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:28px;padding:40px;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .lightbox.on{opacity:1;pointer-events:auto}
 .lightbox img{max-height:78vh;max-width:min(60vw,520px);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -288,7 +300,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     </nav>
 
     <div class="top-right">
-      <span class="ai-pill" id="aiPill" title="本机 AI 状态"><i></i><span id="aiPillText">检测本机 AI…</span></span>
+      <span class="ai-pill" id="aiPill" title="AI 接口状态"><i></i><span id="aiPillText">检测 AI 状态…</span></span>
       <button class="icon-btn" id="btnAi" title="AI 接口设置" aria-label="AI 接口设置">⚙</button>
       <div class="dock" role="toolbar" aria-label="外观与快捷操作">
         <button class="dock-btn" id="themeToggle" title="切换深浅主题"><span id="themeIcon">☾</span></button>
@@ -461,10 +473,19 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 <div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
   <div class="modal-card">
     <h3 id="aiTitle">AI 接口设置</h3>
-    <p>默认已连接本机 AI（无需填写）。如需改用其他 OpenAI 兼容接口（需支持图片输入），在此填写；仅保存在本机浏览器。</p>
-    <div class="field"><label for="aiBase">Base URL</label><input id="aiBase" class="inp" type="text" placeholder="http://127.0.0.1:8765/v1"></div>
-    <div class="field"><label for="aiKey">API Key</label><input id="aiKey" class="inp" type="password" placeholder="local" autocomplete="off"></div>
-    <div class="field"><label for="aiModel">模型（需支持视觉 / 多模态）</label><input id="aiModel" class="inp" type="text" placeholder="deepseek-v4.1-flash"></div>
+    <p>用来识别产品、判断人像与生成提示词。可选本机 AI、OpenAI 兼容接口，或直接接入 Google Gemini；配置只保存在这台电脑的浏览器里。</p>
+    <div class="field"><label>接口来源</label>
+      <div class="seg" id="aiSeg" role="tablist" aria-label="接口来源">
+        <button type="button" data-prov="local">本机 AI</button>
+        <button type="button" data-prov="openai">OpenAI 兼容</button>
+        <button type="button" data-prov="gemini">Gemini</button>
+      </div>
+    </div>
+    <div class="field"><label for="aiKey">API Key</label><input id="aiKey" class="inp" type="password" placeholder="local" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="aiModel">模型（需支持视觉 / 多模态）</label><input id="aiModel" class="inp" type="text" placeholder="deepseek-v4.1-flash" spellcheck="false"></div>
+    <div class="field"><label for="aiBase">Base URL</label><input id="aiBase" class="inp" type="text" placeholder="http://127.0.0.1:8765/v1" spellcheck="false"></div>
+    <div class="ai-tip" id="aiTip"></div>
+    <div class="ai-result" id="aiResult"></div>
     <div class="modal-foot">
       <button class="tlink" id="aiCancel">取消</button>
       <button class="pill-btn ink" id="aiSave">保存并检测</button>
@@ -680,9 +701,86 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   const SEED_ANCHOR_CN = '高挑方柱形半透明磨砂玻璃瓶：瓶身通透、能透见瓶内清澈液体与中间细吸管，边角圆润，绝不是不透明乳白瓶；顶部是约瓶高三分之一的白色方形高盖，盖侧面有三道竖向防滑棱纹；瓶身上部印蓝色粗体「Z:SEA」与下方蓝色小字「海洋至尊」；瓶身中下部印蓝字「光耀控油美白爽肤水」「Brightening Oil Control Whitening Toner」「美白 控油 清爽」；瓶底左右两侧小字「净澈焕白 Whitening」「烟酰胺 Niacinamide」。';
   const SEED_NOTE = '① 冰箱上层冰块＝方形透明冰块：厚实正方体、四角斜切、顶面内圈一圈八边形阶梯切面、通体清澈如冰；② 冰箱下层每支产品必须整支包裹一层透明厚冰壳（冰封），透过冰壳仍能看见瓶盖与蓝字，不能只写成挂霜。';
   // 本机 AI 桥接（workbench_src/ai_bridge.py）：OpenAI 兼容，无需 API Key
-  const LOCAL_AI = { base: 'http://127.0.0.1:8765/v1', key: 'local', model: 'deepseek-v4.1-flash' };
+  const LOCAL_AI = { provider: 'openai', base: 'http://127.0.0.1:8765/v1', key: 'local', model: 'deepseek-v4.1-flash' };
+  // Google Gemini（generateContent 原生协议，浏览器直连）
+  const GEMINI_AI = { provider: 'gemini', base: 'https://generativelanguage.googleapis.com/v1beta', key: '', model: 'gemini-2.5-flash' };
+  const OPENAI_AI = { provider: 'openai', base: 'https://api.openai.com/v1', key: '', model: 'gpt-4o-mini' };
+  // 判断当前接口是否走 Gemini 原生协议（显式选择，或填了 Google 官方地址；带 /openai 的兼容端点仍按 OpenAI 协议走）
+  function isGemini(cfg) {
+    if (!cfg) return false;
+    const b = String(cfg.base || '');
+    if (/generativelanguage\.googleapis\.com\/.*openai/i.test(b)) return false;
+    return cfg.provider === 'gemini' || /generativelanguage\.googleapis\.com/i.test(b);
+  }
+  function geminiBase(cfg) {
+    let b = String((cfg && cfg.base) || GEMINI_AI.base).trim().replace(/\/+$/, '');
+    b = b.replace(/\/(models|openai)$/i, '');
+    if (/^https?:\/\/generativelanguage\.googleapis\.com$/i.test(b)) b += '/v1beta';
+    if (!/\/(v1beta|v1alpha|v1)$/i.test(b)) b += '/v1beta';
+    return b;
+  }
+  function geminiModel(cfg) {
+    return String((cfg && cfg.model) || GEMINI_AI.model).trim().replace(/^models\//, '');
+  }
+  function dataUrlToInline(url) {
+    const m = /^data:([^;,]+)?(?:;base64)?,(.*)$/.exec(String(url || ''));
+    if (!m) return null;
+    return { mime_type: (m[1] || 'image/jpeg').trim(), data: m[2] };
+  }
+  // OpenAI 风格 messages → Gemini contents / systemInstruction
+  function toGeminiBody(messages) {
+    const sys = [], contents = [];
+    for (const msg of messages || []) {
+      if (!msg) continue;
+      const role = msg.role === 'assistant' ? 'model' : 'user';
+      const parts = [], c = msg.content;
+      if (typeof c === 'string') { if (c) parts.push({ text: c }); }
+      else if (Array.isArray(c)) {
+        for (const p of c) {
+          if (!p) continue;
+          if (p.type === 'text') { if (p.text) parts.push({ text: String(p.text) }); }
+          else if (p.type === 'image_url') {
+            const u = p.image_url && (p.image_url.url || p.image_url);
+            const inline = u ? dataUrlToInline(u) : null;
+            if (inline) parts.push({ inline_data: inline });
+            else if (u) parts.push({ file_data: { mime_type: 'image/jpeg', file_uri: String(u) } });
+          }
+        }
+      }
+      if (msg.role === 'system') { for (const p of parts) if (p.text) sys.push(p.text); continue; }
+      if (parts.length) contents.push({ role, parts });
+    }
+    const body = { contents, generationConfig: { temperature: 0.5 } };
+    if (sys.length) body.systemInstruction = { parts: [{ text: sys.join('\n\n') }] };
+    return body;
+  }
+  function geminiText(json) {
+    const cand = json && json.candidates && json.candidates[0];
+    if (!cand) {
+      const fb = json && json.promptFeedback;
+      const reason = fb && (fb.blockReason || fb.blockReasonMessage);
+      throw new Error(reason ? `Gemini 拒绝生成（${String(reason).slice(0, 80)}）` : 'Gemini 未返回内容');
+    }
+    const parts = (cand.content && cand.content.parts) || [];
+    const text = parts.filter(p => p && !p.thought && typeof p.text === 'string').map(p => p.text).join('');
+    if (!text) throw new Error('Gemini 未返回文本' + (cand.finishReason ? `（finishReason: ${cand.finishReason}）` : ''));
+    return text;
+  }
+  function geminiErrText(status, raw) {
+    let msg = '';
+    try { const j = JSON.parse(raw); if (j && j.error && j.error.message) msg = String(j.error.message); } catch (e) { }
+    if (!msg) msg = String(raw || '').replace(/\s+/g, ' ').slice(0, 160);
+    return `Gemini 返回 ${status}：${msg.slice(0, 220)}`;
+  }
   const PRODUCT_LABELS = ['正面', '背面', '瓶盖', '瓶身文字', '质地', '道具参考', '场景氛围', '其他'];
   const LS_KEY = 'pp-workbench-v1';
+  // 线上（https 非本机）访问时本机桥接不可用：默认选中 Gemini，等用户填 Key；本地打开仍默认本机 AI
+  function defaultAi() {
+    try {
+      if (location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return Object.assign({}, GEMINI_AI);
+    } catch (e) { }
+    return Object.assign({}, LOCAL_AI);
+  }
 
   /* ---------- 全局状态 ---------- */
   const state = {
@@ -693,7 +791,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     videos: [],         // 视频记录
     productImgs: [],    // 产品参考图
     anchorCN: '', globalNote: '', anchorAuto: true,
-    ai: Object.assign({}, LOCAL_AI), aiOnline: false,
+    ai: defaultAi(), aiOnline: false, aiStatus: '',
+    aiSeg: 'local',
     autoTimer: null, busy: false
   };
 
@@ -716,8 +815,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         state.anchorCN = o.anchorCN || '';
         state.globalNote = o.globalNote != null ? o.globalNote : '';
         state.anchorAuto = o.anchorAuto !== false;
-        if (o.ai) state.ai = Object.assign(state.ai, o.ai);
-        if (!state.ai.key || !state.ai.base || /api\.openai\.com/.test(state.ai.base)) state.ai = Object.assign({}, LOCAL_AI);
+        state.ai = defaultAi();
+        if (o.ai) state.ai = Object.assign({}, state.ai, o.ai);
+        state.ai.provider = isGemini(state.ai) ? 'gemini' : 'openai';
+        if (!state.ai.base || (!isGemini(state.ai) && !state.ai.key)) state.ai = defaultAi();
         if (o.sensitivity) state.sensitivity = o.sensitivity;
         return;
       }
@@ -1237,11 +1338,21 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function refreshAiUi() {
     const pill = $('#aiPill'), label = $('#aiPillText');
     const isLocal = /127\.0\.0\.1:8765/.test(state.ai.base || '');
+    const gem = isGemini(state.ai);
+    const provName = gem ? 'Gemini' : (isLocal ? '本机 AI' : '自定义 AI');
     if (pill && label) {
       pill.classList.remove('on', 'off');
-      if (state.aiOnline) { pill.classList.add('on'); label.textContent = '本机 AI 已连接'; }
+      pill.title = state.aiStatus || (gem ? 'Gemini 接口状态' : '本机 AI 状态');
+      if (state.aiOnline) { pill.classList.add('on'); label.textContent = `${provName} 已连接`; }
+      else if (gem) { pill.classList.add('off'); label.textContent = state.ai.key ? 'Gemini（待验证）' : 'Gemini 未配置 Key'; }
       else if (!isLocal && state.ai.key) { pill.classList.add('off'); label.textContent = '自定义 AI（待验证）'; }
       else { pill.classList.add('off'); label.textContent = '本机 AI 未连接'; }
+    }
+    const res = $('#aiResult');
+    if (res) {
+      const s = state.aiStatus || '';
+      res.textContent = s;
+      res.className = 'ai-result' + (state.aiOnline ? ' ok' : (/失败|拒绝|超时/.test(s) ? ' bad' : ''));
     }
     updateAnchorTag();
     const banner = $('#noKeyBanner');
@@ -1249,13 +1360,23 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const keeps = state.shots.filter(s => s.state === 'keep').length;
       if (state.aiOnline) {
         banner.classList.add('ok');
-        if (keeps && state.productImgs.length === 0) { banner.style.display = 'block'; banner.textContent = '已连接本机 AI：接着到第 2 步上传产品参考图，提示词会自动生成。'; }
-        else if (keeps && state.productImgs.length > 0) { banner.style.display = 'block'; banner.textContent = '已连接本机 AI：保留的场景 + 产品图已就绪，提示词会自动生成并随新增镜头补齐。'; }
+        if (keeps && state.productImgs.length === 0) { banner.style.display = 'block'; banner.textContent = `已连接${provName}：接着到第 2 步上传产品参考图，提示词会自动生成。`; }
+        else if (keeps && state.productImgs.length > 0) { banner.style.display = 'block'; banner.textContent = `已连接${provName}：保留的场景 + 产品图已就绪，提示词会自动生成并随新增镜头补齐。`; }
         else banner.style.display = 'none';
+      } else if (gem) {
+        banner.classList.remove('ok');
+        banner.style.display = keeps ? 'block' : 'none';
+        banner.textContent = state.ai.key
+          ? `Gemini 还没连上${state.aiStatus ? '（' + state.aiStatus + '）' : ''}：点击右上角「AI 接口设置」检查 API Key 与模型名。`
+          : '尚未配置 Gemini：点击右上角「AI 接口设置」→「Gemini」，填入 API Key（在 aistudio.google.com/apikey 免费获取），连接后提示词会自动生成。';
+      } else if (!isLocal && state.ai.key) {
+        banner.classList.remove('ok');
+        banner.style.display = keeps ? 'block' : 'none';
+        banner.textContent = `自定义 AI 还没连上${state.aiStatus ? '（' + state.aiStatus + '）' : ''}：点击右上角「AI 接口设置」检查 API Key、模型名与 Base URL。`;
       } else {
         banner.classList.remove('ok');
         banner.style.display = keeps ? 'block' : 'none';
-        banner.textContent = '未连接到 AI：请先启动本机 AI 桥接（工作台同目录的 start-ai-bridge.cmd），或点击右上角「AI 接口设置」填写接口。也可以手动填写画面描述，用模板拼装提示词。';
+        banner.textContent = '未连接到 AI：请先启动本机 AI 桥接（工作台同目录的 start-ai-bridge.cmd），或点击右上角「AI 接口设置」切换到 Gemini 并填写 API Key。也可以手动填写画面描述，用模板拼装提示词。';
       }
     }
     const genTip = $('#genTip');
@@ -1265,14 +1386,54 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     }
   }
 
+  async function checkGeminiConnection() {
+    let ok = false, errMsg = '', switched = '';
+    const ctrl = new AbortController();
+    const to = setTimeout(() => { try { ctrl.abort(); } catch (e) { } }, 12000);
+    try {
+      const res = await fetch(geminiBase(state.ai) + '/models?pageSize=200', { headers: { 'x-goog-api-key': state.ai.key }, signal: ctrl.signal });
+      const raw = await res.text();
+      if (res.ok) {
+        ok = true;
+        try {
+          const j = JSON.parse(raw);
+          const names = (j.models || []).map(m => String(m.name || '').replace(/^models\//, '')).filter(Boolean);
+          const cur = geminiModel(state.ai);
+          if (names.length && cur && names.indexOf(cur) < 0) {
+            const prefer = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-flash-latest'];
+            const pick = prefer.find(p => names.indexOf(p) >= 0)
+              || names.find(n => /gemini/i.test(n) && /flash/i.test(n) && !/image|tts|audio|embedding|native/i.test(n))
+              || names.find(n => /gemini/i.test(n) && !/image|tts|audio|embedding|native/i.test(n))
+              || names[0];
+            if (pick && pick !== cur) { state.ai.model = pick; switched = `（原模型不可用，已切换为 ${pick}）`; saveSettings(); }
+          }
+        } catch (e) { /* 列表解析失败不影响连通判定 */ }
+      } else {
+        try { const j = JSON.parse(raw); errMsg = (j && j.error && j.error.message) || ''; } catch (e) { errMsg = ''; }
+        if (!errMsg) errMsg = String(raw || '').replace(/\s+/g, ' ').slice(0, 120) || ('接口返回 ' + res.status);
+        errMsg = '连接失败：' + errMsg.slice(0, 160);
+      }
+    } catch (e) {
+      errMsg = '连接失败：' + ((e && e.name === 'AbortError') ? '请求超时' : '无法访问 Gemini（请检查网络或 Base URL）');
+    } finally { clearTimeout(to); }
+    state.aiOnline = ok;
+    state.aiStatus = ok ? `已连接 Gemini · ${geminiModel(state.ai)}${switched}` : errMsg;
+    refreshAiUi();
+    if (ok) scheduleAutoGenerate();
+    return ok;
+  }
+
   async function checkAiConnection() {
-    if (!state.ai.key || !state.ai.base) { state.aiOnline = false; refreshAiUi(); return false; }
-    let ok = false;
+    if (!state.ai.key || !state.ai.base) { state.aiOnline = false; state.aiStatus = ''; refreshAiUi(); return false; }
+    if (isGemini(state.ai)) return checkGeminiConnection();
+    let ok = false, errMsg = '';
     try {
       const ctrl = new AbortController();
       const to = setTimeout(() => { try { ctrl.abort(); } catch (e) { } }, 3000);
-      const res = await fetch(String(state.ai.base).replace(/\/+$/, '') + '/models', { headers: { 'Authorization': 'Bearer ' + state.ai.key }, signal: ctrl.signal });
-      clearTimeout(to);
+      let res;
+      try {
+        res = await fetch(String(state.ai.base).replace(/\/+$/, '') + '/models', { headers: { 'Authorization': 'Bearer ' + state.ai.key }, signal: ctrl.signal });
+      } finally { clearTimeout(to); }
       if (res && res.ok) {
         ok = true;
         try {
@@ -1281,9 +1442,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
           if (ids.length && !/^gpt-4o/i.test(state.ai.model || '')) { /* keep user model */ }
           else if (ids.length) { state.ai.model = ids[0]; }
         } catch (e) { /* 非标准 /models 响应，忽略 */ }
-      }
-    } catch (e) { ok = false; }
+      } else if (res) { errMsg = '连接失败：接口返回 ' + res.status; }
+    } catch (e) { errMsg = '连接失败：' + ((e && e.name === 'AbortError') ? '请求超时' : '无法连接，请检查 Base URL'); ok = false; }
     state.aiOnline = ok;
+    state.aiStatus = ok ? `已连接 · ${state.ai.model || ''}` : (errMsg || '连接失败：请检查接口配置');
     refreshAiUi();
     if (ok) scheduleAutoGenerate();
     return ok;
@@ -1342,9 +1504,28 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     }
   }
 
+  async function geminiChat(cfg, messages) {
+    const url = geminiBase(cfg) + '/models/' + encodeURIComponent(geminiModel(cfg)) + ':generateContent';
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
+        body: JSON.stringify(toGeminiBody(messages))
+      });
+    } catch (e) {
+      throw new Error('网络请求失败（请检查网络、Base URL，或该网络能否访问 generativelanguage.googleapis.com）');
+    }
+    const raw = await res.text();
+    if (!res.ok) throw new Error(geminiErrText(res.status, raw));
+    let json; try { json = JSON.parse(raw); } catch (e) { throw new Error('Gemini 返回不是合法 JSON'); }
+    return geminiText(json);
+  }
+
   async function chatCompletion(messages) {
     const cfg = state.ai;
     if (!cfg.key) throw new Error('尚未配置 AI 接口，请点击右上角「AI 接口设置」');
+    if (isGemini(cfg)) return geminiChat(cfg, messages);
     const base = (cfg.base || 'https://api.openai.com/v1').replace(/\/+$/, '');
     let res;
     try {
@@ -1631,18 +1812,74 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   /* =========================================================
      弹窗 / 大图预览
      ========================================================= */
+  function aiPresetOf(cfg) {
+    if (isGemini(cfg)) return 'gemini';
+    return /127\.0\.0\.1:8765/.test((cfg && cfg.base) || '') ? 'local' : 'openai';
+  }
+  function renderAiSeg() {
+    const seg = state.aiSeg || 'local';
+    $$('#aiSeg button').forEach(b => b.classList.toggle('on', b.dataset.prov === seg));
+    const isG = seg === 'gemini';
+    const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel'), tip = $('#aiTip');
+    if (baseEl) baseEl.placeholder = isG ? GEMINI_AI.base : (seg === 'local' ? LOCAL_AI.base : OPENAI_AI.base);
+    if (keyEl) keyEl.placeholder = isG ? '粘贴 Gemini API Key（AIza 开头）' : (seg === 'local' ? 'local' : 'sk- 开头');
+    if (modelEl) modelEl.placeholder = isG ? GEMINI_AI.model : (seg === 'local' ? LOCAL_AI.model : OPENAI_AI.model);
+    if (tip) {
+      if (isG) tip.innerHTML = 'Gemini 官方接口由浏览器直连，Key 只存在这台电脑的浏览器里。到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 免费创建 API Key；模型推荐 <code>gemini-2.5-flash</code>（支持看图）。';
+      else if (seg === 'local') tip.innerHTML = '本机 AI 桥接无需 Key：先双击工作台同目录的 <code>start-ai-bridge.cmd</code>，保持黑窗开着即可。';
+      else tip.innerHTML = '任何支持图片输入的 OpenAI 兼容接口：填写 Base URL（一般以 <code>/v1</code> 结尾）、API Key 与模型名。';
+    }
+  }
+  function pickAiSeg(prov) {
+    if (prov === state.aiSeg) return;
+    const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel');
+    if (!baseEl || !keyEl || !modelEl) return;
+    const defs = {
+      local: { base: LOCAL_AI.base, model: LOCAL_AI.model, key: 'local' },
+      openai: { base: OPENAI_AI.base, model: OPENAI_AI.model, key: '' },
+      gemini: { base: GEMINI_AI.base, model: GEMINI_AI.model, key: '' }
+    };
+    const curBase = baseEl.value.trim(), curModel = modelEl.value.trim(), curKey = keyEl.value.trim();
+    const allBase = Object.keys(defs).map(k => defs[k].base);
+    const allModel = Object.keys(defs).map(k => defs[k].model);
+    state.aiSeg = prov;
+    const d = defs[prov];
+    if (!curBase || allBase.indexOf(curBase) >= 0) baseEl.value = d.base;
+    if (!curModel || allModel.indexOf(curModel) >= 0) modelEl.value = d.model;
+    if (prov === 'local') { if (!curKey) keyEl.value = 'local'; }
+    else if (curKey === 'local') keyEl.value = '';
+    const r = $('#aiResult'); if (r) { r.textContent = ''; r.className = 'ai-result'; }
+    renderAiSeg();
+  }
   function openAiModal() {
+    state.aiSeg = aiPresetOf(state.ai);
     $('#aiBase').value = state.ai.base || '';
     $('#aiKey').value = state.ai.key || '';
     $('#aiModel').value = state.ai.model || '';
+    const r = $('#aiResult');
+    if (r) {
+      r.textContent = state.aiStatus || '';
+      r.className = 'ai-result' + (state.aiOnline ? ' ok' : (/失败|拒绝|超时/.test(state.aiStatus || '') ? ' bad' : ''));
+    }
+    renderAiSeg();
     $('#aiModal').classList.add('on');
   }
   function closeAiModal() { $('#aiModal').classList.remove('on'); }
   function saveAiModal() {
-    state.ai.base = $('#aiBase').value.trim() || 'https://api.openai.com/v1';
-    state.ai.key = $('#aiKey').value.trim();
-    state.ai.model = $('#aiModel').value.trim() || 'gpt-4o-mini';
-    saveSettings(); closeAiModal(); renderPrompts(); checkAiConnection();
+    const seg = state.aiSeg || 'local';
+    const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel');
+    const baseIn = baseEl ? baseEl.value.trim() : '';
+    const keyIn = keyEl ? keyEl.value.trim() : '';
+    const modelIn = modelEl ? modelEl.value.trim() : '';
+    const isG = seg === 'gemini';
+    state.ai = {
+      provider: isG ? 'gemini' : 'openai',
+      base: baseIn || (isG ? GEMINI_AI.base : (seg === 'local' ? LOCAL_AI.base : OPENAI_AI.base)),
+      key: keyIn || (seg === 'local' ? 'local' : ''),
+      model: modelIn || (isG ? GEMINI_AI.model : (seg === 'local' ? LOCAL_AI.model : OPENAI_AI.model))
+    };
+    state.aiStatus = ''; state.aiOnline = false;
+    saveSettings(); closeAiModal(); renderPrompts(); refreshAiUi(); checkAiConnection();
     toast(state.ai.key ? 'AI 设置已保存，正在检测连接…' : '已清空 API Key');
   }
   function openLightbox(url, title, desc, meta) {
@@ -1831,6 +2068,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
     // AI 弹窗
     $('#btnAi').addEventListener('click', openAiModal);
+    const aiPillEl = $('#aiPill');
+    if (aiPillEl) { aiPillEl.style.cursor = 'pointer'; aiPillEl.addEventListener('click', openAiModal); }
+    const aiSegEl = $('#aiSeg');
+    if (aiSegEl) aiSegEl.addEventListener('click', e => { const b = e.target.closest('button[data-prov]'); if (b) pickAiSeg(b.dataset.prov); });
     $('#aiCancel').addEventListener('click', closeAiModal);
     $('#aiSave').addEventListener('click', saveAiModal);
     $('#aiModal').addEventListener('click', e => { if (e.target.id === 'aiModal') closeAiModal(); });
