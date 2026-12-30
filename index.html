@@ -245,6 +245,27 @@ select.inp.slim{padding:4px 10px;border-radius:999px;font-size:11px;width:auto}
 .ai-result:empty{display:none}
 .ai-result.ok{color:var(--ok)}
 .ai-result.bad{color:var(--danger)}
+.yh-steps{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--fill);font-size:11.5px;line-height:1.65;color:var(--muted)}
+.yh-steps>div{display:flex;gap:8px;align-items:flex-start}
+.yh-steps b{flex:none;color:var(--blue);font-weight:600}
+.yh-steps code{font-family:var(--mono);font-size:10.5px;background:var(--card);border:1px solid var(--line2);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.yh-model-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.yh-model-grid .field{margin-bottom:0}
+.yh-model-grid select.inp{appearance:none;-webkit-appearance:none;padding-right:22px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;text-overflow:ellipsis}
+.yh-box{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.yh-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.yh-tag{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-right:2px}
+.yh-btn{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:500;cursor:pointer;transition:.15s;white-space:nowrap}
+.yh-btn:hover{border-color:var(--blue)}
+.yh-btn:disabled{opacity:.45;cursor:not-allowed;color:var(--muted)}
+.yh-st{font-size:10.5px;color:var(--muted);line-height:1.5}
+.yh-st.bad{color:var(--danger)}
+.yh-res{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.yh-item{position:relative;display:flex;flex-direction:column;gap:3px}
+.yh-item img{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:var(--fill);cursor:zoom-in;display:block}
+.yh-item.vid video{width:132px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:#000;display:block}
+.yh-mini{border:0;background:transparent;color:var(--blue);font-size:10px;padding:0 1px;cursor:pointer;text-align:left}
+.yh-mini:hover{text-decoration:underline}
 .lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:28px;padding:40px;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .2s}
 .lightbox.on{opacity:1;pointer-events:auto}
 .lightbox img{max-height:78vh;max-width:min(60vw,520px);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -300,6 +321,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     </nav>
 
     <div class="top-right">
+      <span class="ai-pill" id="yhPill" title="亦画连接状态"><i></i><span id="yhPillText">检测亦画…</span></span>
       <span class="ai-pill" id="aiPill" title="AI 接口状态"><i></i><span id="aiPillText">检测 AI 状态…</span></span>
       <button class="icon-btn" id="btnAi" title="AI 接口设置" aria-label="AI 接口设置">⚙</button>
       <div class="dock" role="toolbar" aria-label="外观与快捷操作">
@@ -427,6 +449,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <div class="glass prompts-panel">
         <div class="genbar">
           <button class="pill-btn ink" id="btnGenAll">全部重新生成</button>
+          <button class="pill-btn line" id="btnYhAll" title="把有图片提示词的保留镜头逐个提交给亦画出图">全部亦画出图</button>
           <span class="status" id="genStatus"></span>
           <span class="err" id="genErr"></span>
           <span style="flex:1"></span>
@@ -489,6 +512,28 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <div class="modal-foot">
       <button class="tlink" id="aiCancel">取消</button>
       <button class="pill-btn ink" id="aiSave">保存并检测</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="yhModal" role="dialog" aria-modal="true" aria-labelledby="yhTitle">
+  <div class="modal-card">
+    <h3 id="yhTitle">亦画连接</h3>
+    <p>工作台通过本机桥接调用你的亦画账号：关键帧 + 产品参考图 + 图片提示词 → 出替换产品图；再把结果图当首帧 + 视频提示词 → 出视频。</p>
+    <div class="yh-steps">
+      <div><b>①</b><span>双击工作台同目录的 <code>start-yihua-bridge.cmd</code>（黑窗保持开着）。</span></div>
+      <div><b>②</b><span>会自动弹出一个独立的 Edge 窗口，在里面用钉钉扫码登录亦画；只需登录一次，窗口别关。</span></div>
+      <div><b>③</b><span>回到这里点「重新检测」，显示「亦画已连接」就可以在提示词卡片下面点「亦画出图 / 亦画出视频」。</span></div>
+    </div>
+    <div class="yh-model-grid">
+      <div class="field"><label for="yhImgModel">出图模型</label><select id="yhImgModel" class="inp" spellcheck="false"><option value="">默认（自动选）</option></select></div>
+      <div class="field"><label for="yhVidModel">视频模型（首帧生视频）</label><select id="yhVidModel" class="inp" spellcheck="false"><option value="">默认（自动选）</option></select></div>
+    </div>
+    <div class="ai-result" id="yhResult"></div>
+    <div class="modal-foot">
+      <button class="tlink" id="yhOpen">打开登录窗口</button>
+      <button class="tlink" id="yhRecheck">重新检测</button>
+      <button class="pill-btn ink" id="yhClose">知道了</button>
     </div>
   </div>
 </div>
@@ -773,6 +818,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!msg) msg = String(raw || '').replace(/\s+/g, ' ').slice(0, 160);
     return `Gemini 返回 ${status}：${msg.slice(0, 220)}`;
   }
+  // 亦画本机桥接（workbench_src/yihua_bridge.js）：复用独立 Edge 窗口里的亦画登录会话
+  const YH_BRIDGE = 'http://127.0.0.1:8766';
+  const YH_POLL_MS = 4000;
   const PRODUCT_LABELS = ['正面', '背面', '瓶盖', '瓶身文字', '质地', '道具参考', '场景氛围', '其他'];
   const LS_KEY = 'pp-workbench-v1';
   // 线上（https 非本机）访问时本机桥接不可用：默认选中 Gemini，等用户填 Key；本地打开仍默认本机 AI
@@ -794,6 +842,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     anchorCN: '', globalNote: '', anchorAuto: true,
     ai: defaultAi(), aiOnline: false, aiStatus: '',
     aiSeg: 'local',
+    yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
+    yhModels: null, yhCfg: { imgSub: '', vidSub: '' },
     autoTimer: null, busy: false
   };
 
@@ -802,7 +852,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     try {
       localStorage.setItem(LS_KEY, JSON.stringify({
         projectName: state.projectName, anchorCN: state.anchorCN,
-        globalNote: state.globalNote, anchorAuto: state.anchorAuto, ai: state.ai, sensitivity: state.sensitivity
+        globalNote: state.globalNote, anchorAuto: state.anchorAuto, ai: state.ai, sensitivity: state.sensitivity,
+        yhCfg: state.yhCfg
       }));
     } catch (e) { /* 忽略隐私模式异常 */ }
   }
@@ -821,6 +872,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         state.ai.provider = isGemini(state.ai) ? 'gemini' : 'openai';
         if (!state.ai.base || (!isGemini(state.ai) && !state.ai.key)) state.ai = defaultAi();
         if (o.sensitivity) state.sensitivity = o.sensitivity;
+        if (o.yhCfg) state.yhCfg = { imgSub: String(o.yhCfg.imgSub || ''), vidSub: String(o.yhCfg.vidSub || '') };
         return;
       }
     } catch (e) { /* ignore */ }
@@ -1285,6 +1337,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <div class="bh"><span>视频提示词</span><button class="cp" data-copy="vid" data-id="${s.id}">复制</button></div>
             <textarea data-field="vid" data-id="${s.id}" placeholder="图生视频直接用的视频提示词：主体动作、镜头运动、节奏与氛围">${esc(s.vid)}</textarea>
           </div>
+          ${yhBoxHtml(s)}
         </div>
       </div>`;
     }).join('');
@@ -1684,6 +1737,243 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   /* =========================================================
+     亦画生成（本机桥接 127.0.0.1:8766：关键帧+产品图 → 出图 → 视频）
+     ========================================================= */
+  function yhState(s) {
+    if (!s.yh) s.yh = { imgId: '', imgStatus: '', imgResults: [], imgErr: '', imgModel: '', vidId: '', vidStatus: '', vidResults: [], vidErr: '', vidModel: '' };
+    return s.yh;
+  }
+  function yhStatusText(s) {
+    const y = yhState(s); const parts = [];
+    if (y.imgErr) parts.push('出图失败：' + y.imgErr);
+    if (y.vidErr) parts.push('视频失败：' + y.vidErr);
+    if (y.imgStatus === 'uploading') parts.push('正在上传关键帧与产品图…');
+    if (y.imgStatus === 'running') parts.push('图片生成中，一般 30 秒~2 分钟…');
+    if (y.vidStatus === 'uploading') parts.push('正在提交视频任务…');
+    if (y.vidStatus === 'running') parts.push('视频生成中，一般 1~5 分钟…');
+    if (!parts.length && y.imgResults.length) parts.push(`已出图 ${y.imgResults.length} 张`);
+    if (!parts.length && y.vidResults.length) parts.push(`视频已生成 ${y.vidResults.length} 个`);
+    return parts.join(' · ');
+  }
+  function yhBoxHtml(s) {
+    const y = yhState(s);
+    const imgBusy = y.imgStatus === 'running' || y.imgStatus === 'uploading';
+    const vidBusy = y.vidStatus === 'running' || y.vidStatus === 'uploading';
+    const imgText = imgBusy ? (y.imgStatus === 'uploading' ? '提交中…' : '出图中…') : (y.imgResults.length ? '重新出图' : '亦画出图');
+    const vidText = vidBusy ? (y.vidStatus === 'uploading' ? '提交中…' : '视频生成中…') : (y.vidResults.length ? '重新出视频' : '亦画出视频');
+    const canVid = !!y.imgResults.length;
+    const errCls = (y.imgErr || y.vidErr) ? ' bad' : '';
+    let html = `<div class="yh-box">
+      <div class="yh-line">
+        <span class="yh-tag">亦画</span>
+        <button class="yh-btn" data-yh="img" data-id="${s.id}" ${imgBusy ? 'disabled' : ''} title="把关键帧 + 产品参考图 + 图片提示词发给亦画出图">${imgText}</button>
+        <button class="yh-btn" data-yh="vid" data-id="${s.id}" ${(vidBusy || !canVid) ? 'disabled' : ''} title="${canVid ? '把亦画出图的结果作为首帧 + 视频提示词发给亦画出视频' : '先用亦画出图，再用结果图做视频首帧'}">${vidText}</button>
+        <span class="yh-st${errCls}">${esc(yhStatusText(s))}</span>
+      </div>`;
+    if (y.imgResults.length) {
+      html += `<div class="yh-res">${y.imgResults.map(u => `<div class="yh-item"><img src="${esc(u)}" alt="亦画生成的图片" data-yh-zoom="${esc(u)}" data-id="${s.id}" loading="lazy"><button class="yh-mini" data-yh-dl="${esc(u)}" data-yh-kind="image" data-id="${s.id}">保存图</button></div>`).join('')}</div>`;
+    }
+    if (y.vidResults.length) {
+      html += `<div class="yh-res">${y.vidResults.map(u => `<div class="yh-item vid"><video src="${esc(u)}" controls playsinline preload="metadata"></video><button class="yh-mini" data-yh-dl="${esc(u)}" data-yh-kind="video" data-id="${s.id}">保存视频</button></div>`).join('')}</div>`;
+    }
+    html += `</div>`;
+    return html;
+  }
+  function refreshYhBox(s) {
+    const box = document.querySelector(`.prow[data-pid="${s.id}"] .yh-box`);
+    if (!box) return;
+    const tmp = document.createElement('div'); tmp.innerHTML = yhBoxHtml(s).trim();
+    box.replaceWith(tmp.firstElementChild);
+  }
+  function aspectOfShot(s) {
+    if (s && s.w && s.h) { if (s.h > s.w * 1.1) return '9:16'; if (s.w > s.h * 1.1) return '16:9'; return '1:1'; }
+    return '9:16';
+  }
+  async function yhFetch(path, options, timeoutMs) {
+    const ctrl = new AbortController();
+    const to = setTimeout(() => { try { ctrl.abort(); } catch (e) { } }, timeoutMs || 30000);
+    try {
+      const res = await fetch(YH_BRIDGE + path, Object.assign({}, options || {}, { signal: ctrl.signal }));
+      const txt = await res.text();
+      let j = null; try { j = JSON.parse(txt); } catch (e) { }
+      if (!j) throw new Error('桥接返回异常（HTTP ' + res.status + '）');
+      return j;
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new Error('请求超时');
+      if (e instanceof TypeError) throw new Error('连不上本机亦画桥接（请先双击 start-yihua-bridge.cmd）');
+      throw e;
+    } finally { clearTimeout(to); }
+  }
+  async function checkYihua(force) {
+    try {
+      const j = await yhFetch('/health' + (force ? '?force=1' : ''), {}, 15000);
+      state.yhBridgeUp = !!(j && j.ok);
+      state.yhOnline = !!(j && j.ok && j.loggedIn);
+      state.yhUser = (j && j.user) || null;
+    } catch (e) { state.yhBridgeUp = false; state.yhOnline = false; state.yhUser = null; }
+    state.yhChecked = true;
+    refreshYhUi();
+    return state.yhOnline;
+  }
+  function refreshYhUi() {
+    const pill = $('#yhPill'), label = $('#yhPillText');
+    if (pill && label) {
+      pill.classList.remove('on', 'off');
+      if (state.yhOnline) { pill.classList.add('on'); label.textContent = '亦画 已连接'; pill.title = '亦画已连接' + (state.yhUser && state.yhUser.name ? ' · ' + state.yhUser.name : ''); }
+      else if (state.yhBridgeUp) { pill.classList.add('off'); label.textContent = '亦画 待登录'; pill.title = '桥接已启动，请在独立浏览器窗口里登录亦画'; }
+      else { pill.classList.add('off'); label.textContent = '亦画 未启动'; pill.title = '点击查看如何连接亦画'; }
+    }
+    const r = $('#yhResult');
+    if (r) {
+      if (!state.yhChecked) { r.textContent = ''; r.className = 'ai-result'; }
+      else if (state.yhOnline) {
+        r.textContent = '已连接亦画' + (state.yhUser && state.yhUser.name ? ' · ' + state.yhUser.name : '') + '。回到工作台，点每张提示词卡片下面的「亦画出图 / 亦画出视频」即可。';
+        r.className = 'ai-result ok';
+      } else if (state.yhBridgeUp) {
+        r.textContent = '桥接已启动，但亦画还没登录：请在弹出的独立 Edge 窗口里用钉钉扫码登录，然后点「重新检测」。';
+        r.className = 'ai-result bad';
+      } else {
+        r.textContent = '本机桥接还没启动：请双击工作台同目录的 start-yihua-bridge.cmd（黑窗保持开着），再点「重新检测」。';
+        r.className = 'ai-result bad';
+      }
+    }
+  }
+  function openYhModal() {
+    const m = $('#yhModal'); if (!m) return;
+    m.classList.add('on'); refreshYhUi();
+    checkYihua(true).then(ok => { if (ok) loadYhModels(false); });
+    if (state.yhOnline) loadYhModels(false);
+  }
+  async function loadYhModels(force) {
+    try {
+      const r = await yhFetch('/models' + (force ? '?force=1' : ''), {}, 40000);
+      if (!r || !r.ok) return;
+      state.yhModels = { image: r.image || [], video: r.video || [] };
+      renderYhModelSelects();
+    } catch (e) { /* 模型列表失败不影响连接状态提示 */ }
+  }
+  function renderYhModelSelects() {
+    const imgSel = $('#yhImgModel'), vidSel = $('#yhVidModel');
+    if (!imgSel || !vidSel || !state.yhModels) return;
+    const opt = (list, cur) => '<option value="">默认（自动选）</option>' + list.map(m =>
+      `<option value="${esc(m.subType)}"${String(cur) === String(m.subType) ? ' selected' : ''}>${esc(m.name)}${m.categoryName ? ' · ' + esc(m.categoryName) : ''}</option>`).join('');
+    imgSel.innerHTML = opt(state.yhModels.image.filter(m => Number(m.enable) !== 0), state.yhCfg.imgSub);
+    vidSel.innerHTML = opt(state.yhModels.video.filter(m => Number(m.enable) !== 0 && (m.videoType || []).some(t => t === '2' || t === '4')), state.yhCfg.vidSub);
+  }
+  function closeYhModal() { const m = $('#yhModal'); if (m) m.classList.remove('on'); }
+  async function openYhWindow() {
+    try {
+      const j = await yhFetch('/open', { method: 'POST' }, 20000);
+      if (j && j.ok) toast('已打开亦画登录窗口，请在那个窗口里用钉钉登录');
+      else toast('打开失败：' + ((j && j.error) || '未知'));
+    } catch (e) {
+      toast('桥接未启动：请先双击 start-yihua-bridge.cmd');
+      checkYihua(true);
+    }
+  }
+
+  async function yhRun(s, kind) {
+    const y = yhState(s);
+    if (kind === 'img') {
+      if (y.imgStatus === 'running' || y.imgStatus === 'uploading') return;
+      if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+      const prompt = (s.img || '').trim();
+      if (!prompt) { toast('先生成或填写图片提示词'); return; }
+      y.imgErr = ''; y.imgResults = []; y.imgStatus = 'uploading'; refreshYhBox(s);
+      try {
+        const images = [await blobToJpegDataURL(s.blob, 1280, 0.9)];
+        for (const p of state.productImgs.slice(0, 4)) images.push(await blobToJpegDataURL(p.blob, 800, 0.88));
+        const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'image', prompt, images, aspect: aspectOfShot(s), resolution: '2k', count: 1, subType: state.yhCfg.imgSub || undefined }) }, 240000);
+        if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
+        y.imgId = r.recordId; y.imgModel = (r.model && r.model.name) || ''; y.imgStatus = 'running';
+        refreshYhBox(s); toast('已提交亦画出图：' + (y.imgModel || '生成中'));
+        pollYh(s, 'img', r.recordId);
+      } catch (e) {
+        y.imgStatus = ''; y.imgErr = String((e && e.message) || e); refreshYhBox(s); toast('出图提交失败：' + y.imgErr);
+      }
+      return;
+    }
+    if (y.vidStatus === 'running' || y.vidStatus === 'uploading') return;
+    if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+    if (!y.imgResults.length) { toast('先用亦画出图，再用结果图做视频首帧'); return; }
+    const prompt = (s.vid || '').trim();
+    if (!prompt) { toast('先生成或填写视频提示词'); return; }
+    y.vidErr = ''; y.vidResults = []; y.vidStatus = 'uploading'; refreshYhBox(s);
+    try {
+      const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'video', prompt, images: [y.imgResults[0]], aspect: aspectOfShot(s), resolution: '1080p', duration: 5, count: 1, subType: state.yhCfg.vidSub || undefined }) }, 240000);
+      if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
+      y.vidId = r.recordId; y.vidModel = (r.model && r.model.name) || ''; y.vidStatus = 'running';
+      refreshYhBox(s); toast('已提交亦画视频：' + (y.vidModel || '生成中'));
+      pollYh(s, 'vid', r.recordId);
+    } catch (e) {
+      y.vidStatus = ''; y.vidErr = String((e && e.message) || e); refreshYhBox(s); toast('视频提交失败：' + y.vidErr);
+    }
+  }
+  async function pollYh(s, kind, id) {
+    const t0 = Date.now();
+    const limit = kind === 'img' ? 15 * 60 * 1000 : 40 * 60 * 1000;
+    while (Date.now() - t0 < limit) {
+      await sleep(YH_POLL_MS);
+      let r;
+      try { r = await yhFetch('/task?id=' + encodeURIComponent(id), {}, 30000); } catch (e) { continue; }
+      if (!r || !r.ok) {
+        const msg = (r && r.error) || '查询任务失败';
+        if (/登录|失效/.test(msg)) { state.yhOnline = false; refreshYhUi(); }
+        yhFinish(s, kind, [], msg); return;
+      }
+      if (r.done) {
+        if (r.results && r.results.length) yhFinish(s, kind, r.results.map(String), '');
+        else yhFinish(s, kind, [], (r.errors && r.errors.join('；')) || '生成失败（未返回结果）');
+        return;
+      }
+    }
+    yhFinish(s, kind, [], '等待超时，请到亦画任务页查看结果');
+  }
+  function yhFinish(s, kind, results, err) {
+    const y = yhState(s);
+    if (kind === 'img') { y.imgStatus = ''; y.imgResults = results; y.imgErr = err || ''; }
+    else { y.vidStatus = ''; y.vidResults = results; y.vidErr = err || ''; }
+    refreshYhBox(s);
+    if (results.length) toast(kind === 'img' ? `亦画出图完成（${results.length} 张）` : '亦画视频生成完成');
+    else if (err) toast((kind === 'img' ? '出图' : '视频') + '失败：' + err);
+  }
+  async function batchYhImages() {
+    if (state.yhBusy) return;
+    if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+    const keeps = state.shots.filter(s => s.state === 'keep');
+    if (!keeps.length) { toast('还没有保留的镜头'); return; }
+    state.yhBusy = true; const btn = $('#btnYhAll'); if (btn) btn.disabled = true;
+    const status = $('#genStatus');
+    let n = 0;
+    try {
+      for (const s of keeps) {
+        if (!(s.img && s.img.trim())) continue;
+        const y = yhState(s);
+        if (y.imgStatus === 'running' || y.imgStatus === 'uploading' || y.imgResults.length) continue;
+        if (status) status.textContent = `亦画提交中 ${n + 1}/${keeps.length} · ${cleanName(s.vname)} ${fmtSec(s.mid)}s`;
+        await yhRun(s, 'img');
+        n++; await sleep(500);
+      }
+      if (status) status.textContent = n ? `已向亦画提交 ${n} 个出图任务，结果会自动回来` : '';
+      if (!n) toast('没有待出图的镜头（需要先生成图片提示词，或已有结果）');
+    } finally { state.yhBusy = false; if (btn) btn.disabled = false; }
+  }
+  async function downloadYhFile(url, kind, s) {
+    try {
+      toast('正在下载…');
+      const res = await fetch(YH_BRIDGE + '/proxy?url=' + encodeURIComponent(url));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const blob = await res.blob();
+      const ct = blob.type || '';
+      const ext = kind === 'video' ? 'mp4' : (/png/i.test(ct) ? 'png' : (/webp/i.test(ct) ? 'webp' : 'jpg'));
+      const idx = exportShots().findIndex(x => x.s.id === s.id);
+      const fname = `${idx >= 0 ? pad2(idx + 1) : '00'}_${cleanName(s.vname)}_${fmtSec(s.mid)}s_亦画${kind === 'video' ? '视频' : '出图'}.${ext}`;
+      const r = await saveBlob(blob, fname, ext);
+      toastSaved(r, '文件');
+    } catch (e) { toast('下载失败：' + ((e && e.message) || e)); }
+  }
+
+  /* =========================================================
      导出
      ========================================================= */
   function exportShots() {
@@ -2044,6 +2334,24 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       updateStats();
     });
     $('#promptList').addEventListener('click', async e => {
+      const yhBtn = e.target.closest('[data-yh]');
+      if (yhBtn) {
+        const s = state.shots.find(x => x.id === yhBtn.dataset.id); if (!s) return;
+        yhRun(s, yhBtn.dataset.yh === 'vid' ? 'vid' : 'img');
+        return;
+      }
+      const yhZoom = e.target.closest('[data-yh-zoom]');
+      if (yhZoom) {
+        const s = state.shots.find(x => x.id === yhZoom.dataset.id);
+        openLightbox(yhZoom.dataset.yhZoom, s ? (cleanName(s.vname) + ' · 镜头 ' + pad2(s.idx) + ' · 亦画出图') : '亦画出图', s ? effTitle(s) : '', '');
+        return;
+      }
+      const yhDl = e.target.closest('[data-yh-dl]');
+      if (yhDl) {
+        const s = state.shots.find(x => x.id === yhDl.dataset.id); if (!s) return;
+        downloadYhFile(yhDl.dataset.yhDl, yhDl.dataset.yhKind, s);
+        return;
+      }
       const zoom = e.target.closest('img[data-zoom]');
       if (zoom) {
         const s = state.shots.find(x => x.id === zoom.dataset.zoom); if (!s) return;
@@ -2079,6 +2387,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       }
     });
     $('#btnGenAll').addEventListener('click', batchGenerate);
+    const btnYhAll = $('#btnYhAll'); if (btnYhAll) btnYhAll.addEventListener('click', batchYhImages);
 
     // 导出
     $('#btnExportTop').addEventListener('click', exportFullZip);
@@ -2097,10 +2406,22 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     $('#aiSave').addEventListener('click', saveAiModal);
     $('#aiModal').addEventListener('click', e => { if (e.target.id === 'aiModal') closeAiModal(); });
 
+    // 亦画弹窗
+    const yhPillEl = $('#yhPill');
+    if (yhPillEl) { yhPillEl.style.cursor = 'pointer'; yhPillEl.addEventListener('click', openYhModal); }
+    const yhCloseEl = $('#yhClose'); if (yhCloseEl) yhCloseEl.addEventListener('click', closeYhModal);
+    const yhOpenEl = $('#yhOpen'); if (yhOpenEl) yhOpenEl.addEventListener('click', openYhWindow);
+    const yhReEl = $('#yhRecheck'); if (yhReEl) yhReEl.addEventListener('click', () => { checkYihua(true).then(ok => toast(ok ? '亦画已连接' : '还没连上，按弹窗里的 3 步检查')); });
+    const yhModalEl = $('#yhModal'); if (yhModalEl) yhModalEl.addEventListener('click', e => { if (e.target.id === 'yhModal') closeYhModal(); });
+    const yhImgSel = $('#yhImgModel');
+    if (yhImgSel) yhImgSel.addEventListener('change', () => { state.yhCfg.imgSub = yhImgSel.value; saveSettings(); toast(yhImgSel.value ? '出图模型：' + yhImgSel.options[yhImgSel.selectedIndex].text : '出图模型：默认自动'); });
+    const yhVidSel = $('#yhVidModel');
+    if (yhVidSel) yhVidSel.addEventListener('change', () => { state.yhCfg.vidSub = yhVidSel.value; saveSettings(); toast(yhVidSel.value ? '视频模型：' + yhVidSel.options[yhVidSel.selectedIndex].text : '视频模型：默认自动'); });
+
     // 大图
     $('#lbClose').addEventListener('click', closeLightbox);
     $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeAiModal(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeAiModal(); closeYhModal(); } });
 
     // 步骤导航：一屏模式点击定位并高亮面板；窄屏滚动模式按滚动高亮
     const links = $$('#stepNav a');
@@ -2124,7 +2445,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     // 初始渲染
     renderAll();
     refreshAiUi();
+    refreshYhUi();
     checkAiConnection();
+    checkYihua();
+    setInterval(() => { if (!document.hidden) checkYihua(); }, 30000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
