@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>产拍拆解工作台-Wendy</title>
+<title>AI拆素材 · Wendy</title>
 <style>
 /* ============ 产拍拆解工作台-Wendy · Apple 风格（简约 / 白灰 / 蓝） ============ */
 :root{
@@ -91,6 +91,7 @@ a{color:inherit}
 .drop{display:block;position:relative;border:1px dashed rgba(0,0,0,.18);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;background:var(--fill);transition:.15s}
 html[data-theme="dark"] .drop{border-color:rgba(255,255,255,.2)}
 .drop:hover{border-color:var(--blue);background:rgba(0,113,227,.04)}
+.drop.over{border-color:var(--blue);background:rgba(0,113,227,.08)}
 .drop .ico{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 8px;border-radius:50%;background:var(--fill2);font-size:17px;color:var(--muted);font-weight:400}
 .drop b{display:block;font-size:12.5px;font-weight:600;color:var(--ink)}
 .drop span:not(.ico){display:block;margin-top:3px;font-size:10.5px;color:var(--faint)}
@@ -383,7 +384,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .prod-ang-head b span{font-size:11px;color:var(--faint);font-weight:400;margin-left:4px}
 .prod-add-btn{position:relative;overflow:hidden;cursor:pointer;padding:6px 14px}
 .prod-add-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.prod-ang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.prod-ang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;border-radius:14px;transition:.15s}
+.prod-ang-grid.drag-over{outline:2px dashed var(--blue);outline-offset:6px;background:rgba(0,113,227,.04)}
+.prod-ang-grid.drag-over .prod-ed-empty{border-color:var(--blue);background:rgba(0,113,227,.08);color:var(--blue)}
+.prod-ang-grid.drag-over .prod-ang{border-color:var(--blue)}
 .prod-ang{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--card);border:1px solid var(--line2)}
 .prod-ang-img{position:relative;width:100%;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--fill)}
 .prod-ang-img img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
@@ -545,7 +549,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 <div class="shell">
   <!-- ============ 左侧三个工作台页面 ============ -->
   <aside class="side">
-    <div class="side-brand"><span class="dot"></span><div><b>产拍拆解工作台</b><em>Wendy</em></div></div>
+    <div class="side-brand"><span class="dot"></span><div><b>AI拆素材</b><em>Wendy</em></div></div>
     <nav class="side-nav" id="sideNav" aria-label="工作台页面">
       <button class="side-item on" data-view="arch" title="读档：选择之前保存的项目"><i>01</i><div><b>读档</b><span>选择项目</span></div></button>
       <button class="side-item" data-view="work" title="操作台：拆关键帧 · 产品 · 提示词 · 出图出视频"><i>02</i><div><b>操作台</b><span>拆帧 · 提示词 · 出图</span></div></button>
@@ -572,7 +576,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <section class="view on" id="homePage" aria-hidden="false">
       <div class="home-main">
         <section class="home-hero">
-          <p class="eyebrow">读档 · 产拍素材 · 关键帧 · 提示词 · 成片</p>
+          <p class="eyebrow">读档 · 拆素材 · 关键帧 · 提示词 · 成片</p>
           <h1>把素材，拆成关键帧与提示词。</h1>
           <p class="home-lead">每次拆解都会自动存档在这台电脑的浏览器里：刷新、关页面再打开都不会丢，从下面选择存档继续做。</p>
           <div class="home-actions">
@@ -896,7 +900,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
               </label>
             </div>
             <div class="prod-ang-grid" id="prodAngGrid"></div>
-            <div class="hint">每个角度上传后可在图片下方选择角度名称；点图片可放大查看；改动会自动保存。</div>
+            <div class="hint">每个角度上传后可在图片下方选择角度名称；点图片可放大查看；也可以把图片直接从文件夹拖进上面的区域；改动会自动保存。</div>
 
             <div class="prod-white">
               <div class="prod-ang-head">
@@ -3265,7 +3269,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (grid) {
       const cnt = $('#prodAngCount'); if (cnt) cnt.textContent = prodEd.angles.length + ' 张';
       if (!prodEd.angles.length) {
-        grid.innerHTML = `<div class="prod-ed-empty"><b>还没有角度图</b><br>点右上「＋ 上传角度图片」，一次可多选（正面 / 45°侧角 / 侧面 / 背面 / 瓶盖 / 瓶身文字 / 质地…），上传后可在每张图下面选择角度名称。</div>`;
+        grid.innerHTML = `<div class="prod-ed-empty"><b>还没有角度图</b><br>点右上「＋ 上传角度图片」，一次可多选（正面 / 45°侧角 / 侧面 / 背面 / 瓶盖 / 瓶身文字 / 质地…）；也可以直接把图片从文件夹拖到这里。上传后可在每张图下面选择角度名称。</div>`;
       } else {
         grid.innerHTML = prodEd.angles.map(a => {
           const labels = PROD_ANGLES.includes(a.label) ? PROD_ANGLES : [a.label, ...PROD_ANGLES];
@@ -4095,6 +4099,27 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     labelEl.addEventListener('drop', e => { const fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length) handler(fs); });
     inputEl.addEventListener('change', e => { const fs = e.target.files; if (fs && fs.length) handler(fs); e.target.value = ''; });
   }
+  // 任意容器变成拖放区：从资源管理器 / 桌面把文件拖进来即可（高亮 drag-over 样式）
+  function wireFileDrop(el, handler) {
+    if (!el) return;
+    const hasFiles = e => !!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0);
+    let depth = 0;
+    el.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); depth++; el.classList.add('drag-over'); });
+    el.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); try { e.dataTransfer.dropEffect = 'copy'; } catch (err) { } el.classList.add('drag-over'); });
+    el.addEventListener('dragleave', e => {
+      if (!hasFiles(e)) return;
+      e.stopPropagation();
+      depth = Math.max(0, depth - 1);
+      if (!depth || (e.relatedTarget && !el.contains(e.relatedTarget))) { depth = 0; el.classList.remove('drag-over'); }
+    });
+    el.addEventListener('drop', e => {
+      if (!hasFiles(e)) return;
+      e.preventDefault(); e.stopPropagation();
+      depth = 0; el.classList.remove('drag-over');
+      const fs = e.dataTransfer.files;
+      if (fs && fs.length) handler(fs);
+    });
+  }
 
   function init() {
     // 主题（浅 / 深）
@@ -4382,7 +4407,31 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         const a = prodEd.angles.find(x => x.id === sel.dataset.prodAngLabel); if (!a) return;
         a.label = sel.value; persistProdEd(true);
       });
+      // 直接把角度图片从文件夹拖进网格（空态虚线框 / 已有角度区域都可以）
+      wireFileDrop(prodAngGrid, fs => { if (prodEd) addProdAngles(fs); });
     }
+    // 产品库列表：把图片拖进来 → 直接用这些图新建一个产品
+    const prodPaneEl = $('#prodPane');
+    if (prodPaneEl) wireFileDrop(prodPaneEl, fs => {
+      const imgs = Array.from(fs || []).filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name || ''));
+      if (!imgs.length) { toast('把产品角度图片（jpg / png / webp）拖进来即可新建产品'); return; }
+      openProdEditor(null);
+      addProdAngles(imgs);
+    });
+    // 质感参考列表：把质感视频拖进来 → 抽帧 + 写质感提示词
+    const texPaneEl = $('#texPane');
+    if (texPaneEl) wireFileDrop(texPaneEl, fs => {
+      const vids = Array.from(fs || []).filter(f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name || ''));
+      if (!vids.length) { toast('把质感视频（mp4 / mov / webm）拖进来即可'); return; }
+      addTextureVideo(vids);
+    });
+    // 拖文件到非上传区时，阻止浏览器直接打开文件（避免把当前工作台页面替换掉、丢内容）
+    ['dragover', 'drop'].forEach(ev => window.addEventListener(ev, e => {
+      const dt = e.dataTransfer;
+      if (!dt || Array.prototype.indexOf.call(dt.types || [], 'Files') < 0) return;
+      e.preventDefault();
+      if (ev === 'dragover') { try { dt.dropEffect = 'none'; } catch (err) { } }
+    }));
     // 从产品库提取（操作台第 02 步）
     const prodPickListEl = $('#prodPickList');
     if (prodPickListEl) prodPickListEl.addEventListener('click', e => { const b = e.target.closest('[data-pick-prod]'); if (b) pickProduct(b.dataset.pickProd); });
