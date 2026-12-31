@@ -1071,7 +1071,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <div class="ai-fixed">Google Gemini（已固定，不可切换）</div>
     </div>
     <div class="field"><label for="aiKey">Gemini API Key</label><input id="aiKey" class="inp" type="password" placeholder="粘贴 Gemini API Key（AIza 开头）" autocomplete="off" spellcheck="false"></div>
-    <div class="field"><label for="aiModel">Gemini 模型</label><input id="aiModel" class="inp" type="text" placeholder="gemini-3.5-flash-lite" spellcheck="false"></div>
+    <div class="field"><label for="aiModel">Gemini 模型</label><select id="aiModel" class="inp"></select></div>
     <div class="field"><label for="aiBase">Base URL</label><input id="aiBase" class="inp" type="text" placeholder="https://generativelanguage.googleapis.com/v1beta" spellcheck="false"></div>
     <div class="ai-tip" id="aiTip"></div>
     <div class="ai-result" id="aiResult"></div>
@@ -1087,19 +1087,21 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <h3 id="yhTitle">亦画连接</h3>
     <p>工作台通过本机桥接调用你的亦画账号：banana3 出图 → seedance2.5稳定版 出视频。生成的图片 / 视频不会自动进存档，在操作台点「存入存档」确认后才会进左侧「成片存档」。</p>
     <div class="yh-steps">
-      <div><b>①</b><span>双击工作台同目录的 <code>start-yihua-bridge.cmd</code>（黑窗保持开着）。</span></div>
-      <div><b>②</b><span>会自动弹出一个独立的 Edge 窗口，在里面用钉钉扫码登录亦画；只需登录一次，窗口别关。</span></div>
+      <div><b>①</b><span>点下面 <code>一键启动亦画桥接</code>：本机服务会直接帮你启动，并弹出一个独立的 Edge 窗口；打开工作台时若桥接没在跑也会自动启动。</span></div>
+      <div><b>②</b><span>在那个 Edge 窗口里用钉钉扫码登录亦画；只需登录一次，窗口别关。</span></div>
       <div><b>③</b><span>回到这里点「重新检测」，显示「亦画已连接」就可以在提示词卡片下面点「亦画出图 / 亦画出视频」。</span></div>
     </div>
     <div class="yh-model-grid">
       <div class="field"><label>出图模型（已固定）</label><div class="yh-fixed" id="yhImgModel">banana3 · subType 90</div></div>
       <div class="field"><label>视频模型（已固定）</label><div class="yh-fixed" id="yhVidModel">seedance2.5稳定版 · subType 91</div></div>
     </div>
+    <div class="ai-result" id="hubState"></div>
     <div class="ai-result" id="yhResult"></div>
     <div class="modal-foot">
       <button class="tlink" id="yhOpen">打开登录窗口</button>
       <button class="tlink" id="yhRecheck">重新检测</button>
-      <button class="pill-btn ink" id="yhClose">知道了</button>
+      <button class="pill-btn ink" id="yhStart">一键启动亦画桥接</button>
+      <button class="pill-btn line" id="yhClose">知道了</button>
     </div>
   </div>
 </div>
@@ -1351,8 +1353,17 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   const SEED_ANCHOR_CN = '高挑方柱形半透明磨砂玻璃瓶：瓶身通透、能透见瓶内清澈液体与中间细吸管，边角圆润，绝不是不透明乳白瓶；顶部是约瓶高三分之一的白色方形高盖，盖侧面有三道竖向防滑棱纹；瓶身上部印蓝色粗体「Z:SEA」与下方蓝色小字「海洋至尊」；瓶身中下部印蓝字「光耀控油美白爽肤水」「Brightening Oil Control Whitening Toner」「美白 控油 清爽」；瓶底左右两侧小字「净澈焕白 Whitening」「烟酰胺 Niacinamide」。';
   const SEED_NOTE = '① 冰箱上层冰块＝方形透明冰块：厚实正方体、四角斜切、顶面内圈一圈八边形阶梯切面、通体清澈如冰；② 冰箱下层每支产品必须整支包裹一层透明厚冰壳（冰封），透过冰壳仍能看见瓶盖与蓝字，不能只写成挂霜。';
   // Google Gemini（generateContent 原生协议，浏览器直连）
-  const GEMINI_AI = { provider: 'gemini', base: 'https://generativelanguage.googleapis.com/v1beta', key: '', model: 'gemini-3.5-flash-lite' };
-  const GEMINI_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
+  const GEMINI_AI = { provider: 'gemini', base: 'https://generativelanguage.googleapis.com/v1beta', key: '', model: 'gemini-4-neon' };
+  // 目前最新的 Gemini 4 系列（按官方模型列表，2026-12）：neon = 前沿智能 + 快；carbon = 最强推理；helium = 高吞吐
+  const GEMINI_MODELS = [
+    { id: 'gemini-4-neon', label: 'gemini-4-neon · Gemini 4 最新（推荐：快 + 强，支持看图）' },
+    { id: 'gemini-4-carbon', label: 'gemini-4-carbon · Gemini 4 最强推理（复杂任务 / 更慢更贵）' },
+    { id: 'gemini-helium', label: 'gemini-helium · Gemini 4 系列高吞吐（量大稳定）' },
+    { id: 'gemini-3.8-flash', label: 'gemini-3.8-flash · 上一代 Flash（稳定）' },
+    { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite · 上一代轻量（省钱）' }
+  ];
+  const GEMINI_LEGACY = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3.5-flash', 'gemini-3.6-flash', 'gemini-3.1-pro-preview', 'gemini-3-flash-preview'];
+  const GEMINI_FALLBACKS = ['gemini-4-neon', 'gemini-4-carbon', 'gemini-helium', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
   // 判断当前接口是否走 Gemini 原生协议（显式选择，或填了 Google 官方地址；带 /openai 的兼容端点仍按 OpenAI 协议走）
   function isGemini(cfg) {
     if (!cfg) return false;
@@ -1454,6 +1465,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     ai: defaultAi(), aiOnline: false, aiStatus: '',
     aiSeg: 'gemini',
     yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
+    hubUp: false,       // 本机服务（127.0.0.1:8770）是否在运行：在工作台里一键启动 / 连接亦画
     yhModels: null, yhCfg: { imgSub: YH_IMG_SUB, vidSub: YH_VID_SUB },
     autoTimer: null, busy: false,
     replaceMode: 'product',  // 02 替换类型：'product' = 替换产品（产拍）；'person' = 替换人像（换角色）
@@ -1470,6 +1482,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         projectName: state.projectName, anchorCN: state.anchorCN,
         globalNote: state.globalNote, anchorAuto: state.anchorAuto, ai: state.ai, sensitivity: state.sensitivity,
         replaceMode: state.replaceMode === 'person' ? 'person' : 'product',
+        modelVer: 4,
         pmtId: state.pmtId || '',
         yhCfg: state.yhCfg
       }));
@@ -1490,7 +1503,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         // 提示词生成固定走 Gemini：只沿用之前保存的 Gemini Key 与 Gemini 模型，接口地址固定官方
         state.ai = defaultAi();
         if (o.ai && o.ai.key && o.ai.key !== 'local') state.ai.key = String(o.ai.key);
-        if (o.ai && o.ai.model && /^gemini/i.test(String(o.ai.model))) state.ai.model = String(o.ai.model);
+        if (o.ai && o.ai.model && /^gemini/i.test(String(o.ai.model))) {
+          const savedModel = String(o.ai.model);
+          // 旧版默认的 3.x 模型一次性升级到最新的 Gemini 4（默认 gemini-4-neon）；升级后用户自己选的模型不再改
+          if ((o.modelVer || 0) >= 4 || GEMINI_LEGACY.indexOf(savedModel) < 0) state.ai.model = savedModel;
+        }
         state.ai.provider = 'gemini'; state.ai.base = GEMINI_AI.base;
         if (o.sensitivity) state.sensitivity = o.sensitivity;
         // 模型已固定：banana3 出图 + seedance2.5稳定版 视频（忽略旧配置里的模型选择）
@@ -2549,10 +2566,73 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       return j;
     } catch (e) {
       if (e && e.name === 'AbortError') throw new Error('请求超时');
-      if (e instanceof TypeError) throw new Error('连不上本机亦画桥接（请先双击 start-yihua-bridge.cmd）');
+      if (e instanceof TypeError) throw new Error('连不上本机亦画桥接（在亦画弹窗里点「一键启动亦画桥接」）');
       throw e;
     } finally { clearTimeout(to); }
   }
+  /* ---------- 本机服务（127.0.0.1:8770）：在工作台里直接启动 / 连接亦画桥接，不用再找 .cmd ---------- */
+  const HUB = 'http://127.0.0.1:8770';
+  async function hubFetch(pathname, opts, timeoutMs) {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), timeoutMs || 8000);
+    try {
+      const res = await fetch(HUB + pathname, Object.assign({ signal: ctl.signal, cache: 'no-store' }, opts || {}));
+      const j = await res.json().catch(() => null);
+      if (!j) throw new Error('本机服务返回异常（HTTP ' + res.status + '）');
+      return j;
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new Error('本机服务请求超时');
+      if (e instanceof TypeError) throw new Error('连不上本机服务');
+      throw e;
+    } finally { clearTimeout(to); }
+  }
+  async function checkHub() {
+    try {
+      const j = await hubFetch('/api/ping', {}, 2500);
+      state.hubUp = !!(j && j.ok);
+    } catch (e) { state.hubUp = false; }
+    return state.hubUp;
+  }
+  let yhStarting = false;
+  async function startYihuaBridge(opts) {
+    if (yhStarting) return;
+    yhStarting = true;
+    const auto = !!(opts && opts.auto);
+    const btn = $('#yhStart');
+    const oldTxt = btn ? btn.textContent : '';
+    if (!state.hubUp) await checkHub();
+    if (!state.hubUp) {
+      yhStarting = false; refreshYhUi();
+      if (!auto) toast('本机服务没在运行：双击工作台同目录的 start-hub.cmd（只需一次，以后开机自动运行）');
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '正在启动亦画桥接…'; }
+    try {
+      toast((auto ? '正在自动启动亦画桥接' : '正在启动亦画桥接') + '（会弹出独立 Edge 登录窗口）…');
+      const j = await hubFetch('/api/yihua/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }, 50000);
+      if (!j || !j.ok) throw new Error((j && j.error) || '启动失败');
+      await sleep(500);
+      const ok = await checkYihua(true);
+      if (ok) loadYhModels(false);
+      if (state.yhOnline) toast('亦画已连接');
+      else if (state.yhBridgeUp) toast('桥接已启动：请在弹出的 Edge 窗口里用钉钉登录亦画，再点「重新检测」');
+      else toast('桥接还没就绪：稍等几秒点「重新检测」');
+    } catch (e) {
+      toast((auto ? '自动' : '') + '启动失败：' + ((e && e.message) || e));
+    } finally {
+      yhStarting = false;
+      if (btn) { btn.disabled = false; btn.textContent = oldTxt || '一键启动亦画桥接'; }
+      refreshYhUi();
+    }
+  }
+  async function autoConnectYihua() {
+    try {
+      await checkHub();
+      refreshYhUi();
+      if (state.yhBridgeUp || !state.hubUp) return;
+      await startYihuaBridge({ auto: true });
+    } catch (e) { refreshYhUi(); }
+  }
+
   async function checkYihua(force) {
     try {
       const j = await yhFetch('/health' + (force ? '?force=1' : ''), {}, 15000);
@@ -2570,7 +2650,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       pill.classList.remove('on', 'off');
       if (state.yhOnline) { pill.classList.add('on'); label.textContent = '亦画 已连接'; pill.title = '亦画已连接' + (state.yhUser && state.yhUser.name ? ' · ' + state.yhUser.name : ''); }
       else if (state.yhBridgeUp) { pill.classList.add('off'); label.textContent = '亦画 待登录'; pill.title = '桥接已启动，请在独立浏览器窗口里登录亦画'; }
-      else { pill.classList.add('off'); label.textContent = '亦画 未启动'; pill.title = '点击查看如何连接亦画'; }
+      else { pill.classList.add('off'); label.textContent = '亦画 未启动'; pill.title = state.hubUp ? '本机服务已连接：点这里直接启动并连接亦画' : '点击查看如何连接亦画'; }
+    }
+    const hs = $('#hubState');
+    if (hs) {
+      if (state.hubUp) { hs.textContent = '本机服务：已连接（127.0.0.1:8770）· 本页可以直接启动 / 连接亦画，不用再找 .cmd 文件'; hs.className = 'ai-result ok'; }
+      else { hs.textContent = '本机服务：未启动 · 双击工作台同目录的 start-hub.cmd（只需一次，以后开机自动运行），之后本页就能一键连接亦画'; hs.className = 'ai-result bad'; }
     }
     const r = $('#yhResult');
     if (r) {
@@ -2581,8 +2666,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       } else if (state.yhBridgeUp) {
         r.textContent = '桥接已启动，但亦画还没登录：请在弹出的独立 Edge 窗口里用钉钉扫码登录，然后点「重新检测」。';
         r.className = 'ai-result bad';
+      } else if (state.hubUp) {
+        r.textContent = '本机服务已连接：点下面「一键启动亦画桥接」即可，会自动弹出独立的 Edge 登录窗口。';
+        r.className = 'ai-result bad';
       } else {
-        r.textContent = '本机桥接还没启动：请双击工作台同目录的 start-yihua-bridge.cmd（黑窗保持开着），再点「重新检测」。';
+        r.textContent = '亦画桥接还没启动：先双击工作台同目录的 start-hub.cmd 启动本机服务（只需一次，以后开机自动运行），再回来点「一键启动亦画桥接」。';
         r.className = 'ai-result bad';
       }
     }
@@ -2590,6 +2678,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function openYhModal() {
     const m = $('#yhModal'); if (!m) return;
     m.classList.add('on'); refreshYhUi();
+    checkHub().then(() => refreshYhUi());
     checkYihua(true).then(ok => { if (ok) loadYhModels(false); });
     if (state.yhOnline) loadYhModels(false);
   }
@@ -2622,7 +2711,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       if (j && j.ok) toast('已打开亦画登录窗口，请在那个窗口里用钉钉登录');
       else toast('打开失败：' + ((j && j.error) || '未知'));
     } catch (e) {
-      toast('桥接未启动：请先双击 start-yihua-bridge.cmd');
+      toast('桥接未启动：点「一键启动亦画桥接」');
       checkYihua(true);
     }
   }
@@ -4252,18 +4341,26 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
      弹窗 / 大图预览
      ========================================================= */
   // 提示词生成固定走 Gemini：弹窗只保留 Key / 模型 / Base，不再提供本机 AI 或其他兼容接口
+  function fillAiModelSelect(cur) {
+    const sel = $('#aiModel'); if (!sel) return;
+    const want = cur || state.ai.model || GEMINI_AI.model;
+    const has = GEMINI_MODELS.some(m => m.id === want);
+    sel.innerHTML = GEMINI_MODELS.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('')
+      + (has ? '' : `<option value="${esc(want)}">${esc(want)}（当前）</option>`);
+    sel.value = want;
+  }
   function renderAiSeg() {
-    const baseEl = $('#aiBase'), keyEl = $('#aiKey'), modelEl = $('#aiModel'), tip = $('#aiTip');
+    const baseEl = $('#aiBase'), keyEl = $('#aiKey'), tip = $('#aiTip');
     if (baseEl) baseEl.placeholder = GEMINI_AI.base;
     if (keyEl) keyEl.placeholder = '粘贴 Gemini API Key（AIza 开头）';
-    if (modelEl) modelEl.placeholder = GEMINI_AI.model;
-    if (tip) tip.innerHTML = '提示词生成已固定使用 Gemini 官方接口（浏览器直连），Key 只存在这台电脑的浏览器里。到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 创建 API Key；模型推荐 <code>gemini-3.5-flash-lite</code>（快、支持看图）。模型不可用时会自动切换到可用模型。';
+    if ($('#aiModel')) fillAiModelSelect();
+    if (tip) tip.innerHTML = '提示词生成已固定使用 Gemini 官方接口（浏览器直连），Key 只存在这台电脑的浏览器里。到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 创建 API Key；默认已换成目前最新的 <code>gemini-4-neon</code>（Gemini 4 系列：快、支持看图；要最强推理可选 <code>gemini-4-carbon</code>）。模型繁忙 / 不可用时会按 <code>4-neon → 4-carbon → helium → 3.8-flash → 3.5-flash-lite</code> 自动切换。';
   }
   function openAiModal() {
     const baseEl = $('#aiBase');
     if (baseEl) baseEl.value = state.ai.base || GEMINI_AI.base;
     $('#aiKey').value = state.ai.key || '';
-    $('#aiModel').value = state.ai.model || GEMINI_AI.model;
+    fillAiModelSelect(state.ai.model || GEMINI_AI.model);
     const r = $('#aiResult');
     if (r) {
       r.textContent = state.aiStatus || '';
@@ -5132,6 +5229,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const yhPillEl = $('#yhPill');
     if (yhPillEl) { yhPillEl.style.cursor = 'pointer'; yhPillEl.addEventListener('click', openYhModal); }
     const yhCloseEl = $('#yhClose'); if (yhCloseEl) yhCloseEl.addEventListener('click', closeYhModal);
+    const yhStartEl = $('#yhStart'); if (yhStartEl) yhStartEl.addEventListener('click', () => startYihuaBridge());
     const yhOpenEl = $('#yhOpen'); if (yhOpenEl) yhOpenEl.addEventListener('click', openYhWindow);
     const yhReEl = $('#yhRecheck'); if (yhReEl) yhReEl.addEventListener('click', () => { checkYihua(true).then(ok => toast(ok ? '亦画已连接' : '还没连上，按弹窗里的 3 步检查')); });
     const yhModalEl = $('#yhModal'); if (yhModalEl) yhModalEl.addEventListener('click', e => { if (e.target.id === 'yhModal') closeYhModal(); });
@@ -5357,7 +5455,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     refreshAiUi();
     refreshYhUi();
     checkAiConnection();
-    checkYihua();
+    checkYihua().then(() => autoConnectYihua());
     refreshLib(true);
     refreshProdLib().catch(() => { });
     refreshTexLib().catch(() => { });
