@@ -614,6 +614,67 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .fis-row h5{margin-bottom:2px}
 .fis-row .yh-box{margin-top:8px}
 
+/* ===== 02 页头两个椭圆形：产拍素材 / 人像素材（两个页面分离） ===== */
+.mode-ovals{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--fill);flex:none;margin-left:4px}
+.mode-ovals button{border:0;background:transparent;border-radius:999px;padding:6px 18px;font-size:12px;font-weight:600;line-height:1.2;color:var(--muted);cursor:pointer;font-family:inherit;white-space:nowrap;transition:.15s}
+.mode-ovals button:hover{color:var(--ink)}
+.mode-ovals button.on{background:var(--ink);color:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+#btnPersonAdv{display:none;font-size:11px;white-space:nowrap}
+#viewWork.m-person #btnPersonAdv{display:inline-flex}
+#viewWork.m-person.adv #btnPersonAdv{color:var(--blue)}
+/* 产拍素材页：隐藏人像素材区（模板 / 人物 / 场景裂变） */
+#viewWork.m-prod #personKit{display:none!important}
+/* 人像素材页：只显示人像素材（模板 / 人物 / 场景裂变 / 出图出视频），铺满整页 */
+#viewWork.m-person:not(.adv) .pillnav{display:none}
+#viewWork.m-person:not(.adv) .workspace{display:block;overflow-y:auto;padding-bottom:10px}
+#viewWork.m-person:not(.adv) #s1,
+#viewWork.m-person:not(.adv) #s3,
+#viewWork.m-person:not(.adv) #s4,
+#viewWork.m-person:not(.adv) #s2>.sec-head,
+#viewWork.m-person:not(.adv) #s2>.cols2{display:none!important}
+#viewWork.m-person:not(.adv) #s2{display:block;overflow:visible;min-height:0;background:transparent;border:0;box-shadow:none;border-radius:0}
+#viewWork.m-person:not(.adv) #personKit{max-width:1180px;margin:0 auto;padding:2px 2px 18px;gap:10px}
+#viewWork.m-person:not(.adv) #s2>.cols2{display:none}
+.pg-lead{padding:16px 20px;border:1px solid var(--line2);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.pg-lead h2{margin:2px 0 4px;font-size:clamp(19px,1.7vw,24px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.pg-lead .hint{margin:0;line-height:1.7}
+#viewWork.m-person.adv .pg-lead{display:none}
+@media (max-width:1180px){ #viewWork.m-person:not(.adv) #personKit{padding:2px 10px 18px} }
+
+/* ===== 产拍素材 · 从视频里直接摘（台词 + 产品） ===== */
+.ex-box{margin-top:10px;padding:12px 14px 13px;border-radius:16px;flex:none}
+.ex-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ex-title{flex:1;min-width:260px;display:flex;flex-direction:column;gap:2px}
+.ex-title b{font-size:13px;font-weight:600;color:var(--ink)}
+.ex-title .hint{line-height:1.65}
+.ex-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ex-acts .pill-btn{padding:6px 14px;font-size:12px;flex:none;white-space:nowrap}
+.ex-acts .status{font-size:11px;color:var(--muted);max-width:520px;line-height:1.5}
+.ex-body{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.ex-body:empty{display:none}
+.ex-empty{margin-top:8px;line-height:1.7}
+.ex-sec{border-top:1px solid var(--line2);padding-top:9px}
+.ex-sec-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ex-sec-h b{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.ex-sec-h .hint{line-height:1.55}
+.ex-lines{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow:auto;padding-right:2px}
+.ex-line{display:flex;align-items:center;gap:8px}
+.ex-line .t{flex:none;width:78px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-line .inp{flex:1;padding:5px 9px;font-size:12px;line-height:1.55;background:var(--fill);border-radius:8px}
+.ex-line .ex-to{flex:none;font-size:10px;color:var(--faint);white-space:nowrap;min-width:76px;text-align:right}
+.ex-prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:10px}
+.ex-prod{border:1px solid var(--line2);border-radius:12px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.ex-pics{display:flex;gap:2px;background:var(--fill);min-height:110px;align-items:center;justify-content:center;overflow:hidden}
+.ex-pics img{height:112px;width:auto;max-width:52%;object-fit:contain;background:#fff;cursor:zoom-in;flex:0 1 auto}
+.ex-pics img:only-child{max-width:100%;height:132px}
+.ex-pmeta{padding:7px 10px 4px;display:flex;flex-direction:column;gap:1px;flex:1}
+.ex-pmeta b{font-size:12px;font-weight:600;color:var(--ink);line-height:1.45}
+.ex-pmeta span{font-size:10.5px;color:var(--muted);line-height:1.6}
+.ex-pacts{display:flex;gap:6px;padding:6px 10px 10px;flex-wrap:wrap}
+.ex-pacts .pill-btn{padding:5px 11px;font-size:11px;flex:none}
+.planline.lineline{white-space:normal;color:var(--blue)}
+@media (max-width:760px){ .ex-line .ex-to{display:none} .ex-line .t{width:66px} }
+
 </style>
 </head>
 <body>
@@ -674,21 +735,25 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <div class="app" id="top">
         <header class="top">
           <span class="mini-brand">操作台</span>
+          <div class="mode-ovals" id="s2Mode" role="tablist" aria-label="素材类型">
+            <button type="button" class="on" data-mode="product" title="产拍素材：上传产拍视频 → 拆产品关键帧 → 替换产品 → 提示词 → 出图出视频">产拍素材</button>
+            <button type="button" data-mode="person" title="人像素材：提示词模板 + 人物照片 + 场景裂变 → 直接出图出视频">人像素材</button>
+          </div>
           <nav class="pillnav" id="stepNav" aria-label="步骤">
             <a href="#s1" class="on"><i>01</i>素材</a>
             <a href="#s2" id="navS2"><i>02</i>产品</a>
             <a href="#s3"><i>03</i>提示词</a>
             <a href="#s4"><i>04</i>导出</a>
           </nav>
-          <div class="top-right"><span class="hint" id="topProjName" style="font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px"></span></div>
+          <div class="top-right"><button class="tlink" id="btnPersonAdv" title="展开 / 收起：用上传视频拆镜、替换人像的旧流程">拆镜换人（旧流程）</button><span class="hint" id="topProjName" style="font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px"></span></div>
         </header>
 
         <section class="hero">
           <div class="hero-left">
-            <p class="eyebrow">产品 / 人像 · 关键帧 · 提示词</p>
-            <h1>把素材，拆成关键帧与提示词。</h1>
+            <p class="eyebrow" id="heroEyebrow">产品 / 人像 · 关键帧 · 提示词</p>
+            <h1 id="heroTitle">把产拍视频，拆成关键帧与提示词。</h1>
           </div>
-          <p class="lead">上传产拍或人像素材，自动拆出产品和人像关键帧；在 02 选「替换产品」或「替换人像」，自动写好图片提示词与视频提示词。</p>
+          <p class="lead" id="heroLead">产拍素材：上传产拍视频 → 自动拆出关键帧，并直接读出台词、摘出产品 → 在 02 上传替换产品 → 自动写好图片提示词与视频提示词，直接出图 / 出视频。</p>
           <div class="proj-line">
             <label for="projName">项目</label>
             <input id="projName" type="text" placeholder="给这次拆解起个名字" autocomplete="off">
@@ -745,6 +810,22 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
                 </div>
               </div>
             </div>
+
+            <!-- 从上传视频里直接摘：台词（口播 + 字幕） / 产品（定位并裁出） -->
+            <div class="ex-box glass" id="extractBox">
+              <div class="ex-head">
+                <div class="ex-title">
+                  <b>从视频里直接摘</b>
+                  <span class="hint">读台词：听音轨 + 看画面字幕，台词自动写进各镜头的视频提示词（末尾「口播台词」）；摘产品：从画面里定位并裁出产品图 → 可存入 04 产品库，或直接设为 02 替换产品参考图。</span>
+                </div>
+                <div class="ex-acts">
+                  <button type="button" class="pill-btn ink" id="btnReadLines" title="用 Gemini 听音轨转写口播 + 看关键帧字幕，按时间输出台词并自动分配到各镜头">① 读台词</button>
+                  <button type="button" class="pill-btn ink" id="btnExtractProd" title="用 Gemini 在画面里找出产品并给出边框，直接从原始关键帧裁出产品图">② 摘产品</button>
+                  <span class="status" id="exStatus"></span>
+                </div>
+              </div>
+              <div class="ex-body" id="exBody"></div>
+            </div>
           </section>
 
           <!-- STEP 2 -->
@@ -752,10 +833,6 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <div class="sec-head">
               <div class="sec-no">02</div>
               <div class="sec-txt"><h2 id="s2Title">上传替换产品</h2></div>
-              <div class="seg s2-mode" id="s2Mode" role="tablist" aria-label="替换类型">
-                <button type="button" class="on" data-mode="product" title="拆产拍：把画面里的原产品替换成你的新品">替换产品</button>
-                <button type="button" data-mode="person" title="换角色：把画面里出镜的人替换成你的人像参考图（原片产品与场景保持原样）">替换人像</button>
-              </div>
             </div>
             <div class="cols2">
               <div class="glass pad">
@@ -799,6 +876,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
             <!-- 人像线：推荐提示词素材 / 人物素材（照片）/ 批量裂变（人像线 + 产品线） -->
             <div class="person-kit" id="personKit">
+              <div class="pg-lead" data-pm-only>
+                <div>
+                  <p class="eyebrow">人像素材</p>
+                  <h2>选模板 + 配人物 + 给场景，裂变出人像素材。</h2>
+                  <p class="hint">模板只固定皮肤质感（抹前 / 抹后），人物、场景、产品都不固定：选一条模板，选 1 个人物参考照片（固定），从产品库选产品，填一个场景 → 裂变出多条同场景变体 → 直接出图 / 出视频。</p>
+                </div>
+              </div>
               <div class="pk-sec" data-pm-only>
                 <div class="pk-head">
                   <b>提示词模板</b>
@@ -1432,6 +1516,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             if (inline) parts.push({ inline_data: inline });
             else if (u) parts.push({ file_data: { mime_type: 'image/jpeg', file_uri: String(u) } });
           }
+          else if (p.type === 'audio_url') {
+            // 音轨（16k 单声道 WAV data URL）→ Gemini inline_data，用于口播台词转写
+            const u = p.audio_url && (p.audio_url.url || p.audio_url);
+            const inline = u ? dataUrlToInline(u) : null;
+            if (inline) parts.push({ inline_data: inline });
+          }
         }
       }
       if (msg.role === 'system') { for (const p of parts) if (p.text) sys.push(p.text); continue; }
@@ -1499,6 +1589,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     replaceMode: 'product',  // 02 替换类型：'product' = 替换产品（产拍）；'person' = 替换人像（换角色）
     texture: null,      // 当前选用的质感参考 { id, name, prompt, duration, frames:[{t, blob}] }
     pmtId: '',          // 当前推荐提示词素材（15 秒涂抹主模板，人像线）
+    script: [],         // 从上传视频里读出的台词 [{ id, vid, t0, t1, text }]（按时间自动分配到各镜头 s.line）
+    extracted: [],      // 从上传视频画面里摘出的产品 [{ id, name, desc, picks:[{ id, sId, angle, box, blob, url }], saved, used }]
+    exBusy: false,      // 正在读台词 / 摘产品
     // 当前打开的本地存档（IndexedDB）
     currentProjectId: '', archName: '', archDefaultName: '', archCreatedAt: 0, archUpdatedAt: 0
   };
@@ -1845,6 +1938,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.shots = state.shots.filter(s => s.videoId !== id);
     try { URL.revokeObjectURL(v.objectUrl); } catch (e) { }
     state.videos = state.videos.filter(x => x.id !== id);
+    if (state.script && state.script.length) state.script = state.script.filter(l => l.vid !== id);
     renderAll();
   }
 
@@ -1992,7 +2086,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const img = (s.img && s.img.trim()) || (person
       ? `竖屏 9:16，${aCN}${note ? '。' + note : ''}。保留原片场景、道具与原片产品，生活化手机自拍视频画质，肤质与发丝细节清晰，自然光。`
       : `竖屏 9:16，${aCN}${note ? '。' + note : ''}。商业广告摄影质感，构图干净，浅景深，细节锐利，高光通透。`);
-    const vid = (s.vid && s.vid.trim()) || '镜头缓慢推近或轻移，产品高光缓慢滑动，氛围元素轻微流动。';
+    const vid0 = (s.vid && s.vid.trim()) || '镜头缓慢推近或轻移，产品高光缓慢滑动，氛围元素轻微流动。';
+    const vid = withDialogue(vid0, lineOf(s));
     return { img, vid };
   }
 
@@ -2002,7 +2097,17 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.replaceMode = person ? 'person' : 'product';
     const seg = $('#s2Mode');
     if (seg) seg.querySelectorAll('button[data-mode]').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'person') === person));
+    // 02 两个页面：产拍素材页（m-prod） / 人像素材页（m-person）；人像页默认干净只留模板 + 人物 + 场景裂变
+    const vw = $('#viewWork');
+    if (vw) { vw.classList.toggle('m-person', person); vw.classList.toggle('m-prod', !person); }
+    const advBtn = $('#btnPersonAdv');
+    if (advBtn) advBtn.textContent = (vw && vw.classList.contains('adv')) ? '收起旧流程' : '拆镜换人（旧流程）';
     const set = (sel, v) => { const el = $(sel); if (el) el.textContent = v; };
+    set('#heroEyebrow', person ? '人像素材 · 模板 · 场景裂变' : '产拍素材 · 关键帧 · 提示词');
+    set('#heroTitle', person ? '选模板、配人物，裂变出人像素材。' : '把产拍视频，拆成关键帧与提示词。');
+    set('#heroLead', person
+      ? '人像素材：选一条提示词模板（只固定皮肤质感），选 1 个人物参考照片（固定）、产品与场景，自动裂变出多条同场景变体，直接出图 / 出视频。'
+      : '产拍素材：上传产拍视频 → 自动拆出关键帧，并直接读出台词、摘出产品 → 在 02 上传替换产品 → 自动写好图片提示词与视频提示词，直接出图 / 出视频。');
     set('#s2Title', person ? '上传替换人像' : '上传替换产品');
     const s2 = $('#s2'); if (s2) s2.title = person
       ? '选「替换人像」：上传要替换进去的人物参考图，AI 会先写人像锚点，再和保留的关键帧一起生成提示词（原片产品、道具与场景保持原样）'
@@ -2053,9 +2158,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     applyReplaceMode(next);
     // 已有参考图且 Gemini 在线：按新模式自动重写锚点（手写锚点不会被覆盖）
     if (state.aiOnline && state.productImgs.length) { try { await ensureAnchorAuto(); } catch (e) { } }
-    const rw = next === 'person' ? '人像' : '产品';
-    if (state.shots.some(s => s.gen || (s.img && s.img.trim()))) toast(`已切到「替换${rw}」：第 02 步上传${rw}参考图；已生成的提示词点第 03 步「全部重新生成」会按替换${rw}重写。`);
-    else toast(`已切到「替换${rw}」：第 02 步上传${rw}参考图即可自动生成提示词。`);
+    const hasP = state.shots.some(s => s.gen || (s.img && s.img.trim()));
+    if (next === 'person') toast('已切到「人像素材」：选模板 + 配人物 + 给场景，裂变出人像素材；要按上传视频拆镜换人，点右上角「拆镜换人（旧流程）」。');
+    else if (hasP) toast('已切到「产拍素材」：已有提示词点第 03 步「全部重新生成」会按替换产品重写。');
+    else toast('已切到「产拍素材」：上传产拍视频 → 拆关键帧 → 读台词 / 摘产品 → 上传替换产品自动生成提示词。');
   }
   function effTitle(s) { return (s.title || '').trim() || defaultTitle(s); }
   function hasPrompt(s) { return !!(s.img && s.img.trim()) || s.gen; }
@@ -2077,6 +2183,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <button class="btn btn-sm ${s.gen ? 'btn-line' : 'btn-ink'}" data-act="gen" data-id="${s.id}" ${s.busy ? 'disabled' : ''}>${s.busy ? '生成中…' : (s.gen ? '重新生成' : 'AI 生成')}</button>
           </div>
           ${s.plan ? `<div class="planline" title="规划：${esc(s.plan)}"><b>规划</b> ${esc(s.plan)}</div>` : ''}
+          ${s.line ? `<div class="planline lineline" title="原片台词（自动写进视频提示词末尾「口播台词」；在 01 的「从视频里直接摘」里可改）"><b>口播</b> ${esc(s.line)}</div>` : ''}
           <div class="pbox">
             <div class="bh"><span>图片提示词</span><button class="cp" data-copy="img" data-id="${s.id}">复制</button></div>
             <textarea data-field="img" data-id="${s.id}" placeholder="${isPersonMode() ? '保留镜头 + 人像参考图后自动生成；它就是完整画面描述，也可以直接手写' : '保留镜头 + 上传产品后自动生成；它就是完整画面描述，也可以直接手写'}">${esc(s.img)}</textarea>
@@ -2093,7 +2200,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
 
   function renderAll() {
-    renderVideos(); renderShots(); renderProducts(); renderPrompts(); renderTexBar(); updateStats();
+    syncScriptToShots();
+    renderVideos(); renderShots(); renderProducts(); renderExtract(); renderPrompts(); renderTexBar(); updateStats();
   }
   function updateStats() {
     const keeps = state.shots.filter(s => s.state === 'keep');
@@ -2128,6 +2236,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   const SYS_GEN = '你是资深电商广告片拆解与 AI 生图 / 图生视频提示词专家。用户提供一张【场景关键帧】（图1）、同一镜头按时间顺序抽取的若干张【连续动作帧】（图2 起）和若干【新品参考图】，要把图1里出现的所有原产品全部替换为同款新品，并产出可直接投喂生图 / 图生视频模型的纯中文提示词。写视频提示词前必须先看连续动作帧，看清这几秒里原片真实发生的动作过程（例如嘴唇咬开 / 咬住产品、挤压、瓶身倾倒、爆汁、液体喷出 / 流下、水花冰雾、手部移动、镜头推拉等），不能只按一张静态图来写。动笔前先读图1做「产品清点与规划」：①逐一清点图1里可见的所有产品——被手或嘴接触的主产品，以及台面、冰箱、托盘、碗里、手边、背景、画面边缘、水中倒影里的每一支 / 每一盒 / 每一袋，记下各自位置、数量、朝向、遮挡关系、是否虚化；②量出主产品占画面高度与宽度的比例、中心位置和倾斜角度，新品必须按同样的占位与视觉大小来画，不得放大或缩小一号，不得比手、嘴、手指或周围道具更大；③锁定图1的场景、光线、色温和所有道具（环境、容器、冰块、水花、水雾、液柱、入画部位与动作），不得换成别的场景，不得遗漏关键道具，不得新增原片没有的大件。图1里所有原产品（包括背景、边缘和虚化的）都必须替换为同一款新品，数量一处不少；原片是袋装 / 盒装 / 按压泵瓶而新品是瓶装时，用相同数量的新品瓶替代并保留原来的摆法与堆叠关系。动作与入画部位照图1并对照连续动作帧：是手就写手，是嘴 / 唇咬着瓶口就写嘴 / 唇咬住瓶口，禁止把嘴改写成手或套用模板动作；连续动作帧里看得到的动作都要写进视频提示词，按时间顺序写“起始动作 → 变化过程 → 结果与质感”，例如嘴唇咬开 / 咬破产品 → 瓶身受挤压或倾斜、内容物被挤出 → 爆汁 / 液体喷出、溅开、顺着瓶身流下，伴随手部动作与镜头推近 / 跟随 / 轻移。输出 JSON：{"plan":"产品清点与规划","title":"标题","img":"图片提示词","vid":"视频提示词"}。plan 用 60~140 字中文列清：可见产品总数、每处位置与数量、主产品占画面比例、新品占位方式、必须保留的场景道具清单、从连续动作帧看出的动作过程（起始 → 变化 → 结果）；img 为 300~450 字、一段到底、以“竖屏 9:16，”开头的中文生图提示词（写图1这一帧，可带出动作态势）；vid 为 90~180 字中文视频提示词，必须按时间顺序写出这几秒的动作过程（起始 → 变化 → 结果与质感，如咬开 → 倾斜挤压 → 爆汁 / 液体喷出流下 → 水花），并写镜头运动与节奏，不能只描述静态画面；全部中文，不要 Markdown 代码块，不要解释，不要输出英文。写完后自检：背景与边缘产品是否全部换成同款新品、数量是否一致、新品大小是否与原产品占位相当、场景道具是否齐全、视频提示词是否写出了连续动作帧里的真实动作过程（而非只写静态画面）、是否混入了字幕水印或臆造细节，不满足就重写后再输出。';
   const SYS_CLS = '你是画面审核助手。判断用户给的这张广告关键帧里是否出现人物：完整人脸（有眼睛/鼻子/整张脸）、头部、肩部、躯干、全身或镜中人物倒影都算人物；只有手部/手腕，或仅嘴唇/嘴部咬住产品瓶口的局部特写（看不到眼睛和整张脸）不算人物。只输出 JSON：{"isPortrait":true,"reason":"不超过12个字"}';
+  // 从上传视频里直接摘：台词（音轨转写 + 画面字幕核对）
+  const SYS_LINES = '你是口播短视频的台词提取助手。用户会给你一段视频的音轨（可能没有）和按时间抽取的若干关键帧（图1 起，文中标注了每帧秒数）。请按以下要求提取台词：①如果提供了音轨，请按原话逐句转写里面的口播台词——用简体中文，保留原话、语气词与口头禅，不翻译、不总结、不改写、不润色、不编造；②同时看关键帧画面上出现的字幕、花字、贴纸文字（它们通常与口播一致），用来补全、校正听不清或听不到的字；③把结果按时间先后合并成台词列表，每句给 t0（开始秒）和 t1（结束秒），秒数尽量贴合原片；④同一句话不要重复输出；⑤如果既没有口播也没有字幕（例如画面里只有瓶身包装文字、纯音乐或空镜），lines 返回空数组。只输出 JSON：{"lines":[{"t0":0.5,"t1":3.2,"text":"……"}],"note":"不超过20字的说明，如：有口播 / 仅有字幕 / 无台词"}，不要代码块，不要解释，不要输出 JSON 以外的内容。';
+  // 从上传视频里直接摘：产品（定位 + 边框，前端按框从原始关键帧裁出）
+  const SYS_EXTRACT_PROD = '你是电商选品与画面分析助手。用户给你同一段视频按时间抽取的若干张画面（图1 起，文中标注了秒数）。请找出画面中出现过的每一款产品（实物商品：瓶、盒、袋、罐、管、喷瓶、泵瓶等；同一款产品的不同角度算同一款），并给出能把它单独摘出来的帧与边框。要求：①name：8~16 字中文品名描述（品类 + 外观特征，如“蓝色方形泵头紧致乳瓶”“白底绿字软管洁面乳”），不要编造品牌名，不要写“产品1”；②desc：40~80 字中文，写外形、瓶型 / 盒型、颜色、材质与透明度、瓶盖 / 泵头、能看清的瓶身文字，以及它被手拿 / 被嘴接触等状态；③picks：1~3 个最适合摘出这款产品的帧，每项给 frame（图几，从 1 开始）、angle（正面 / 45°侧角 / 左侧面 / 右侧面 / 背面 / 瓶盖 / 顶部 / 手持参考 等）、box（边框 [ymin, xmin, ymax, xmax]，用 0~1000 的归一化坐标）；④box 要刚好框住产品本体（含瓶盖与瓶身，尽量不含手、桌面和多余背景）；同一帧里有多个产品时可分别给不同 box；⑤只输出画面里确实能看清的产品，不要臆造；看不清细节时宁可不写。只输出 JSON：{"products":[{"name":"...","desc":"...","picks":[{"frame":1,"angle":"正面","box":[120,340,880,620]}]}]}，画面里没有产品时 products 返回空数组，不要代码块，不要解释。';
+  // 台词 / 摘产品成功的回调标记（占位注释，方便检索）
 
   const SYS_ANCHOR = '你是电商视觉与包装分析专家。用户会给出 1~4 张新品参考图（图里可能有手、桌面、背景杂物）。请只针对“产品本身”，写一段可直接放进 AI 生图提示词的中文“产品锚点”：外形与瓶/盒型、材质与透明度、颜色与渐变、盖子形状与纹理、瓶身（盒身）印刷文字（能看清的逐字抄写，看不清的字用□代替，不要改写产品名、不要编造）、底部/角落小字、质地或内容物。100~170 字，全部中文。只输出 JSON：{"anchorCN":"..."}，不要代码块和解释。';
   const SYS_PERSON_ANCHOR = '你是人物形象与造型分析专家。用户会给出 1~4 张同一个人物 / 角色的参考照片（正脸、侧脸、半身、全身等；图里可能有背景杂物）。请只针对“人物本身”，写一段可直接放进 AI 生图 / 生视频提示词的中文“人像锚点”：性别与年龄感、脸型与五官特征（脸型轮廓、眉眼、鼻型、唇形、肤色）、发型与发色（长度、分缝、卷直、刘海、发际线）、妆容浓淡与风格、体型与肩颈，以及参考图里清楚可见的服装与配饰（款式、颜色、材质、领口、耳饰、项链、发饰等）。特征要具体、可复现，保证不同镜头里都能画出同一个人；不要写人物身份、明星姓名或任何真实姓名，看不清的细节不要编造。100~170 字，全部中文。只输出 JSON：{"anchorCN":"..."}，不要代码块和解释。';
@@ -2379,6 +2492,337 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     finally { try { video.removeAttribute('src'); video.load(); } catch (e) { } }
   }
 
+  /* =========================================================
+     从上传视频里直接摘：台词（读视频里的口播 / 字幕）+ 产品（摘出画面里的产品）
+     台词：音轨 → 16k WAV 交给 Gemini 转写，同时用关键帧核对画面字幕 → 按时间写入各镜头 s.line
+     产品：Gemini 在关键帧里定位产品边框 → 前端从原始关键帧按框裁出产品图 → 存入 04 产品库 / 设为替换产品
+     ========================================================= */
+  function lineOf(s) { return (s && s.line ? String(s.line).trim() : ''); }
+  // 把台词接到视频提示词末尾：已有原文则不重复；没有视频提示词时只写口播台词
+  function withDialogue(vid, line) {
+    const v = String(vid || '').trim(), l = String(line || '').trim();
+    if (!l) return v;
+    if (v.indexOf(l) >= 0) return v;
+    return (v ? v.replace(/[\s；;。，,]+$/, '') + '。\n' : '') + '口播台词：“' + l + '”';
+  }
+  // 按时间把 state.script 分配到各镜头：台词区间与镜头区间有重叠就归到该镜头
+  function syncScriptToShots() {
+    const lines = (state.script || []).filter(l => l && String(l.text || '').trim());
+    for (const s of state.shots) {
+      if (!lines.length) { s.line = ''; continue; }
+      const hit = lines.filter(l => (!l.vid || l.vid === s.videoId) && l.t1 > s.start + 0.03 && l.t0 < s.end - 0.03);
+      s.line = hit.map(l => String(l.text).trim()).join(' ');
+    }
+  }
+  function exStatus(text) { const el = $('#exStatus'); if (el) el.textContent = text || ''; }
+  function setExBusy(b) {
+    state.exBusy = !!b;
+    const b1 = $('#btnReadLines'), b2 = $('#btnExtractProd');
+    if (b1) b1.disabled = !!b;
+    if (b2) b2.disabled = !!b;
+  }
+  function pickEven(arr, n) {
+    const a = arr || [];
+    if (a.length <= n) return a.slice();
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(a[Math.round(i * (a.length - 1) / Math.max(1, n - 1))]);
+    return out;
+  }
+  // 视频文件 → 16k 单声道 16bit WAV（data URL），只取前 maxSec 秒；没音轨 / 静音 / 解码失败返回 ''
+  async function fileAudioWavDataUrl(file, maxSec) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AC || !OAC || !file) return '';
+      const ab = await file.arrayBuffer();
+      const ac = new AC();
+      let audio = null;
+      try { audio = await ac.decodeAudioData(ab.slice(0)); } catch (e) { audio = null; }
+      try { ac.close(); } catch (e) { }
+      if (!audio || !audio.duration) return '';
+      const sr = 16000, cap = Math.max(0.5, Math.min(audio.duration, maxSec || 120));
+      const len = Math.max(1, Math.ceil(cap * sr));
+      const off = new OAC(1, len, sr);
+      const src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start(0);
+      const rendered = await off.startRendering();
+      const ch = rendered.getChannelData(0);
+      const n = Math.min(ch.length, len);
+      let peak = 0;
+      for (let i = 0; i < n; i += 5) { const a = Math.abs(ch[i]); if (a > peak) peak = a; }
+      if (peak < 0.002) return ''; // 静音音轨不送
+      const buf = new ArrayBuffer(44 + n * 2);
+      const dv = new DataView(buf);
+      const ws = (o, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+      ws(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+      dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+      ws(36, 'data'); dv.setUint32(40, n * 2, true);
+      for (let i = 0; i < n; i++) { const v = Math.max(-1, Math.min(1, ch[i])); dv.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7FFF, true); }
+      const u8 = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+      return 'data:audio/wav;base64,' + btoa(bin);
+    } catch (e) { return ''; }
+  }
+  async function readLinesClick() {
+    if (state.busy || state.exBusy) { toast('正在处理中，请稍候'); return; }
+    if (!state.ai.key) { openAiModal(); toast('先配置 Gemini API Key'); return; }
+    const vids = state.videos.filter(v => v.file && v.status === 'done' && state.shots.some(s => s.videoId === v.id));
+    if (!vids.length) { toast('先上传视频并拆出关键帧'); return; }
+    setExBusy(true);
+    let total = 0, audioN = 0;
+    try {
+      const all = [];
+      for (const v of vids) {
+        exStatus(`正在读取台词：${v.name}（听音轨 + 看画面字幕）…`);
+        const shots = state.shots.filter(s => s.videoId === v.id);
+        const pick = pickEven(shots, 10);
+        const head = `下面是视频「${v.name}」（时长 ${fmtDur(v.duration)}，${v.w}×${v.h}）的音轨与 ${pick.length} 张按时间抽取的关键帧：图1~图${pick.length} 分别取 ${pick.map(s => fmtSec(s.mid) + 's').join('、')}。请按时间顺序提取台词。`;
+        const wav = await fileAudioWavDataUrl(v.file, 120);
+        if (wav) audioN++;
+        const content = [{ type: 'text', text: head }];
+        if (wav) content.push({ type: 'audio_url', audio_url: { url: wav } });
+        for (const s of pick) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(s.blob, 640, 0.8) } });
+        let obj = null;
+        try {
+          const text = await chatCompletion([{ role: 'system', content: SYS_LINES }, { role: 'user', content }]);
+          obj = parseJsonLoose(text);
+        } catch (e) {
+          // 带音频调用失败（例如该模型不支持音频输入）：去掉音频，只用关键帧画面字幕再试一次
+          if (!wav) throw e;
+          const c2 = [{ type: 'text', text: head + '（本条没有音轨，请只根据关键帧画面上的字幕 / 花字提取台词，并在 note 里说明）' }].concat(content.slice(2));
+          const text2 = await chatCompletion([{ role: 'system', content: SYS_LINES }, { role: 'user', content: c2 }]);
+          obj = parseJsonLoose(text2);
+        }
+        const raw = (obj && Array.isArray(obj.lines)) ? obj.lines : [];
+        let prev = 0;
+        for (const L of raw) {
+          const txt = String((L && (L.text || L.line || L.t)) || '').replace(/\s+/g, ' ').trim();
+          if (!txt) continue;
+          let t0 = Number(L.t0 != null ? L.t0 : L.start), t1 = Number(L.t1 != null ? L.t1 : L.end);
+          if (!isFinite(t0) || t0 < 0) t0 = prev;
+          if (!isFinite(t1) || t1 <= t0) t1 = t0 + Math.max(1.2, Math.min(4, txt.length * 0.22));
+          t0 = Math.min(Math.max(0, t0), v.duration || t0);
+          t1 = Math.min(Math.max(t0 + 0.2, t1), v.duration || Math.max(t0 + 0.2, t1));
+          all.push({ id: uid(), vid: v.id, t0: Math.round(t0 * 100) / 100, t1: Math.round(t1 * 100) / 100, text: txt });
+          prev = t1; total++;
+        }
+      }
+      all.sort((a, b) => a.t0 - b.t0);
+      state.script = all;
+      syncScriptToShots();
+      renderAll();
+      if (!total) { exStatus('没有读到台词：这条视频里可能没有人声，也没有字幕文字'); toast('没有读到台词'); }
+      else {
+        const nShot = state.shots.filter(s => s.line).length;
+        exStatus(`已读出 ${total} 句台词（${audioN ? '音轨转写 + 画面字幕核对' : '画面字幕识别'}），已自动写进 ${nShot} 个镜头的视频提示词`);
+        toast(`已读出 ${total} 句台词，已写进 ${nShot} 个镜头`);
+      }
+    } catch (e) {
+      const msg = (e && e.message) || String(e);
+      exStatus('读台词失败：' + msg); toast('读台词失败：' + msg);
+    } finally { setExBusy(false); scheduleArchive(); }
+  }
+  // 边框归一化：支持 [ymin,xmin,ymax,xmax] / {ymin,xmin,ymax,xmax} / {x,y,w,h}，坐标可为 0~1、0~100 或 0~1000 → 统一成 0~1000
+  function normBox(b) {
+    let y0, x0, y1, x1;
+    if (Array.isArray(b) && b.length >= 4) { y0 = +b[0]; x0 = +b[1]; y1 = +b[2]; x1 = +b[3]; }
+    else if (b && typeof b === 'object') {
+      if (b.ymin != null) { y0 = +b.ymin; x0 = +b.xmin; y1 = +b.ymax; x1 = +b.xmax; }
+      else { y0 = +b.y; x0 = +b.x; y1 = +b.y + +b.h; x1 = +b.x + +b.w; }
+    }
+    if (![y0, x0, y1, x1].every(v => isFinite(v))) return null;
+    const arr = [y0, x0, y1, x1];
+    const mx = Math.max.apply(null, arr.map(Math.abs));
+    const k = mx <= 1.5 ? 1000 : (mx <= 100 ? 10 : 1);
+    y0 = arr[0] * k; x0 = arr[1] * k; y1 = arr[2] * k; x1 = arr[3] * k;
+    if (y1 < y0) { const t = y0; y0 = y1; y1 = t; }
+    if (x1 < x0) { const t = x0; x0 = x1; x1 = t; }
+    y0 = Math.max(0, Math.min(1000, y0)); x0 = Math.max(0, Math.min(1000, x0));
+    y1 = Math.max(0, Math.min(1000, y1)); x1 = Math.max(0, Math.min(1000, x1));
+    if (x1 - x0 < 25 || y1 - y0 < 25) return null;
+    return [y0, x0, y1, x1];
+  }
+  function blobToImg(blob) {
+    return new Promise((res, rej) => {
+      const u = URL.createObjectURL(blob); const im = new Image();
+      im.onload = () => { URL.revokeObjectURL(u); res(im); };
+      im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('图片解码失败')); };
+      im.src = u;
+    });
+  }
+  function blobToBitmap(blob) {
+    if (window.createImageBitmap) return createImageBitmap(blob).catch(() => blobToImg(blob));
+    return blobToImg(blob);
+  }
+  // 从原始关键帧（全分辨率）按归一化边框裁出产品图
+  async function cropShotBox(s, box) {
+    try {
+      const img = await blobToBitmap(s.blob);
+      const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+      const pad = 0.03;
+      let x0 = box[1] / 1000, y0 = box[0] / 1000, x1 = box[3] / 1000, y1 = box[2] / 1000;
+      const px = (x1 - x0) * pad, py = (y1 - y0) * pad;
+      x0 = Math.max(0, x0 - px); y0 = Math.max(0, y0 - py); x1 = Math.min(1, x1 + px); y1 = Math.min(1, y1 + py);
+      const sx = Math.round(x0 * w), sy = Math.round(y0 * h);
+      const sw = Math.max(8, Math.min(w - sx, Math.round((x1 - x0) * w)));
+      const sh = Math.max(8, Math.min(h - sy, Math.round((y1 - y0) * h)));
+      const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+      c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+      if (img.close) { try { img.close(); } catch (e) { } }
+      return await canvasToBlob(c, 'image/jpeg', 0.94);
+    } catch (e) { return null; }
+  }
+  function exAngle(t, idx, used) {
+    const x = String(t || '');
+    let a = '';
+    if (/左/.test(x)) a = '左侧面';
+    else if (/右/.test(x)) a = '右侧面';
+    else if (/背/.test(x)) a = '背面';
+    else if (/45|侧/.test(x)) a = '45°侧角';
+    else if (/盖|顶|泵|喷/.test(x)) a = '瓶盖 / 顶部';
+    else if (/手持|手拿|握/.test(x)) a = '手持参考';
+    else if (/字|标签/.test(x)) a = '瓶身文字';
+    else if (/底/.test(x)) a = '瓶底';
+    else if (/正/.test(x)) a = '正面';
+    if (!a) a = ['正面', '45°侧角', '背面'][Math.min(idx, 2)] || '其他';
+    if (used.indexOf(a) >= 0) {
+      const seq = ['正面', '45°侧角', '背面', '左侧面', '右侧面', '瓶盖 / 顶部', '其他'];
+      a = seq.find(z => used.indexOf(z) < 0) || '其他';
+    }
+    return a;
+  }
+  function toRefLabel(a) {
+    const x = String(a || '');
+    if (PRODUCT_LABELS.indexOf(x) >= 0) return x;
+    if (/盖|顶/.test(x)) return '瓶盖';
+    if (/背/.test(x)) return '背面';
+    if (/手持|手/.test(x)) return '道具参考';
+    if (/字/.test(x)) return '瓶身文字';
+    if (/质/.test(x)) return '质地';
+    if (/侧|45/.test(x)) return '其他';
+    return '正面';
+  }
+  function releaseExtracted() {
+    try { (state.extracted || []).forEach(ex => (ex.picks || []).forEach(p => { try { URL.revokeObjectURL(p.url); } catch (e) { } })); } catch (e) { }
+    state.extracted = [];
+  }
+  async function extractProdClick() {
+    if (state.busy || state.exBusy) { toast('正在处理中，请稍候'); return; }
+    if (!state.ai.key) { openAiModal(); toast('先配置 Gemini API Key'); return; }
+    const keeps = state.shots.filter(s => s.state === 'keep');
+    const pool = keeps.length ? keeps : state.shots.slice();
+    if (!pool.length) { toast('先上传视频并拆出关键帧'); return; }
+    setExBusy(true);
+    try {
+      exStatus('正在从画面里找产品并定位边框…');
+      const pick = pickEven(pool, 8);
+      const content = [{ type: 'text', text: `下面是同一段视频按时间抽取的 ${pick.length} 张画面：图1~图${pick.length} 分别取 ${pick.map(s => fmtSec(s.mid) + 's').join('、')}。请找出画面里出现的产品，并给出每款产品最适合摘出来的帧与边框。` }];
+      for (const s of pick) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(s.blob, 900, 0.86) } });
+      const text = await chatCompletion([{ role: 'system', content: SYS_EXTRACT_PROD }, { role: 'user', content }]);
+      const obj = parseJsonLoose(text);
+      const raw = (obj && Array.isArray(obj.products)) ? obj.products : [];
+      const out = [];
+      for (const p of raw.slice(0, 8)) {
+        const name = String((p && p.name) || '').trim() || '未命名产品';
+        const desc = String((p && p.desc) || '').trim();
+        const picksRaw = Array.isArray(p && p.picks) ? p.picks.slice(0, 3) : [];
+        const picks = [], usedAngles = [];
+        for (const pk of picksRaw) {
+          const fi = Math.max(1, Math.min(pick.length, Math.round(Number(pk && pk.frame) || 1))) - 1;
+          const s = pick[fi];
+          const box = normBox(pk && pk.box);
+          if (!s || !box) continue;
+          const blob = await cropShotBox(s, box);
+          if (!blob) continue;
+          const angle = exAngle((pk && pk.angle) || '', picks.length, usedAngles);
+          usedAngles.push(angle);
+          picks.push({ id: uid(), sId: s.id, angle, box, blob, url: URL.createObjectURL(blob) });
+        }
+        if (picks.length) out.push({ id: uid(), name, desc, picks, saved: false, used: false });
+      }
+      releaseExtracted();
+      state.extracted = out;
+      renderExtract();
+      if (out.length) {
+        const n = out.reduce((a, p) => a + p.picks.length, 0);
+        exStatus(`摘出 ${out.length} 款产品（${n} 张裁图）：可存入 04 产品库，或直接设为 02 替换产品参考图`);
+        toast(`已摘出 ${out.length} 款产品`);
+      } else { exStatus('画面里没有找到可摘出的产品（可能只有液体、手或空镜）'); toast('没有找到产品'); }
+    } catch (e) {
+      const msg = (e && e.message) || String(e);
+      exStatus('摘产品失败：' + msg); toast('摘产品失败：' + msg);
+    } finally { setExBusy(false); scheduleArchive(); }
+  }
+  async function saveExtractedToLib(idx) {
+    const ex = (state.extracted || [])[idx]; if (!ex) return;
+    if (ex.saved) { toast('这款产品已经存入 04 产品库了'); return; }
+    const now = Date.now();
+    const rec = {
+      id: 'pd' + now.toString(36) + Math.random().toString(36).slice(2, 6),
+      name: ex.name || '未命名产品',
+      note: ((ex.desc || '') ? ex.desc + ' ' : '') + '（从上传视频画面摘出）',
+      angles: ex.picks.map((p, i) => ({ id: uid(), label: p.angle || '正面', name: (ex.name || '产品') + ' 摘出' + (i + 1), blob: p.blob })),
+      white: null, createdAt: now, updatedAt: now
+    };
+    try {
+      await prodIdbPut(rec);
+      ex.saved = true;
+      await refreshProdLib().catch(() => { });
+      renderExtract();
+      toast(`已存入产品库：${rec.name}（${rec.angles.length} 个角度）`);
+    } catch (e) { toast('存入产品库失败：' + ((e && e.message) || e)); }
+  }
+  function useExtractedAsRef(idx) {
+    const ex = (state.extracted || [])[idx]; if (!ex) return;
+    let n = 0;
+    for (const p of ex.picks) {
+      state.productImgs.push({
+        id: uid(), label: toRefLabel(p.angle), url: URL.createObjectURL(p.blob), blob: p.blob,
+        name: (ex.name || '产品') + ' · 摘出' + (n + 1), fromName: (ex.name || '产品') + ' · 视频摘出', angle: p.angle || '正面'
+      });
+      n++;
+    }
+    ex.used = true;
+    renderProducts(); renderExtract(); scheduleArchive();
+    if (state.aiOnline) scheduleAutoGenerate();
+    toast(`已把「${ex.name}」的 ${n} 张摘出图设为 02 替换产品参考图`);
+  }
+  function renderExtract() {
+    const box = $('#exBody'); if (!box) return;
+    const lines = state.script || [], exs = state.extracted || [];
+    let html = '';
+    if (lines.length) {
+      html += `<div class="ex-sec">
+        <div class="ex-sec-h"><b>台词</b><span class="hint">共 ${lines.length} 句 · 已按时间自动写进各镜头视频提示词（末尾「口播台词」），可直接改字</span></div>
+        <div class="ex-lines">${lines.map((l, i) => {
+        const txt = String(l.text || '').trim();
+        const to = txt ? state.shots.filter(s => s.line && s.line.indexOf(txt) >= 0).map(s => pad2(s.idx)) : [];
+        return `<div class="ex-line">
+            <span class="t">${fmtSec(l.t0)}–${fmtSec(l.t1)}s</span>
+            <input class="inp" data-exline="${i}" value="${esc(l.text || '')}" placeholder="这一句的台词（清空则不写进提示词）">
+            <span class="ex-to" title="自动分配的镜头">${to.length ? '镜头 ' + to.join(' / ') : '未落到镜头'}</span>
+          </div>`;
+      }).join('')}</div>
+      </div>`;
+    }
+    if (exs.length) {
+      html += `<div class="ex-sec">
+        <div class="ex-sec-h"><b>摘出的产品</b><span class="hint">按画面定位框从原始关键帧裁出的产品图（点图放大）；可存入 04 产品库，或直接设为 02 替换产品参考图</span></div>
+        <div class="ex-prods">${exs.map((ex, i) => `<div class="ex-prod">
+          <div class="ex-pics">${(ex.picks || []).map((p, j) => `<img src="${esc(p.url)}" alt="${esc(ex.name)}" data-exzoom="${i}:${j}" title="${esc(p.angle || '')}">`).join('')}</div>
+          <div class="ex-pmeta"><b>${esc(ex.name)}</b><span>${esc(ex.desc || '')}</span></div>
+          <div class="ex-pacts">
+            <button type="button" class="pill-btn line" data-ex="savelib" data-i="${i}">${ex.saved ? '✓ 已存入产品库' : '存入产品库'}</button>
+            <button type="button" class="pill-btn ink" data-ex="useref" data-i="${i}">${ex.used ? '✓ 已设为替换产品' : '设为替换产品'}</button>
+          </div>
+        </div>`).join('')}</div>
+      </div>`;
+    }
+    if (!html) html = `<div class="ex-empty hint">上传视频并拆出关键帧后，点上面「① 读台词」或「② 摘产品」：读台词会听音轨 + 看画面字幕，把台词按时间写进各镜头视频提示词；摘产品会把画面里的产品定位裁出来，可存入产品库或设为替换产品参考图。</div>`;
+    box.innerHTML = html;
+  }
+
   function buildGenUserText(s, motion, texInfo) {
     const note = noteText();
     const mf = Array.isArray(motion) ? motion : [];
@@ -2388,6 +2832,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       `请根据这张场景关键帧和同一镜头的连续动作帧（来源：${s.vname}，镜头 ${fmtSec(s.start)}–${fmtSec(s.end)}s，共 ${(s.end - s.start).toFixed(2)} 秒；关键帧取 ${fmtSec(s.mid)}s），完成「把图1里所有原产品替换为新品」的提示词。`,
       `附带图片顺序：图1 = 场景关键帧（镜头中段，用来还原场景、道具、入画部位、产品清点）；${mf.length ? `图2~图${1 + mf.length} = 同一镜头内的连续动作帧（按时间先后排列，取帧秒数：${mf.map(f => fmtSec(f.t) + 's').join('、')}），用来看清这几秒里真实的动作过程——动作怎么开始、怎么变化、最后出现什么结果（如咬开 / 咬住、挤压、倾倒、爆汁、液体喷出或流下、水花冰雾、手部移动、镜头运动）；` : ''}图${nextRef} 起 = 新品参考图，只用来识别新品外观与包装文字，不要把参考图里的手、桌面、电脑、背景画进新画面。${ti ? `图${ti.firstIdx}~图${ti.firstIdx + ti.count - 1} = 质感参考帧（来自质感视频「${ti.name}」，按时间顺序抽取，只参考其中的质感表现、光泽、透明度与动态形态，不要把参考帧里的具体物品、容器或场景画进新画面）。` : ''}`,
       `新品锚点：${anchorCN() || '（未填写，请按新品参考图客观描述）'}`,
+      s.line ? `原片口播台词（本镜头）：${s.line}` : '',
+      s.line ? `口播台词要求：本镜头原片台词是“${s.line}”——视频提示词必须在写清动作过程之后，原样写出 口播台词：“${s.line}”（一字不改、不增不减，用中文引号），并写明人物对镜头开口说话、口型与台词节奏同步、表情自然；图片提示词里写明人物正对镜头开口说话的口型与神态。` : '',
       note ? `全局道具要求：${note}` : '',
       ti ? `质感要求（必须同时写进 img 与 vid）：来自质感参考「${ti.name}」——${ti.prompt || '（质感提示词未填写，请根据质感参考帧自行总结材质表面、光泽、透明度与动态形态）'}。把这种质感表现自然落到画面主体与周围元素上（如高光走向、液体 / 雾 / 颗粒的流动与飞溅形态、微距细节），但不得改变图1的场景、道具、产品数量、占位比例与真实动作。` : '',
       `硬性要求：`,
@@ -2415,6 +2861,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       `请根据这张场景关键帧和同一镜头的连续动作帧（来源：${s.vname}，镜头 ${fmtSec(s.start)}–${fmtSec(s.end)}s，共 ${(s.end - s.start).toFixed(2)} 秒；关键帧取 ${fmtSec(s.mid)}s），完成「把图1里出镜的人物替换为人物参考图里的人」的提示词；原片的产品、包装、道具、场景与动作都保持原样，不换产品。`,
       `附带图片顺序：图1 = 场景关键帧（镜头中段，用来还原场景、道具、入画部位、人物清点与原片产品）；${mf.length ? `图2~图${1 + mf.length} = 同一镜头内的连续动作帧（按时间先后排列，取帧秒数：${mf.map(f => fmtSec(f.t) + 's').join('、')}），用来看清这几秒里真实的动作过程——动作怎么开始、怎么变化、最后出现什么结果（如举起产品展示、挤出膏体、点涂脸颊、手掌抹开、眯眼笑、摸脸、举瓶、开口说话等）以及手部动作与镜头运动；` : ''}图${nextRef} 起 = 人物参考图（同一个人的正脸 / 侧脸 / 半身 / 全身 / 服装照片，只用来确定人物的脸型五官、发型发色、妆容、肤色、体型与服装，不要把参考图的背景、水印、文字画进新画面，也不要增加原片没有的人）。${ti ? `图${ti.firstIdx}~图${ti.firstIdx + ti.count - 1} = 质感参考帧（来自质感视频「${ti.name}」，按时间顺序抽取，只参考其中的质感表现、光泽、透明度与动态形态，不要把参考帧里的具体物品、容器或场景画进新画面）。` : ''}`,
       `人物锚点：${anchorCN() || '（未填写，请按人物参考图客观描述这个人的外貌、发型、妆容与服装）'}`,
+      s.line ? `原片口播台词（本镜头）：${s.line}` : '',
+      s.line ? `口播台词要求：本镜头原片台词是“${s.line}”——视频提示词必须在写清动作过程之后，原样写出 口播台词：“${s.line}”（一字不改、不增不减，用中文引号），并写明人物对镜头开口说话、口型与台词节奏同步、表情自然；图片提示词里写明人物正对镜头开口说话的口型与神态。` : '',
       note ? `场景 / 全局要求：${note}` : '',
       ti ? `质感要求（必须同时写进 img 与 vid）：来自质感参考「${ti.name}」——${ti.prompt || '（质感提示词未填写，请根据质感参考帧自行总结材质表面、光泽、透明度与动态形态）'}。把这种质感表现自然落到画面主体与周围元素上（如高光走向、液体 / 雾 / 颗粒的流动与飞溅形态、微距细节），但不得改变图1的场景、道具、产品与原片真实动作。` : '',
       `硬性要求：`,
@@ -2747,7 +3195,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   // 生视频提示词 = 视频提示词 + 当前质感参考的质感提示词（在 04 产品库「质感参考」里生成并存档）
   function vidPromptWithTex(s) {
-    const base = (s.vid || '').trim();
+    const base = withDialogue((s.vid || '').trim(), lineOf(s));
     const tex = state.texture;
     if (!tex) return base;
     const tp = (tex.prompt || '').trim();
@@ -2977,6 +3425,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         yh: s.yh ? { imgResults: (s.yh.imgResults || []).slice(), vidResults: (s.yh.vidResults || []).slice(), imgModel: s.yh.imgModel || '', vidModel: s.yh.vidModel || '', imgSaved: (s.yh.imgSaved || []).slice(), vidSaved: (s.yh.vidSaved || []).slice() } : null
       })),
       products: state.productImgs.filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob })),
+      script: (state.script || []).map(l => ({ id: l.id || '', vid: l.vid || '', t0: l.t0 || 0, t1: l.t1 || 0, text: l.text || '' })),
+      extracted: (state.extracted || []).map(ex => ({ id: ex.id || '', name: ex.name || '', desc: ex.desc || '', picks: (ex.picks || []).filter(p => p && p.blob).map(p => ({ sId: p.sId || '', angle: p.angle || '正面', box: p.box || [], blob: p.blob })) })),
       texture: state.texture ? {
         id: state.texture.id || '', name: state.texture.name || '质感参考', prompt: state.texture.prompt || '', duration: state.texture.duration || 0,
         frames: (state.texture.frames || []).filter(f => f && f.blob).map(f => ({ t: f.t || 0, blob: f.blob }))
@@ -3026,6 +3476,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     state.currentProjectId = ''; state.archName = ''; state.archDefaultName = ''; state.archCreatedAt = 0; state.archUpdatedAt = 0;
     state.projectName = ''; state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true;
     state.shots = []; state.videos = []; state.productImgs = []; state.busy = false; state.yhBusy = false; state.texture = null;
+    state.script = []; releaseExtracted(); exStatus('');
     const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
     setV('#projName', ''); setV('#anchorCN', ''); setV('#globalNote', '');
     applyReplaceMode(state.replaceMode, { silent: true });
@@ -3068,6 +3519,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       };
     });
     state.productImgs = (rec.products || []).filter(p => p.blob).map(p => ({ id: p.id, label: p.label || '正面', name: p.name || '', blob: p.blob, url: URL.createObjectURL(p.blob) }));
+    releaseExtracted();
+    state.script = (rec.script || []).filter(l => l && l.text).map(l => ({ id: l.id || uid(), vid: l.vid || '', t0: l.t0 || 0, t1: l.t1 || 0, text: l.text || '' }));
+    state.extracted = (rec.extracted || []).map(ex => ({
+      id: ex.id || uid(), name: ex.name || '', desc: ex.desc || '', saved: false, used: false,
+      picks: (ex.picks || []).filter(p => p && p.blob).map(p => ({ id: uid(), sId: p.sId || '', angle: p.angle || '正面', box: p.box || [], blob: p.blob, url: URL.createObjectURL(p.blob) }))
+    }));
     state.texture = (rec.texture && Array.isArray(rec.texture.frames) && rec.texture.frames.length)
       ? { id: rec.texture.id || '', name: rec.texture.name || '质感参考', prompt: rec.texture.prompt || '', duration: rec.texture.duration || 0, frames: rec.texture.frames.filter(f => f && f.blob).map(f => ({ t: f.t || 0, blob: f.blob })) }
       : null;
@@ -5349,6 +5806,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     refreshPersons().catch(() => { });
     const s2ModeEl = $('#s2Mode');
     if (s2ModeEl) s2ModeEl.addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) switchReplaceMode(b.dataset.mode); });
+    const personAdvBtn = $('#btnPersonAdv');
+    if (personAdvBtn) personAdvBtn.addEventListener('click', () => {
+      const vw = $('#viewWork'); if (!vw) return;
+      const adv = !vw.classList.contains('adv');
+      vw.classList.toggle('adv', adv);
+      personAdvBtn.textContent = adv ? '收起旧流程' : '拆镜换人（旧流程）';
+      if (adv) toast('已展开「拆镜换人」旧流程：01 拆帧 / 人像参考图 / 03 提示词 / 04 导出都可在下方用，再点右上角可收起');
+    });
 
     // 项目名 / 锚点（改动同步进当前存档；项目名同时作为存档名）
     $('#projName').addEventListener('input', e => {
@@ -5406,6 +5871,37 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       renderShots(); renderPrompts(); toast(n ? `已排除 ${n} 个疑似人像镜头` : '没有待处理的疑似人像镜头');
     });
     $('#btnPortraitAI').addEventListener('click', batchClassify);
+
+    // 从视频里直接摘：台词 + 产品
+    const exBox = $('#extractBox');
+    if (exBox) {
+      const b1 = $('#btnReadLines'), b2 = $('#btnExtractProd');
+      if (b1) b1.addEventListener('click', readLinesClick);
+      if (b2) b2.addEventListener('click', extractProdClick);
+      exBox.addEventListener('input', e => {
+        const inp = e.target.closest('[data-exline]'); if (!inp) return;
+        const i = +inp.dataset.exline; if (state.script[i]) { state.script[i].text = inp.value; syncScriptToShots(); }
+      });
+      exBox.addEventListener('change', e => {
+        const inp = e.target.closest('[data-exline]'); if (!inp) return;
+        syncScriptToShots(); renderExtract(); renderPrompts(); scheduleArchive();
+      });
+      exBox.addEventListener('click', e => {
+        const act = e.target.closest('[data-ex]');
+        if (act) {
+          const i = +act.dataset.i;
+          if (act.dataset.ex === 'savelib') saveExtractedToLib(i);
+          else if (act.dataset.ex === 'useref') useExtractedAsRef(i);
+          return;
+        }
+        const z = e.target.closest('img[data-exzoom]');
+        if (z) {
+          const pr = String(z.dataset.exzoom).split(':').map(Number);
+          const ex = (state.extracted || [])[pr[0]]; const p = ex && ex.picks[pr[1]];
+          if (p) openLightbox(p.url, (ex.name || '摘出产品') + ' · 摘出', ex.desc || '', '角度：' + (p.angle || '正面') + ' · 从上传视频画面裁出');
+        }
+      });
+    }
 
     // 产品图
     $('#prodGallery').addEventListener('click', e => {
