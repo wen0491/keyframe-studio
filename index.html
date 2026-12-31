@@ -544,6 +544,65 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   .lightbox img{max-width:86vw;max-height:58vh}
 }
 
+
+/* ---------- 人像线：推荐提示词素材 / 人物素材（照片）/ 批量裂变 ---------- */
+.person-kit{display:flex;flex-direction:column;gap:8px;padding:0 10px 14px}
+.pk-sec{border:1px solid var(--line2);border-radius:14px;padding:10px 12px;background:var(--fill)}
+.pk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pk-head b{font-size:12.5px;font-weight:600;color:var(--ink);flex:none}
+.pk-head .hint{flex:1;min-width:170px}
+.pk-up{flex:none;padding:5px 12px;font-size:11px;display:inline-flex;align-items:center;cursor:pointer}
+.pk-assets{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.pk-asset{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:11px;cursor:pointer;background:var(--card);color:var(--ink);transition:.15s}
+.pk-asset:hover{border-color:var(--faint)}
+.pk-asset.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,113,227,.16)}
+.pk-asset b{font-weight:600}
+.pk-asset .tag-soft{font-size:9.5px;padding:1px 6px;white-space:nowrap}
+.pk-asset .x{border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:13px;line-height:1;padding:0 1px}
+.pk-asset .x:hover{color:var(--danger)}
+.pk-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.pk-tools .pk-name{flex:1;min-width:170px;font-weight:600}
+.pk-tools .pill-btn{padding:6px 12px;font-size:11px;flex:none}
+.pk-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pk-presets select{flex:1;min-width:128px;width:auto;padding:6px 8px;font-size:11px}
+.pk-form{display:grid;grid-template-columns:1fr;gap:8px}
+.pk-grp{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.pk-grp>h4{margin:0;font-size:11px;font-weight:600;color:var(--muted)}
+.pk-f{display:flex;flex-direction:column;gap:2px}
+.pk-f label{font-size:10px;color:var(--faint)}
+.pk-f .inp{padding:5px 8px;font-size:11.5px;line-height:1.5}
+.pk-negs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:2px}
+.pk-ck{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--ink);cursor:pointer}
+.pk-vid{margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--card)}
+.pk-vid .row{flex-wrap:wrap;gap:6px}
+.pk-up-inline{padding:3px 10px;font-size:10.5px;cursor:pointer;margin-left:6px}
+.pk-frames{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.pk-frames img{width:54px;height:96px;object-fit:cover;border-radius:6px;background:#000;cursor:zoom-in}
+.pk-out{margin-top:8px}
+.pk-out-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 4px;font-size:10.5px;color:var(--muted)}
+.pk-out textarea{font-size:11.5px;line-height:1.75}
+.pk-persons{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important;max-width:100%;margin-top:4px}
+.pk-pcard{position:relative;cursor:pointer;transition:.15s}
+.pk-pcard.on{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,113,227,.18)}
+.pk-pcard .pic{aspect-ratio:3/4}
+.pk-pcard .pk-chk{position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:grid;place-items:center}
+.pk-pcard.on .pk-chk{background:var(--blue)}
+.pk-pname{width:100%;border:0;background:transparent;text-align:center;font-size:10.5px;color:var(--ink);padding:4px 4px 5px;outline:none}
+.pk-pname:focus{background:var(--fill)}
+.fis-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fis-bar select{flex:none;max-width:340px;width:auto;padding:6px 8px;font-size:11px}
+.fis-bar .pill-btn{padding:6px 12px;font-size:11px;flex:none}
+.fis-picks{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.fis-pick{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:11px;cursor:pointer;transition:.15s}
+.fis-pick:hover{border-color:var(--faint)}
+.fis-pick.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.fis-row{border:1px solid var(--line2);border-radius:12px;padding:8px 10px;background:var(--card);margin-top:8px}
+.fis-row h5{margin:0 0 5px;font-size:11.5px;font-weight:600;color:var(--ink)}
+.fis-row textarea{font-size:11.5px;line-height:1.7;background:var(--fill)}
+.fis-neg-row{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.fis-neg-row textarea{flex:1}
+.fis-neg-row .tlink{flex:none;font-size:10.5px;padding-top:4px}
+
 </style>
 </head>
 <body>
@@ -723,6 +782,42 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
                   <button class="tlink" id="btnResetAnchor">填入上次示例（Z:SEA 爽肤水）</button>
                   <span class="hint">改动自动保存在本机</span>
                 </div>
+              </div>
+            </div>
+
+            <!-- 人像线：推荐提示词素材 / 人物素材（照片）/ 批量裂变（人像线 + 产品线） -->
+            <div class="person-kit" id="personKit">
+              <div class="pk-sec" data-pm-only>
+                <div class="pk-head">
+                  <b>推荐提示词素材</b>
+                  <span class="hint">固定 15 秒涂抹主模板 → 槽位生成「主提示词 + 负面词」，当作素材存起来，改槽位自动保存；由这条提示词做出来的视频可以传进来当参考视频（自动抽帧对照）。</span>
+                  <button class="pill-btn line" id="pmtNew" style="padding:5px 12px;font-size:11px">＋ 新建提示词</button>
+                </div>
+                <div class="pk-assets" id="pmtList"></div>
+                <div class="pk-editor" id="pmtEditor"></div>
+              </div>
+
+              <div class="pk-sec" data-pm-only>
+                <div class="pk-head">
+                  <b>人物素材（只存照片）</b>
+                  <span class="hint">明星 / 模特照片存这里，只记名字，不做固定槽位；批量裂变人像线时直接勾选。</span>
+                  <label class="pill-btn line pk-up" for="personFiles">＋ 上传人物照片<input id="personFiles" type="file" accept="image/*" multiple style="display:none"></label>
+                </div>
+                <div class="prod-grid pk-persons" id="personGrid"></div>
+                <div class="hint" id="emptyPerson">还没有人物素材：点右上角「上传人物照片」，可多选，文件名自动当名字；点卡片可勾选 / 取消。</div>
+              </div>
+
+              <div class="pk-sec" id="fission">
+                <div class="pk-head">
+                  <b>批量裂变</b>
+                  <div class="seg s2-mode" id="fisMode" role="tablist" aria-label="裂变线">
+                    <button type="button" class="on" data-fmode="person">人像线 · 换人物</button>
+                    <button type="button" data-fmode="product">产品线 · 换产品</button>
+                  </div>
+                  <span class="hint">两条线共用 01 拆镜和这一份模板：人像线换人物、产品线换产品，其余槽位沿用模板，一条一张成片。</span>
+                </div>
+                <div id="fisBody"></div>
+                <div id="fisOut"></div>
               </div>
             </div>
           </section>
@@ -1363,6 +1458,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     autoTimer: null, busy: false,
     replaceMode: 'product',  // 02 替换类型：'product' = 替换产品（产拍）；'person' = 替换人像（换角色）
     texture: null,      // 当前选用的质感参考 { id, name, prompt, duration, frames:[{t, blob}] }
+    pmtId: '',          // 当前推荐提示词素材（15 秒涂抹主模板，人像线）
     // 当前打开的本地存档（IndexedDB）
     currentProjectId: '', archName: '', archDefaultName: '', archCreatedAt: 0, archUpdatedAt: 0
   };
@@ -1374,6 +1470,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         projectName: state.projectName, anchorCN: state.anchorCN,
         globalNote: state.globalNote, anchorAuto: state.anchorAuto, ai: state.ai, sensitivity: state.sensitivity,
         replaceMode: state.replaceMode === 'person' ? 'person' : 'product',
+        pmtId: state.pmtId || '',
         yhCfg: state.yhCfg
       }));
     } catch (e) { /* 忽略隐私模式异常 */ }
@@ -1389,6 +1486,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         state.globalNote = o.globalNote != null ? o.globalNote : '';
         state.anchorAuto = o.anchorAuto !== false;
         state.replaceMode = o.replaceMode === 'person' ? 'person' : 'product';
+        state.pmtId = o.pmtId || '';
         // 提示词生成固定走 Gemini：只沿用之前保存的 Gemini Key 与 Gemini 模型，接口地址固定官方
         state.ai = defaultAi();
         if (o.ai && o.ai.key && o.ai.key !== 'local') state.ai.key = String(o.ai.key);
@@ -1888,6 +1986,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const s3 = $('#s3'); if (s3) s3.title = person
       ? '保留镜头 + 人像参考图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文（替换人像，原片产品与场景不变）'
       : '保留镜头 + 产品图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文';
+    // 人像线工具区：推荐提示词素材 / 人物素材 只在「替换人像」显示；批量裂变两条线都显示
+    $$('#personKit [data-pm-only]').forEach(el => { el.style.display = person ? '' : 'none'; });
+    fis.mode = person ? 'person' : 'product';
+    if ($('#fisMode')) $$('#fisMode button').forEach(b => b.classList.toggle('on', b.dataset.fmode === fis.mode));
+    if ($('#fisBody')) renderFission();
     if (!(opts && opts.silent)) { saveSettings(); scheduleArchive(); }
     updateAnchorTag();
     refreshAiUi();
@@ -2651,12 +2754,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     archDbP = new Promise((resolve, reject) => {
       try {
         if (!window.indexedDB) { reject(new Error('当前浏览器不支持本地存档')); return; }
-        const req = indexedDB.open(ARCH_DB, 3);
+        const req = indexedDB.open(ARCH_DB, 4);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
           if (!db.objectStoreNames.contains('products')) db.createObjectStore('products', { keyPath: 'id' });
           if (!db.objectStoreNames.contains('textures')) db.createObjectStore('textures', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('prompts')) db.createObjectStore('prompts', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('persons')) db.createObjectStore('persons', { keyPath: 'id' });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error || new Error('本地存档不可用'));
@@ -4249,6 +4354,572 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     });
   }
 
+  /* =========================================================
+     人像线：推荐提示词素材（15 秒涂抹主模板）
+             + 参考视频（由提示词做出来的成片，抽帧对照）
+             + 人物素材（只存照片 + 名字）
+             + 批量裂变（人像线 · 换人物 / 产品线 · 换产品）
+     ========================================================= */
+  const PMT_TPL = `竖屏9:16，手机前置手持自拍近景，脸部占画面约2/3，真实手机拍摄质感，轻微手持晃动和轻微噪点，无美颜滤镜。{{场景_地点与陈设}}，{{光线}}。{{人物_年龄身份}}，{{人物_发型}}，{{人物_妆容}}{{#人物_配饰}}，{{人物_配饰}}{{/人物_配饰}}，身穿{{人物_服装}}。涂之前是{{#前态理由}}{{前态理由}}的{{/前态理由}}素颜、皮肤偏干偏暗：双眼下方各有两条清晰可见的弧形细纹（不笑也看得见，笑起来更深），眼下皮肤略微松弛、有轻微浮起的小眼袋，没有黑眼圈；两颊干燥、肤色暗沉发黄不均，鼻翼和两颊毛孔可见，嘴角两侧有淡淡法令纹，额头有浅浅抬头纹。她右手拿着一支{{产品_瓶型}}：{{产品_包装}}，{{产品_开启状态}}。全程一镜到底，不切镜头、不跳帧、不变速，每个手部动作都有完整中间过程，手不凭空出现、不瞬移。
+【0–1秒】她睁开眼睛看向镜头，右手把{{产品_简称}}举到右脸旁竖直展示{{#口播_开场}}，口播"{{口播_开场}}"{{/口播_开场}}。
+【1–2秒】她{{出料_触发}}——喷头口挤出一小条弯弯的白色乳霜小卷，约1厘米长，乳白不透明、像炼乳一样柔滑有厚度、表面带湿润光泽，保持弯曲形状落定在右颧骨上，不摊开不流淌；瓶子继续竖在右脸旁，左手食指指尖轻轻点一下这坨白色乳霜，嘴角带笑{{#口播_点名}}，口播"{{口播_点名}}"{{/口播_点名}}。此时她双眼下方的两条弧形细纹、眼周干燥和暗沉清清楚楚。
+【2–3.5秒】她的食指指尖轻轻点两下这坨白色乳霜，笑着看镜头。
+【3.5–7秒】她的食指指尖从白点上抬起来离开，手掌顺势自然抬起、五指并拢轻贴到右脸颊上（这个抬手贴脸的过程完整可见、不瞬移、不消失），接着指腹由内向外画小圈把白乳霜抹开，再向斜下方抹到右脸颊，连续抹三下{{#口播_数数}}，边抹边慢慢数"{{口播_数数}}"{{/口播_数数}}；乳霜化成透明水光薄膜，没有白色条痕、没有残留；左手放下，右颧骨和右脸颊一片水光透亮，抹过的右眼下方两条细纹开始变浅，没涂到的左眼下细纹和左脸暗沉仍然清晰，左右有了对比。
+【7–8.5秒】左手食指和中指指尖轻轻拍按右眼下方和颧骨两下，再顺着右脸颊向上抹两下，指尖每抹一下，右眼下的两条弧形细纹就淡一分，最后被抚平到几乎看不见，右眼周变得饱满紧致、透亮；手放下，微微侧脸，左脸的细纹和暗沉原样保留。
+【8.5–10秒】她正脸面对镜头，抿唇微笑，停住展示半脸对比：右脸水光紧致、右眼下平滑，左脸依旧偏干暗沉、细纹清晰。
+【10–12.5秒】她微微抬起下巴，闭上眼睛抿唇，全脸水光透亮；随即睁开眼睛笑起来，双眼下方平滑紧致、笑起来也看不到眼下细纹，眼周饱满透亮，和开头干燥暗沉、眼下带纹的样子判若两人。
+【12.5–15秒】右手把{{产品_瓶型}}竖直举在右脸旁，左手食指朝瓶子点一指，露齿微笑{{#口播_收尾}}，口播"{{口播_收尾}}"{{/口播_收尾}}，画面稳住停留约1秒。
+全程动作连贯，手指数量正常，{{产品_瓶型}}的形状不变、{{产品_局部特征}}清晰、瓶身白色文字稳定不乱码，乳液是白色乳霜小卷不是水雾，皮肤水光但不油腻，只涂右半张脸、止于额头中线—鼻梁—人中—下巴中线，左脸全程不碰，开头眼下有两条清晰细纹、涂开后被抚平消失，前后肤质变化明显，背景始终是{{背景总锁}}，正常速度不加速，画面底部留字幕位，底部角落保留"内容由 AI 生成"小字。`;
+
+  const NEG_COMMON = '跳帧，抽帧，帧丢失，动作突变，手部瞬移，手凭空出现，手指消失，多指，手变形，手穿模，镜头切换，画面闪跳，动作卡顿，画面卡住，定格抽动，变速，画面闪烁；一开始就水光肌，涂前皮肤光滑无纹，涂前眼下没有细纹，眼下平滑无纹，全程皮肤一模一样，前后没有变化，从头到尾肤质相同，没有眼袋，浓重黑眼圈，青黑色黑眼圈，熊猫眼，眼下发青发黑，眼窝凹陷发黑，黑眼圈很重；只涂半张脸却全脸发光，额头泛油光，大片油光，白色残留，白色条痕，油膜，搓泥，起皮，浮粉，卡纹，斑驳，色块，指印，涂抹痕迹，假白，塑料皮肤，一键磨皮，蜡像脸；瓶身文字镜像，文字反向，字是反的，瓶身文字乱码，瓶身变形，喷出水雾，水珠，喷雾，乳液挤成圆点不是小卷，瓶身变圆变胖；美颜滤镜，过度磨皮，塑料感，AI感，卡通，插画，字幕乱码，画面文字乱码';
+  const NEG_SCENE = {
+    '车内': '窗外景物变形，车窗外贴图重复，方向盘扭曲，座椅缝线错乱，车内空间比例失真',
+    '夜晚': '夜景过曝，肤色发蓝发紫，脸被氛围灯染花，瓶身反光挡住文字，画面噪点过多',
+    '咖啡店': '咖啡杯标志乱码，杯身文字变形，背景路人脸部扭曲，背景出现多余的人手，桌椅变形，窗外重复贴图',
+    '居家': '镜子变形，背景家具扭曲，窗外重复贴图，房间比例失真',
+    '写字楼': '玻璃幕墙线条扭曲，窗外城市贴图重复，办公家具变形，背景出现多余的人'
+  };
+  const NEG_SCENE_KEYS = ['车内', '夜晚', '咖啡店', '居家', '写字楼'];
+  const PMT_SLOT_KEYS = ['名称', '场景_地点与陈设', '光线', '人物_年龄身份', '人物_发型', '人物_妆容', '人物_配饰', '人物_服装', '前态理由', '产品_瓶型', '产品_包装', '产品_开启状态', '出料_触发', '产品_简称', '产品_局部特征', '口播_开场', '口播_点名', '口播_数数', '口播_收尾', '背景总锁'];
+  const PMT_GROUPS = [
+    { title: '人物（换人只改这一组）', slots: [['人物_年龄身份', '年龄 + 气质，例：26岁左右的精致美女'], ['人物_发型', '长度 + 卷直 + 怎么别 / 刘海'], ['人物_妆容', '妆感 + 唇色'], ['人物_配饰', '一件就够，可留空'], ['人物_服装', '颜色 + 材质 + 领型'], ['前态理由', '熬夜 / 加班 / 晒后 / 换季 / 晨起，可留空']] },
+    { title: '场景 · 光线 · 背景总锁', slots: [['场景_地点与陈设', '近景物件 + 背景物件 + 窗外/远处动态'], ['光线', '必须从她右脸那侧来'], ['背景总锁', '总锁里「背景始终是…」那一句']], neg: true },
+    { title: '产品 6 槽（产品线裂变会逐项替换）', slots: [['产品_瓶型', '形状 + 材质 + 颜色'], ['产品_包装', '瓶身颜色/渐变 + 正面文字（引号原样）'], ['产品_开启状态', '此刻盖子/喷头长什么样'], ['出料_触发', '把【什么】贴近右颧骨 + 怎么出料'], ['产品_简称', '2–4 字，后文指代'], ['产品_局部特征', '总锁里「XX 清晰」的部件']] },
+    { title: '口播（4 槽可全留空 = 纯演示无人声）', slots: [['口播_开场', '0–1 秒，例：你看'], ['口播_点名', '1–2.5 秒，例：我这个'], ['口播_数数', '4–6.5 秒，例：一、二、三'], ['口播_收尾', '12.6–14.2 秒，例：看，还用我多说吗？']] }
+  ];
+  const PERSON_PRESETS = [
+    { label: '原版 · 40岁公交女', '人物_年龄身份': '40岁左右中国女性', '人物_发型': '黑发高高蓬松盘起', '人物_妆容': '细挑眉、淡妆豆沙粉唇', '人物_配饰': '', '人物_服装': '黑色亮面羽绒服、领口一圈深棕色大毛领', '前态理由': '' },
+    { label: 'A · 26岁豪车白天', '人物_年龄身份': '26岁左右的精致美女', '人物_发型': '黑长直发披肩、一侧别在耳后', '人物_妆容': '淡妆、豆沙粉唇', '人物_配饰': '戴一对小巧金色耳钉', '人物_服装': '米白色羊绒高领毛衣', '前态理由': '刚熬过夜' },
+    { label: 'B · 26岁冷艳夜晚', '人物_年龄身份': '26岁左右的冷艳美女', '人物_发型': '黑色法式卷发垂肩', '人物_妆容': '红棕调唇色，细长眉形', '人物_配饰': '戴一只小巧金耳环', '人物_服装': '黑色高领针织衫配一条细金项链', '前态理由': '' },
+    { label: 'C · 25岁清甜咖啡店', '人物_年龄身份': '25岁左右的清甜美女', '人物_发型': '棕色低马尾配空气刘海', '人物_妆容': '淡妆、奶茶色唇釉', '人物_配饰': '戴细银耳圈', '人物_服装': '燕麦色针织开衫内搭白色T恤', '前态理由': '熬夜后' },
+    { label: 'D · 27岁知性写字楼', '人物_年龄身份': '27岁左右的知性美女', '人物_发型': '黑发低盘发、鬓角留两缕碎发', '人物_妆容': '裸粉色唇', '人物_配饰': '戴小颗珍珠耳钉', '人物_服装': '浅灰色西装外套内搭白色真丝衬衫', '前态理由': '刚加完班' },
+    { label: 'E · 27岁氛围感海边', '人物_年龄身份': '27岁左右的氛围感美女', '人物_发型': '栗色微卷长发披肩', '人物_妆容': '日落橘调唇色', '人物_配饰': '戴细金链', '人物_服装': '奶白色针织衫', '前态理由': '旅行晒后' }
+  ];
+  const SCENE_PRESETS = [
+    { label: 'A 豪车·白天（最稳）', '场景_地点与陈设': '高级轿车副驾驶座，奶白色真皮座椅带菱格缝线，身旁是深棕色木纹中控台和银色饰条，全景天窗透进柔和天光，窗外城市林荫大道和沿街橱窗缓缓后退，肩前斜跨一条浅色安全带', '光线': '柔和的自然光从车窗斜照在她右脸上', '背景总锁': '这辆高级轿车的奶白真皮副驾和车窗外树影', '负面词场景': ['车内'] },
+    { label: 'B 豪车·夜晚', '场景_地点与陈设': '夜晚的高级轿车副驾驶座，黑色真皮座椅带缝线，旁边是暗银色饰板和亮着的中控屏，车门氛围灯带泛着冷蓝色微光，窗外城市霓虹和路灯飞速滑过、化成大片虚化的彩色光斑', '光线': '冷调车内光与暖色路灯光在她的右脸上交替流过', '背景总锁': '夜晚这辆高级轿车的黑色真皮副驾、氛围灯带和窗外霓虹光斑', '负面词场景': ['车内', '夜晚'] },
+    { label: 'E 海边·黄昏', '场景_地点与陈设': '黄昏时分开在海边公路上的高级轿车副驾驶座，米棕色真皮座椅，车窗半开、海风轻轻吹动她的发丝，窗外是金色海面、晚霞和掠过的护栏与椰树，车内顶灯微亮', '光线': '暖橘色夕阳从车窗照在她右脸上', '背景总锁': '黄昏海面晚霞和这辆车内米棕色副驾', '负面词场景': ['车内'] },
+    { label: 'C 星巴克风咖啡店', '场景_地点与陈设': '下午的连锁咖啡店靠窗木桌位，身后是木质吧台、咖啡机和绿植，桌上放一杯墨绿色圆标纸杯装的拿铁和一块小蛋糕，玻璃窗外是街头行人，暖调木色和奶咖色氛围', '光线': '暖色吊灯和窗外自然光一起打在她脸上', '背景总锁': '这家咖啡店的靠窗木桌、吊灯和窗外街景', '负面词场景': ['咖啡店'] },
+    { label: 'D 写字楼清晨', '场景_地点与陈设': '清晨高层写字楼里的精品咖啡角，靠落地玻璃窗的高脚木桌，窗外是薄雾里的城市天际线和玻璃幕墙，桌上有一杯美式咖啡和一台合上的银色笔记本，环境干净明亮、极简高级', '光线': '冷白晨光从大窗照进来', '背景总锁': '这面落地窗、城市天际线和咖啡角木桌', '负面词场景': ['写字楼', '咖啡店'] },
+    { label: '备用 · 居家梳妆台', '场景_地点与陈设': '卧室飘窗旁的白色梳妆台，桌面摆着化妆刷筒、镜子和一盆小绿植，窗外是傍晚的小区楼群和树梢', '光线': '柔和的窗光打在她右脸上', '背景总锁': '这面梳妆台镜子和窗外楼群', '负面词场景': ['居家'] },
+    { label: '备用 · 高铁商务座', '场景_地点与陈设': '高铁商务座车厢里，深棕色真皮座椅、小桌板和半开的遮阳帘，窗外是飞速掠过的田野和电线杆', '光线': '车窗侧光照在她右脸上', '背景总锁': '高铁商务座车厢和窗外掠过的田野', '负面词场景': ['车内'] }
+  ];
+  const PROD_PRESETS = [
+    { label: '① 喷雾乳（当前，已过片）', '产品_瓶型': '细长方形喷雾瓶', '产品_包装': '瓶身从深藏青渐变到宝蓝，正面白色字"Z:SEA 海洋至尊""能量紧致精华喷雾乳"', '产品_开启状态': '蓝色按压喷头已经露出、没有瓶盖', '出料_触发': '把蓝色按压喷头贴近右颧骨按下一泵', '产品_简称': '喷雾瓶', '产品_局部特征': '蓝色喷头' },
+    { label: '② 软管素颜霜', '产品_瓶型': '白色细长软管', '产品_包装': '管身正面深绿色字"XX 素颜霜"、背面银色封尾', '产品_开启状态': '白色翻盖已经打开、斜口朝下', '出料_触发': '把软管口贴近右颧骨轻轻挤一下', '产品_简称': '软管', '产品_局部特征': '白色翻盖' },
+    { label: '③ 滴管精华', '产品_瓶型': '棕色玻璃滴管瓶', '产品_包装': '瓶身金棕色标签、白色字"XX 修护精华"', '产品_开启状态': '银色滴管胶头已经捏开、瓶盖放在一旁', '出料_触发': '捏着滴管在右颧骨上方滴两滴', '产品_简称': '精华瓶', '产品_局部特征': '银色滴管口' }
+  ];
+  const LINES_PRESETS = [
+    { label: '原版（已过片）', '口播_开场': '你看', '口播_点名': '我这个', '口播_数数': '一、二、三', '口播_收尾': '看，还用我多说吗？' },
+    { label: '备选 A（挑皮肤）', '口播_开场': '别眨眼', '口播_点名': '看这儿', '口播_数数': '一、二、三', '口播_收尾': '自己看这半张脸' },
+    { label: '备选 B（反差）', '口播_开场': '就这一下', '口播_点名': '看好了啊', '口播_数数': '一、二、三', '口播_收尾': '还问我好不好用？' },
+    { label: '全留空（无人声纯演示）', '口播_开场': '', '口播_点名': '', '口播_数数': '', '口播_收尾': '' }
+  ];
+  const PMT_SEEDS = [
+    {
+      '名称': '海洋至尊_公交女_15秒',
+      '场景_地点与陈设': '冬日公交车内靠窗座位，窗外飘雪，路边是积雪的行道树和灰色楼房，车内可见黄色扶手和蓝色座椅',
+      '光线': '冷调自然光从左侧车窗照进来',
+      '人物_年龄身份': '40岁左右中国女性',
+      '人物_发型': '黑发高高蓬松盘起',
+      '人物_妆容': '细挑眉、淡妆豆沙粉唇',
+      '人物_配饰': '',
+      '人物_服装': '黑色亮面羽绒服、领口一圈深棕色大毛领',
+      '前态理由': '',
+      '产品_瓶型': '细长方形喷雾瓶',
+      '产品_包装': '瓶身从深藏青渐变到宝蓝，正面白色字"Z:SEA 海洋至尊""能量紧致精华喷雾乳"',
+      '产品_开启状态': '蓝色按压喷头已经露出、没有瓶盖',
+      '出料_触发': '把蓝色按压喷头贴近右颧骨按下一泵',
+      '产品_简称': '喷雾瓶',
+      '产品_局部特征': '蓝色喷头',
+      '口播_开场': '你看', '口播_点名': '我这个', '口播_数数': '一、二、三', '口播_收尾': '看，还用我多说吗？',
+      '背景总锁': '冬日公交车窗边',
+      '负面词场景': []
+    },
+    {
+      '名称': '海洋至尊_豪车副驾A_15秒',
+      '场景_地点与陈设': '高级轿车副驾驶座，奶白色真皮座椅带菱格缝线，身旁是深棕色木纹中控台和银色饰条，全景天窗透进柔和天光，窗外城市林荫大道和沿街橱窗缓缓后退，肩前斜跨一条浅色安全带',
+      '光线': '柔和的自然光从车窗斜照在她右脸上',
+      '人物_年龄身份': '26岁左右的精致美女',
+      '人物_发型': '黑长直发披肩、一侧别在耳后',
+      '人物_妆容': '淡妆、豆沙粉唇',
+      '人物_配饰': '戴一对小巧金色耳钉',
+      '人物_服装': '米白色羊绒高领毛衣',
+      '前态理由': '刚熬过夜',
+      '产品_瓶型': '细长方形喷雾瓶',
+      '产品_包装': '瓶身从深藏青渐变到宝蓝，正面白色字"Z:SEA 海洋至尊""能量紧致精华喷雾乳"',
+      '产品_开启状态': '蓝色按压喷头已经露出、没有瓶盖',
+      '出料_触发': '把蓝色按压喷头贴近右颧骨按下一泵',
+      '产品_简称': '喷雾瓶',
+      '产品_局部特征': '蓝色喷头',
+      '口播_开场': '你看', '口播_点名': '我这个', '口播_数数': '一、二、三', '口播_收尾': '看，还用我多说吗？',
+      '背景总锁': '这辆高级轿车的奶白真皮副驾和车窗外树影',
+      '负面词场景': ['车内']
+    }
+  ];
+
+  let pmtList = [], persons = [], pmtEd = null, pmtEdVideoUrl = '', pmtEdFrameUrls = [], personUrls = {};
+  let pmtLoaded = false;
+  const fis = { mode: 'person', tmplId: '', selPersons: new Set(), selProds: new Set(), seenP: new Set(), seenPr: new Set(), results: [], busy: false, progress: '' };
+
+  function pmtBlankConfig(name) { const c = { 名称: name || '新提示词素材', 负面词场景: [] }; PMT_SLOT_KEYS.forEach(k => { if (k !== '名称') c[k] = ''; }); return c; }
+  function pmtConfig(src) {
+    const c = pmtBlankConfig((src && src.名称) || '新提示词素材');
+    if (src) { PMT_SLOT_KEYS.forEach(k => { if (src[k] != null) c[k] = src[k]; }); c.负面词场景 = Array.isArray(src.负面词场景) ? src.负面词场景.slice() : []; }
+    return c;
+  }
+  function pmtRenderMain(cfg) {
+    const c = pmtConfig(cfg);
+    let out = PMT_TPL.replace(/\{\{#([^{}]+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (m, k, body) => String(c[k] == null ? '' : c[k]).trim() ? body : '');
+    out = out.replace(/\{\{([^{}#/]+)\}\}/g, (m, k) => (c[k] != null && String(c[k]).trim() !== '') ? String(c[k]).trim() : m);
+    return out.replace(/[ \t]+\n/g, '\n').trim();
+  }
+  function pmtRenderNeg(cfg) {
+    const c = pmtConfig(cfg);
+    const extra = (c.负面词场景 || []).map(k => NEG_SCENE[k]).filter(Boolean);
+    return [NEG_COMMON].concat(extra).join('，');
+  }
+  async function pmtIdbAll() {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('prompts', 'readonly').objectStore('prompts').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error || new Error('读取提示词素材失败')); });
+  }
+  async function pmtIdbPut(rec) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('prompts', 'readwrite'); tx.objectStore('prompts').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error || new Error('提示词素材保存失败'));
+      tx.onabort = () => rej(tx.error || new Error('提示词素材保存被中止（可能浏览器空间不足）'));
+    });
+  }
+  async function pmtIdbDel(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const tx = db.transaction('prompts', 'readwrite'); tx.objectStore('prompts').delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error || new Error('删除提示词素材失败')); });
+  }
+  async function personIdbAll() {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const rq = db.transaction('persons', 'readonly').objectStore('persons').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error || new Error('读取人物素材失败')); });
+  }
+  async function personIdbPut(rec) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction('persons', 'readwrite'); tx.objectStore('persons').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error || new Error('人物素材保存失败'));
+      tx.onabort = () => rej(tx.error || new Error('人物素材保存被中止（可能浏览器空间不足）'));
+    });
+  }
+  async function personIdbDel(id) {
+    const db = await archOpen();
+    return await new Promise((res, rej) => { const tx = db.transaction('persons', 'readwrite'); tx.objectStore('persons').delete(id); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error || new Error('删除人物素材失败')); });
+  }
+
+  async function seedPmtLib() {
+    const now = Date.now();
+    for (let i = 0; i < PMT_SEEDS.length; i++) {
+      const cfg = pmtConfig(PMT_SEEDS[i]);
+      const rec = { id: 'pmt-seed-' + i, name: cfg.名称, config: cfg, main: pmtRenderMain(cfg), negative: pmtRenderNeg(cfg), video: null, frames: [], seeded: true, createdAt: now - (i + 1) * 1000, updatedAt: now - i };
+      await pmtIdbPut(rec);
+    }
+  }
+  async function refreshPmtLib() {
+    let all = [];
+    try { all = await pmtIdbAll(); } catch (e) { all = []; }
+    if (!all.length) { try { await seedPmtLib(); all = await pmtIdbAll(); } catch (e) { } }
+    pmtList = all.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    pmtLoaded = true;
+    if (!state.pmtId || !pmtList.some(a => a.id === state.pmtId)) state.pmtId = (pmtList[0] || {}).id || '';
+    selectPmt(state.pmtId);
+    renderPmtList(); renderFission();
+  }
+  function selectPmt(id) {
+    const rec = pmtList.find(a => a.id === id) || null;
+    pmtEd = rec;
+    if (rec) { state.pmtId = rec.id; saveSettings(); }
+    renderPmtList(); renderPmtEditor(); renderFission();
+  }
+  const persistPmtSoon = debounce(async () => {
+    if (!pmtEd) return;
+    pmtEd.updatedAt = Date.now();
+    try { await pmtIdbPut(pmtEd); } catch (e) { }
+  }, 500);
+  function pmtReleaseUrls() {
+    try { pmtEdFrameUrls.forEach(u => { if (u) URL.revokeObjectURL(u); }); } catch (e) { }
+    pmtEdFrameUrls = [];
+    if (pmtEdVideoUrl) { try { URL.revokeObjectURL(pmtEdVideoUrl); } catch (e) { } pmtEdVideoUrl = ''; }
+  }
+  function renderPmtList() {
+    const box = $('#pmtList'); if (!box) return;
+    box.innerHTML = pmtList.map(a => {
+      const isCur = pmtEd && a.id === pmtEd.id;
+      return `<div class="pk-asset${isCur ? ' on' : ''}" data-pmt="${esc(a.id)}">
+        <b>${esc(a.name || '未命名')}</b>
+        ${a.video && a.video.blob ? '<span class="tag-soft wchip">参考视频 ✓</span>' : ''}
+        ${a.id === state.pmtId ? '<span class="tag-soft">当前推荐</span>' : ''}
+        <button class="x" data-pmt-del="${esc(a.id)}" title="删除这条素材">×</button>
+      </div>`;
+    }).join('') || '<span class="hint">还没有提示词素材，点「＋ 新建提示词」建一条。</span>';
+  }
+  function renderPmtEditor() {
+    const box = $('#pmtEditor'); if (!box) return;
+    if (!pmtEd) { pmtReleaseUrls(); box.innerHTML = '<div class="hint">还没有提示词素材，点上方「＋ 新建提示词」创建一条（默认会带 15 秒涂抹主模板）。</div>'; return; }
+    const c = pmtEd.config || (pmtEd.config = pmtConfig({}));
+    if (pmtEd.main == null) pmtEd.main = pmtRenderMain(c);
+    if (pmtEd.negative == null) pmtEd.negative = pmtRenderNeg(c);
+    pmtReleaseUrls();
+    if (pmtEd.video && pmtEd.video.blob) { try { pmtEdVideoUrl = URL.createObjectURL(pmtEd.video.blob); } catch (e) { } }
+    pmtEdFrameUrls = (pmtEd.frames || []).map(f => { try { return f && f.blob ? URL.createObjectURL(f.blob) : ''; } catch (e) { return ''; } });
+    const opt = list => list.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join('');
+    const groups = PMT_GROUPS.map(g => `<div class="pk-grp"><h4>${esc(g.title)}</h4>${g.slots.map(([k, ph]) => `<div class="pk-f"><label>${esc(k)}</label><input class="inp" data-pk="${esc(k)}" value="${esc(c[k] || '')}" placeholder="${esc(ph || '')}" autocomplete="off" spellcheck="false"></div>`).join('')}${g.neg ? `<div class="pk-negs"><span class="hint">负面词场景追加：</span>${NEG_SCENE_KEYS.map(k => `<label class="pk-ck"><input type="checkbox" data-pk-neg="${k}" ${(c.负面词场景 || []).includes(k) ? 'checked' : ''}>${k}</label>`).join('')}</div>` : ''}</div>`).join('');
+    const hasVid = !!(pmtEd.video && pmtEd.video.blob);
+    const vidHtml = `<div class="pk-vid">
+      <div class="row between">
+        <b class="hint" style="flex:1">参考视频：由这条提示词做出来的成片，传进来自动抽帧，方便对照提示词与成片</b>
+        ${hasVid ? `<span class="row" style="gap:6px;flex-wrap:nowrap"><button class="tlink" data-pk-vid="toggle">看参考视频</button><button class="tlink" data-pk-vid="del">移除参考视频</button></span>` : `<label class="pill-btn line pk-up-inline" for="pmtVideoFile">上传参考视频<input id="pmtVideoFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" style="display:none"></label>`}
+      </div>
+      ${hasVid ? `<video id="pmtVideo" controls playsinline style="display:none;max-height:220px;width:auto;margin:6px auto 0;border-radius:12px;background:#000"></video><div class="pk-frames">${(pmtEd.frames || []).map((f, i) => `<img src="${pmtEdFrameUrls[i] || ''}" data-pk-frame="${i}" alt="" title="${fmtSec(f.t)}s">`).join('')}</div>` : ''}
+    </div>`;
+    box.innerHTML = `
+      <div class="pk-tools">
+        <input class="inp pk-name" id="pmtName" data-pk="名称" value="${esc(pmtEd.name || c.名称 || '')}" placeholder="提示词素材名称（例：海洋至尊_公交女_15秒）" autocomplete="off" spellcheck="false">
+        <button class="pill-btn line" data-pk-act="adopt">${state.pmtId === pmtEd.id ? '✓ 当前推荐' : '设为当前推荐'}</button>
+        <button class="pill-btn line" data-pk-act="copy-all">复制主提示词 + 负面词</button>
+        <button class="tlink" data-pk-act="del">删除这条</button>
+      </div>
+      <div class="pk-presets">
+        <select class="inp slim" data-pre="person" title="套用人物预设（人像库 原版 + A–E）"><option value="">人物预设…</option>${opt(PERSON_PRESETS)}</select>
+        <select class="inp slim" data-pre="scene" title="套用场景预设（场景 + 光线 + 背景总锁 + 负面词场景，成套替换）"><option value="">场景预设…</option>${opt(SCENE_PRESETS)}</select>
+        <select class="inp slim" data-pre="prod" title="套用产品 6 槽预设"><option value="">产品预设…</option>${opt(PROD_PRESETS)}</select>
+        <select class="inp slim" data-pre="lines" title="套用口播台词预设"><option value="">台词预设…</option>${opt(LINES_PRESETS)}</select>
+      </div>
+      <div class="pk-form">${groups}</div>
+      ${vidHtml}
+      <div class="pk-out">
+        <div class="pk-out-head"><span>推荐主提示词（由槽位自动生成；直接改也可以，改槽位会按槽位重算）</span><button class="tlink" data-pk-act="copy-main">复制主提示词</button></div>
+        <textarea class="inp" id="pmtMain" rows="10" spellcheck="false">${esc(pmtEd.main || '')}</textarea>
+        <div class="pk-out-head"><span>负面词（通用 + 勾选的场景追加）</span><button class="tlink" data-pk-act="copy-neg">复制负面词</button></div>
+        <textarea class="inp" id="pmtNeg" rows="3" spellcheck="false">${esc(pmtEd.negative || '')}</textarea>
+      </div>`;
+  }
+  function pmtRecompute() {
+    if (!pmtEd) return;
+    pmtEd.name = (pmtEd.config.名称 || pmtEd.name || '未命名').trim();
+    pmtEd.main = pmtRenderMain(pmtEd.config);
+    pmtEd.negative = pmtRenderNeg(pmtEd.config);
+    const m = $('#pmtMain'); if (m) m.value = pmtEd.main;
+    const n = $('#pmtNeg'); if (n) n.value = pmtEd.negative;
+    pmtEd.updatedAt = Date.now();
+    persistPmtSoon();
+  }
+  function applyPmtPreset(kind, preset) {
+    if (!pmtEd || !preset) return;
+    const c = pmtEd.config;
+    Object.keys(preset).forEach(k => { if (k !== 'label') c[k] = Array.isArray(preset[k]) ? preset[k].slice() : preset[k]; });
+    pmtRecompute();
+    $$('#pmtEditor [data-pk]').forEach(inp => { const k = inp.dataset.pk; if (k in preset) inp.value = c[k] != null ? c[k] : ''; });
+    $$('#pmtEditor input[data-pk-neg]').forEach(ck => { ck.checked = (c.负面词场景 || []).includes(ck.dataset.pkNeg); });
+    renderPmtList();
+    toast('已套用预设：' + (preset.label || kind));
+  }
+  async function newPmt() {
+    const base = pmtEd && pmtEd.config ? pmtConfig(pmtEd.config) : pmtConfig(PMT_SEEDS[0]);
+    base.名称 = '新提示词素材';
+    const rec = { id: 'pmt' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: base.名称, config: base, main: pmtRenderMain(base), negative: pmtRenderNeg(base), video: null, frames: [], createdAt: Date.now(), updatedAt: Date.now() };
+    try { await pmtIdbPut(rec); } catch (e) { toast('保存失败：' + ((e && e.message) || e)); return; }
+    pmtList.unshift(rec);
+    selectPmt(rec.id);
+    toast('已新建一条提示词素材（改槽位自动保存）');
+  }
+  async function deletePmt(id) {
+    try { await pmtIdbDel(id); } catch (e) { }
+    pmtList = pmtList.filter(a => a.id !== id);
+    if (state.pmtId === id) state.pmtId = (pmtList[0] || {}).id || '';
+    if (pmtEd && pmtEd.id === id) pmtEd = null;
+    if (pmtList.length) selectPmt(state.pmtId); else { renderPmtList(); renderPmtEditor(); renderFission(); }
+  }
+  async function pmtAct(kind) {
+    if (!pmtEd) return;
+    if (kind === 'adopt') { state.pmtId = pmtEd.id; saveSettings(); renderPmtList(); renderPmtEditor(); renderFission(); toast('已设为当前推荐提示词（裂变默认用它当模板）'); return; }
+    if (kind === 'del') { deletePmt(pmtEd.id); return; }
+    if (kind === 'copy-main') { await copyText(pmtEd.main || ''); toast('已复制主提示词'); return; }
+    if (kind === 'copy-neg') { await copyText(pmtEd.negative || ''); toast('已复制负面词'); return; }
+    if (kind === 'copy-all') { await copyText(`【标题】${pmtEd.name}\n【主提示词】\n${pmtEd.main || ''}\n\n【负面词】\n${pmtEd.negative || ''}`); toast('已复制主提示词 + 负面词'); return; }
+  }
+  async function addPmtVideo(files) {
+    if (!pmtEd) return;
+    const f = Array.from(files || []).find(x => /^video\//.test(x.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(x.name || ''));
+    if (!f) { toast('请选择视频文件（mp4 / mov / webm）'); return; }
+    toast('正在读取参考视频并抽帧…');
+    try {
+      const r = await extractVideoFrames(f, 6, 720);
+      pmtEd.video = { blob: f, name: f.name || '参考视频', duration: r.duration };
+      pmtEd.frames = r.frames;
+      pmtEd.updatedAt = Date.now();
+      await pmtIdbPut(pmtEd);
+      renderPmtEditor(); renderPmtList();
+      toast('参考视频已存入这条提示词素材（抽了 ' + r.frames.length + ' 帧）');
+    } catch (e) { toast('参考视频读取失败：' + ((e && e.message) || e)); }
+  }
+
+  /* ---------- 人物素材（只存照片 + 名字） ---------- */
+  async function refreshPersons() {
+    let all = [];
+    try { all = await personIdbAll(); } catch (e) { all = []; }
+    persons = all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    renderPersons();
+  }
+  function fisAutoPick() {
+    persons.forEach(p => { if (!fis.seenP.has(p.id)) { fis.seenP.add(p.id); fis.selPersons.add(p.id); } });
+    prods.forEach(p => { if (!fis.seenPr.has(p.id)) { fis.seenPr.add(p.id); fis.selProds.add(p.id); } });
+  }
+  function renderPersons() {
+    const g = $('#personGrid'); if (!g) return;
+    fisAutoPick();
+    try { Object.values(personUrls).forEach(u => { if (u) URL.revokeObjectURL(u); }); } catch (e) { }
+    personUrls = {};
+    g.innerHTML = persons.map(p => {
+      let u = '';
+      if (p.blob) { try { u = URL.createObjectURL(p.blob); personUrls[p.id] = u; } catch (e) { } }
+      const on = fis.selPersons.has(p.id);
+      return `<div class="pcard pk-pcard${on ? ' on' : ''}" data-person="${esc(p.id)}" title="点击勾选 / 取消（用于批量裂变）">
+        <div class="pic">${u ? `<img src="${u}" alt="">` : ''}<button class="rm" data-person-del="${esc(p.id)}" title="删除">×</button><span class="pk-chk">${on ? '✓' : '+'}</span></div>
+        <input class="pk-pname" data-person-name="${esc(p.id)}" value="${esc(p.name || '')}" placeholder="名字" autocomplete="off" spellcheck="false">
+      </div>`;
+    }).join('');
+    const emp = $('#emptyPerson'); if (emp) emp.style.display = persons.length ? 'none' : 'block';
+    renderFission();
+  }
+  async function addPersons(files) {
+    const list = Array.from(files || []).filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|bmp)$/i.test(f.name || ''));
+    if (!list.length) { toast('没有可用的图片文件'); return; }
+    let ok = 0;
+    for (const f of list) {
+      const now = Date.now();
+      const rec = { id: 'psn' + now.toString(36) + Math.random().toString(36).slice(2, 6), name: cleanName(f.name).slice(0, 12) || '人物', blob: f, slots: null, createdAt: now, updatedAt: now };
+      try { await personIdbPut(rec); ok++; } catch (e) { toast('人物照片保存失败'); }
+    }
+    await refreshPersons();
+    if (ok) toast(`已存入 ${ok} 张人物照片（只存照片和名字，不做固定槽位）`);
+  }
+  async function deletePerson(id) {
+    try { await personIdbDel(id); } catch (e) { }
+    fis.selPersons.delete(id); fis.seenP.delete(id);
+    persons = persons.filter(p => p.id !== id);
+    renderPersons();
+    toast('已删除人物素材');
+  }
+  async function togglePerson(id) {
+    const on = !fis.selPersons.has(id);
+    if (on) fis.selPersons.add(id); else fis.selPersons.delete(id);
+    const p = persons.find(x => x.id === id); if (p) { p.updatedAt = Date.now(); }
+    renderPersons();
+  }
+
+  /* ---------- 批量裂变（两条线：人像线换人物 / 产品线换产品） ---------- */
+  const SYS_PERSON_SLOTS = '你是人物造型分析助手。请根据这张人物照片，写出可直接填进短视频提示词的人物槽位，只描述照片里能看到的内容，不要写真实姓名、职业或明星身份。输出 JSON：{"人物_年龄身份":"约XX岁左右+气质，如 26岁左右的清甜美女","人物_发型":"长度+卷直+怎么别/刘海","人物_妆容":"妆感+唇色","人物_配饰":"一件就够，没有就留空","人物_服装":"颜色+材质+领型，看不清就写照片里最接近的日常穿法","前态理由":"从 熬夜/加班/晒后/换季/晨起 里选一个最合适的"}。全部中文，每个字段不超过 30 字，不要代码块。';
+  const SYS_PROD_SLOTS = '你是电商产品包装分析助手。请根据这张产品图（以及可选的产品备注），写出可直接填进 15 秒涂抹视频提示词的产品 6 槽，只写图里能看清的，看不清的字用□代替，不要编造。输出 JSON：{"产品_瓶型":"形状+材质+颜色，如 细长方形白色喷雾瓶","产品_包装":"瓶身颜色/渐变 + 正面文字（用引号原样写）","产品_开启状态":"此刻盖子在不在、喷头/泵头/管口长什么样","出料_触发":"把【什么】贴近右颧骨+怎么出料，如 把蓝色按压喷头贴近右颧骨按下一泵","产品_简称":"2–4字，如 喷雾瓶","产品_局部特征":"总锁里要说清的那个部件，如 蓝色喷头"}。全部中文，不要代码块。';
+  async function aiPersonSlots(p) {
+    const url = await blobToJpegDataURL(p.blob, 720, 0.82);
+    const text = await chatCompletion([{ role: 'system', content: SYS_PERSON_SLOTS }, { role: 'user', content: [{ type: 'text', text: '人物素材：' + (p.name || '未命名') + '。请输出这个人的 6 个人物槽位 JSON。' }, { type: 'image_url', image_url: { url } }] }]);
+    const obj = parseJsonLoose(text);
+    if (!obj) throw new Error('AI 返回无法解析');
+    const out = {};
+    ['人物_年龄身份', '人物_发型', '人物_妆容', '人物_配饰', '人物_服装', '前态理由'].forEach(k => { if (obj[k] != null) out[k] = String(obj[k]).trim(); });
+    if (!out['人物_年龄身份']) throw new Error('AI 没返回人物槽位');
+    return out;
+  }
+  async function aiProductSlots(pr, blob) {
+    const url = await blobToJpegDataURL(blob, 720, 0.84);
+    const text = await chatCompletion([{ role: 'system', content: SYS_PROD_SLOTS }, { role: 'user', content: [{ type: 'text', text: `产品名称：${pr.name || '未命名'}${pr.note ? '\n产品备注 / 锚点：' + pr.note : ''}。请输出这个产品的 6 个产品槽位 JSON。` }, { type: 'image_url', image_url: { url } }] }]);
+    const obj = parseJsonLoose(text);
+    if (!obj) throw new Error('AI 返回无法解析');
+    const out = {};
+    ['产品_瓶型', '产品_包装', '产品_开启状态', '出料_触发', '产品_简称', '产品_局部特征'].forEach(k => { if (obj[k] != null) out[k] = String(obj[k]).trim(); });
+    if (!out['产品_瓶型']) throw new Error('AI 没返回产品槽位');
+    return out;
+  }
+  function prodCoverBlob(pr) {
+    if (!pr) return null;
+    if (pr.white && pr.white.blob) return pr.white.blob;
+    const a = (pr.angles || []).find(x => x && x.blob);
+    return a ? a.blob : null;
+  }
+  function renderFission() {
+    const body = $('#fisBody'), outBox = $('#fisOut'); if (!body) return;
+    $$('#fisMode button').forEach(b => b.classList.toggle('on', b.dataset.fmode === fis.mode));
+    fisAutoPick();
+    const tmpls = pmtList;
+    if (!fis.tmplId || !tmpls.some(t => t.id === fis.tmplId)) fis.tmplId = state.pmtId || (tmpls[0] && tmpls[0].id) || '';
+    const tmplSel = tmpls.length
+      ? `<select class="inp slim" id="fisTmpl" title="用哪条提示词素材当裂变模板（只换人物 / 只换产品，其余槽位沿用模板）">${tmpls.map(t => `<option value="${esc(t.id)}" ${t.id === fis.tmplId ? 'selected' : ''}>模板：${esc(t.name || '未命名')}</option>`).join('')}</select>`
+      : '<span class="hint">还没有提示词素材：在上面点「＋ 新建提示词」建一条当模板。</span>';
+    let picks = '';
+    if (fis.mode === 'person') {
+      picks = persons.length
+        ? `<div class="fis-picks">${persons.map(p => `<button type="button" class="fis-pick${fis.selPersons.has(p.id) ? ' on' : ''}" data-fis-person="${esc(p.id)}">${esc(p.name || '人物')}</button>`).join('')}</div>`
+        : '<div class="hint">还没有人物照片：点上面「上传人物照片」存进来，再回来勾选。</div>';
+    } else {
+      picks = prods.length
+        ? `<div class="fis-picks">${prods.map(p => `<button type="button" class="fis-pick${fis.selProds.has(p.id) ? ' on' : ''}" data-fis-prod="${esc(p.id)}">${esc(p.name || '未命名产品')}</button>`).join('')}</div>`
+        : '<div class="hint">产品库还是空的：到左侧「04 产品库」录入产品后再来勾选。</div>';
+    }
+    const n = fis.mode === 'person' ? fis.selPersons.size : fis.selProds.size;
+    const tip = fis.mode === 'person'
+      ? '人像线：勾选 N 个人物素材 → 出 N 条提示词；AI 看人物照片填人物 6 槽，场景 / 产品 / 口播沿用模板'
+      : '产品线：勾选 N 个产品 → 出 N 条提示词；AI 看产品图填产品 6 槽，人物 / 场景 / 口播沿用模板';
+    body.innerHTML = `<div class="fis-bar">${tmplSel}
+        <button class="pill-btn ink" data-fis-run ${fis.busy ? 'disabled' : ''}>${fis.busy ? '裂变中… ' + esc(fis.progress || '') : `生成裂变提示词（${n} 条）`}</button>
+        <span class="hint" style="flex:1;min-width:180px">${tip}</span>
+      </div>${picks}`;
+    if (outBox) {
+      outBox.innerHTML = fis.results.length
+        ? `<div class="fis-bar"><b class="card-title">裂变结果 · ${fis.results.length} 条</b><span style="flex:1"></span><button class="pill-btn line" id="fisCopyAll">复制全部</button><button class="pill-btn line" id="fisDl">下载 TXT</button><button class="tlink" id="fisClear">清空</button></div>`
+          + fis.results.map((r, i) => `<div class="fis-row"><h5>${esc(r.title)}</h5><textarea class="inp" data-fis-main="${i}" rows="6" spellcheck="false">${esc(r.main)}</textarea><div class="fis-neg-row"><textarea class="inp" data-fis-neg="${i}" rows="2" spellcheck="false">${esc(r.negative)}</textarea><button class="tlink" data-fis-copy="${i}">复制这条</button></div></div>`).join('')
+        : '';
+    }
+  }
+  function fisAllText() { return fis.results.map(r => `# ${r.title}\n【主提示词】\n${r.main}\n\n【负面词】\n${r.negative}`).join('\n\n'); }
+  async function runFission() {
+    if (fis.busy) return;
+    const tmpl = pmtList.find(a => a.id === (fis.tmplId || state.pmtId)) || pmtList[0];
+    if (!tmpl) { toast('先在上面建一条提示词素材当模板'); return; }
+    const base = pmtConfig(tmpl.config);
+    const mode = fis.mode;
+    const ids = mode === 'person' ? Array.from(fis.selPersons) : Array.from(fis.selProds);
+    if (!ids.length) { toast(mode === 'person' ? '先勾选至少一个人物素材' : '先勾选至少一个产品'); return; }
+    fis.busy = true; fis.results = [];
+    renderFission();
+    const out = [];
+    try {
+      for (let i = 0; i < ids.length; i++) {
+        fis.progress = `${i + 1}/${ids.length}`; renderFission();
+        const id = ids[i];
+        const ent = mode === 'person' ? persons.find(x => x.id === id) : prods.find(x => x.id === id);
+        if (!ent) continue;
+        const label = ent.name || (mode === 'person' ? '人物' : '产品');
+        try {
+          let slots = null;
+          if (mode === 'person') {
+            slots = (ent.slots && Object.keys(ent.slots).length) ? ent.slots : null;
+            if (!slots) {
+              if (!state.ai.key) throw new Error('需要先配置 Gemini Key 才能看照片填人物槽位');
+              slots = await aiPersonSlots(ent);
+              ent.slots = slots; ent.updatedAt = Date.now();
+              try { await personIdbPut(ent); } catch (e) { }
+            }
+          } else {
+            slots = (ent.fisSlots && Object.keys(ent.fisSlots).length) ? ent.fisSlots : null;
+            if (!slots) {
+              if (!state.ai.key) throw new Error('需要先配置 Gemini Key 才能看产品图填产品槽位');
+              const b = prodCoverBlob(ent);
+              if (!b) throw new Error('这个产品还没有图片，先在 04 产品库补一张角度图');
+              slots = await aiProductSlots(ent, b);
+              ent.fisSlots = slots; ent.updatedAt = Date.now();
+              try { await prodIdbPut(ent); } catch (e) { }
+            }
+          }
+          const cfg = Object.assign(pmtConfig(base), slots, { 名称: (base.名称 || '提示词') + ' · ' + label });
+          out.push({ title: cfg.名称, main: pmtRenderMain(cfg), negative: pmtRenderNeg(cfg) });
+        } catch (e) {
+          out.push({ title: (base.名称 || '提示词') + ' · ' + label, main: '生成失败：' + ((e && e.message) || e), negative: '' });
+        }
+      }
+      fis.results = out;
+      const okN = out.filter(r => !/^生成失败/.test(r.main)).length;
+      toast(okN ? `已裂变 ${okN} 条提示词${out.length > okN ? `，${out.length - okN} 条失败（看结果里的原因）` : ''}` : '没有生成成功，请看结果里的失败原因');
+    } finally { fis.busy = false; fis.progress = ''; renderFission(); }
+  }
+
+  function bindPersonKit() {
+    const kit = $('#personKit'); if (!kit) return;
+    kit.addEventListener('click', async e => {
+      const t = e.target;
+      if (t.closest('#pmtNew')) { newPmt(); return; }
+      const delP = t.closest('[data-pmt-del]'); if (delP) { e.stopPropagation(); deletePmt(delP.dataset.pmtDel); return; }
+      const cardP = t.closest('[data-pmt]'); if (cardP) { selectPmt(cardP.dataset.pmt); return; }
+      const act = t.closest('[data-pk-act]'); if (act) { pmtAct(act.dataset.pkAct); return; }
+      const vAct = t.closest('[data-pk-vid]');
+      if (vAct && pmtEd) {
+        if (vAct.dataset.pkVid === 'del') {
+          pmtEd.video = null; pmtEd.frames = []; pmtEd.updatedAt = Date.now();
+          try { await pmtIdbPut(pmtEd); } catch (er) { }
+          renderPmtEditor(); renderPmtList(); toast('已移除参考视频');
+        } else if (vAct.dataset.pkVid === 'toggle') {
+          const v = $('#pmtVideo');
+          if (v && pmtEdVideoUrl) {
+            if (v.style.display === 'none') { v.src = pmtEdVideoUrl; v.style.display = 'block'; v.play().catch(() => { }); vAct.textContent = '收起参考视频'; }
+            else { try { v.pause(); } catch (er) { } v.style.display = 'none'; vAct.textContent = '看参考视频'; }
+          }
+        }
+        return;
+      }
+      const frame = t.closest('img[data-pk-frame]');
+      if (frame && pmtEd) {
+        const i = +frame.dataset.pkFrame; const f = (pmtEd.frames || [])[i];
+        if (f) openLightbox(pmtEdFrameUrls[i], (pmtEd.name || '提示词') + ' · 参考视频第 ' + (i + 1) + ' 帧', fmtSec(f.t) + 's', '由这条提示词做出来的成片参考帧');
+        return;
+      }
+      const pDel = t.closest('[data-person-del]'); if (pDel) { e.stopPropagation(); deletePerson(pDel.dataset.personDel); return; }
+      const pCard = t.closest('[data-person]'); if (pCard) { if (t.closest('input')) return; togglePerson(pCard.dataset.person); return; }
+      const fp = t.closest('[data-fis-person]'); if (fp) { const id = fp.dataset.fisPerson; if (fis.selPersons.has(id)) fis.selPersons.delete(id); else fis.selPersons.add(id); renderPersons(); return; }
+      const fq = t.closest('[data-fis-prod]'); if (fq) { const id = fq.dataset.fisProd; if (fis.selProds.has(id)) fis.selProds.delete(id); else fis.selProds.add(id); renderFission(); return; }
+      if (t.closest('[data-fis-run]')) { runFission(); return; }
+      const fc = t.closest('[data-fis-copy]');
+      if (fc) { const r = fis.results[+fc.dataset.fisCopy]; if (r) { await copyText(`【标题】${r.title}\n【主提示词】\n${r.main}\n\n【负面词】\n${r.negative}`); toast('已复制这条裂变提示词'); } return; }
+      if (t.closest('#fisCopyAll')) { if (!fis.results.length) return; await copyText(fisAllText()); toast(`已复制全部 ${fis.results.length} 条裂变提示词`); return; }
+      if (t.closest('#fisDl')) {
+        if (!fis.results.length) return;
+        downloadBlob(new Blob([fisAllText()], { type: 'text/plain;charset=utf-8' }), `批量裂变提示词_${fis.results.length}条.txt`);
+        return;
+      }
+      if (t.closest('#fisClear')) { fis.results = []; renderFission(); return; }
+    });
+    kit.addEventListener('change', e => {
+      const pre = e.target.closest('select[data-pre]');
+      if (pre) {
+        const kind = pre.dataset.pre;
+        const list = kind === 'person' ? PERSON_PRESETS : kind === 'scene' ? SCENE_PRESETS : kind === 'prod' ? PROD_PRESETS : LINES_PRESETS;
+        if (pmtEd && pre.value !== '') applyPmtPreset(kind, list[+pre.value]);
+        pre.value = ''; return;
+      }
+      if (e.target.id === 'fisTmpl') { fis.tmplId = e.target.value; return; }
+      if (e.target.id === 'pmtVideoFile') { const arr = Array.from(e.target.files || []); e.target.value = ''; if (arr.length) addPmtVideo(arr); return; }
+      if (e.target.id === 'personFiles') { const arr = Array.from(e.target.files || []); e.target.value = ''; if (arr.length) addPersons(arr); return; }
+      const neg = e.target.closest('input[data-pk-neg]');
+      if (neg && pmtEd) {
+        const k = neg.dataset.pkNeg; const arr = pmtEd.config.负面词场景 || (pmtEd.config.负面词场景 = []);
+        const i = arr.indexOf(k);
+        if (neg.checked && i < 0) arr.push(k);
+        if (!neg.checked && i >= 0) arr.splice(i, 1);
+        pmtRecompute(); return;
+      }
+    });
+    kit.addEventListener('input', e => {
+      const pk = e.target.closest('[data-pk]');
+      if (pk && pmtEd) {
+        const k = pk.dataset.pk; pmtEd.config[k] = pk.value;
+        if (k === '名称') { pmtEd.name = pk.value.trim() || '未命名'; renderPmtList(); }
+        pmtRecompute(); return;
+      }
+      if (e.target.id === 'pmtMain' && pmtEd) { pmtEd.main = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
+      if (e.target.id === 'pmtNeg' && pmtEd) { pmtEd.negative = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
+      const pn = e.target.closest('[data-person-name]');
+      if (pn) {
+        const p = persons.find(x => x.id === pn.dataset.personName);
+        if (p) { p.name = pn.value.trim() || '人物'; p.updatedAt = Date.now(); personIdbPut(p).catch(() => { }); renderFission(); }
+        return;
+      }
+      const fm = e.target.closest('[data-fis-main]'); if (fm) { const r = fis.results[+fm.dataset.fisMain]; if (r) r.main = fm.value; return; }
+      const fn = e.target.closest('[data-fis-neg]'); if (fn) { const r = fis.results[+fn.dataset.fisNeg]; if (r) r.negative = fn.value; return; }
+    });
+    const fisMode = $('#fisMode');
+    if (fisMode) fisMode.addEventListener('click', e => {
+      const b = e.target.closest('button[data-fmode]'); if (!b) return;
+      fis.mode = b.dataset.fmode === 'product' ? 'product' : 'person';
+      renderFission();
+    });
+  }
+
   function init() {
     // 主题（浅 / 深）
     try {
@@ -4291,6 +4962,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
     // 02：替换产品 / 替换人像
     applyReplaceMode(state.replaceMode, { silent: true });
+    bindPersonKit();
+    refreshPmtLib().catch(() => { });
+    refreshPersons().catch(() => { });
     const s2ModeEl = $('#s2Mode');
     if (s2ModeEl) s2ModeEl.addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b) switchReplaceMode(b.dataset.mode); });
 
