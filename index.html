@@ -603,6 +603,17 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .fis-neg-row textarea{flex:1}
 .fis-neg-row .tlink{flex:none;font-size:10.5px;padding-top:4px}
 
+/* ===== 05 模板页 + 场景裂变（2026-12-31） ===== */
+#tplPage .pk-editor{max-width:1180px}
+#tplPage .pk-assets{margin-bottom:10px}
+#tplPage .pk-form{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.pk-grp textarea{font-size:11.5px;line-height:1.65}
+.fis-scene-inp{flex:1;min-width:180px;width:auto!important;max-width:320px}
+.fis-lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;color:var(--muted);margin:6px 0 3px}
+.fis-lbl .tlink{font-size:10.5px}
+.fis-row h5{margin-bottom:2px}
+.fis-row .yh-box{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -616,6 +627,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <button class="side-item" data-view="work" title="操作台：拆产品 / 人像关键帧 · 替换产品 / 替换人像 · 提示词 · 出图出视频"><i>02</i><div><b>操作台</b><span>拆帧 · 提示词 · 出图</span></div></button>
       <button class="side-item" data-view="lib" title="成片存档：操作台确认存入的图片和视频"><i>03</i><div><b>成片存档</b><span>已确认存入的图片 / 视频</span></div><b class="side-count" id="libCount">0</b></button>
       <button class="side-item" data-view="prod" title="产品库：录入产品与多种拍摄角度，一键转白底图，质感视频 → 质感提示词"><i>04</i><div><b>产品库</b><span>多角度 · 白底图 · 质感库</span></div><b class="side-count" id="prodCountNav">0</b></button>
+      <button class="side-item" data-view="tpl" title="提示词模板：只固定皮肤质感（抹前 / 抹后），人物 / 场景 / 产品 / 口播都是槽位，在 02 选参考图直接用"><i>05</i><div><b>模板</b><span>皮肤固定 · 19 槽位</span></div><b class="side-count" id="pmtCountNav">0</b></button>
     </nav>
     <div class="side-foot">
       <div class="side-pills">
@@ -789,12 +801,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <div class="person-kit" id="personKit">
               <div class="pk-sec" data-pm-only>
                 <div class="pk-head">
-                  <b>推荐提示词素材</b>
-                  <span class="hint">固定 15 秒涂抹主模板 → 槽位生成「主提示词 + 负面词」，当作素材存起来，改槽位自动保存；由这条提示词做出来的视频可以传进来当参考视频（自动抽帧对照）。</span>
-                  <button class="pill-btn line" id="pmtNew" style="padding:5px 12px;font-size:11px">＋ 新建提示词</button>
+                  <b>提示词模板</b>
+                  <span class="hint">只固定皮肤质感（抹前 / 抹后）；人物、场景、产品都不固定，给参考图后 AI 会结合模板自动调整。模板本身在左侧「05 模板」里随时调，这里点一下直接用。</span>
+                  <button class="tlink" id="pmtGoTpl" title="去 05 模板 调整模板内容（槽位 / 预设 / 参考视频）">去 05 模板 调整 →</button>
                 </div>
-                <div class="pk-assets" id="pmtList"></div>
-                <div class="pk-editor" id="pmtEditor"></div>
+                <div class="pk-assets" id="pmtPick"></div>
               </div>
 
               <div class="pk-sec" data-pm-only>
@@ -811,10 +822,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
                 <div class="pk-head">
                   <b>批量裂变</b>
                   <div class="seg s2-mode" id="fisMode" role="tablist" aria-label="裂变线">
-                    <button type="button" class="on" data-fmode="person">人像线 · 换人物</button>
+                    <button type="button" class="on" data-fmode="scene">场景裂变 · 3 条变体</button>
                     <button type="button" data-fmode="product">产品线 · 换产品</button>
                   </div>
-                  <span class="hint">两条线共用 01 拆镜和这一份模板：人像线换人物、产品线换产品，其余槽位沿用模板，一条一张成片。</span>
+                  <span class="hint">场景不固定：给一个场景（例：轿车车内）→ 裂变 3 条同场景不同变体（座椅、窗外、左右座角度）；人物固定用参考图人物；结果可直接出图，再「生成图 + 产品照片」出视频。</span>
                 </div>
                 <div id="fisBody"></div>
                 <div id="fisOut"></div>
@@ -1057,6 +1068,23 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <button class="tlink lib-del" id="texDelete">删除</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面 05：模板（提示词模板：固定皮肤质感 + 槽位） ============ -->
+    <section class="view libpage" id="tplPage" aria-hidden="true">
+      <header class="lib-top">
+        <div class="lib-brand">
+          <div class="lib-title"><b>提示词模板</b><span>只固定皮肤质感（抹前素颜 / 抹完后）；人物、场景、产品、口播都是槽位、不固定。模板在这里随时调，到 02 操作台点一下直接用，给了参考图后 AI 会结合模板自动填槽位。</span></div>
+        </div>
+        <div class="lib-tools">
+          <button class="pill-btn line" id="pmtBackWork">← 去 02 操作台直接用</button>
+          <button class="pill-btn ink" id="pmtNewTop">＋ 新建模板</button>
+        </div>
+      </header>
+      <div class="lib-scroll">
+        <div class="pk-assets" id="pmtList"></div>
+        <div class="pk-editor" id="pmtEditor"></div>
       </div>
     </section>
 
@@ -2005,9 +2033,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       : '保留镜头 + 产品图齐了就自动生成：一段图片提示词 + 一段视频提示词，全中文';
     // 人像线工具区：推荐提示词素材 / 人物素材 只在「替换人像」显示；批量裂变两条线都显示
     $$('#personKit [data-pm-only]').forEach(el => { el.style.display = person ? '' : 'none'; });
-    fis.mode = person ? 'person' : 'product';
+    fis.mode = person ? 'scene' : 'product';
     if ($('#fisMode')) $$('#fisMode button').forEach(b => b.classList.toggle('on', b.dataset.fmode === fis.mode));
     if ($('#fisBody')) renderFission();
+    renderPmtPick();
     if (!(opts && opts.silent)) { saveSettings(); scheduleArchive(); }
     updateAnchorTag();
     refreshAiUi();
@@ -2738,8 +2767,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       try {
         const images = [await blobToJpegDataURL(s.blob, 1280, 0.9)];
         for (const p of state.productImgs.slice(0, 4)) images.push(await blobToJpegDataURL(p.blob, 800, 0.88));
-        const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'image', prompt, images, aspect: aspectOfShot(s), resolution: '2k', count: 1, subType: YH_IMG_SUB }) }, 240000);
-        if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
+        const r = await fisTaskPost({ kind: 'image', prompt, images, aspect: aspectOfShot(s), resolution: '2k', count: 1, subType: YH_IMG_SUB });
         y.imgId = r.recordId; y.imgModel = (r.model && r.model.name) || ''; y.imgStatus = 'running';
         refreshYhBox(s); toast('已提交亦画出图：' + (y.imgModel || '生成中'));
         pollYh(s, 'img', r.recordId);
@@ -2755,8 +2783,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!prompt) { toast('先生成或填写视频提示词'); return; }
     y.vidErr = ''; y.vidResults = []; y.vidSaved = []; y.vidStatus = 'uploading'; refreshYhBox(s);
     try {
-      const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'video', prompt, images: [y.imgResults[0]], aspect: aspectOfShot(s), resolution: '1080p', duration: 5, count: 1, subType: YH_VID_SUB }) }, 240000);
-      if (!r || !r.ok) throw new Error((r && r.error) || '提交失败');
+      const r = await fisTaskPost({ kind: 'video', prompt, images: [y.imgResults[0]], aspect: aspectOfShot(s), resolution: '1080p', duration: 5, count: 1, subType: YH_VID_SUB });
       y.vidId = r.recordId; y.vidModel = (r.model && r.model.name) || ''; y.vidStatus = 'running';
       refreshYhBox(s); toast('已提交亦画视频：' + (y.vidModel || '生成中'));
       pollYh(s, 'vid', r.recordId);
@@ -3076,7 +3103,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     toast('已删除存档');
   }
   /* ---------- 左侧四个页面：01 读档 / 02 操作台 / 03 成片存档 / 04 产品库 ---------- */
-  const VIEW_IDS = { arch: 'homePage', work: 'viewWork', lib: 'libPage', prod: 'prodPage' };
+  const VIEW_IDS = { arch: 'homePage', work: 'viewWork', lib: 'libPage', prod: 'prodPage', tpl: 'tplPage' };
   let curView = 'arch';
   function go(view) {
     if (!VIEW_IDS[view]) view = 'arch';
@@ -3099,6 +3126,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     } else if (view === 'prod') {
       refreshProdLib().catch(() => { });
       refreshTexLib().catch(() => { });
+    } else if (view === 'tpl') {
+      refreshPmtLib().catch(() => { });
+      renderPmtPick();
     } else if (view === 'work' && prev !== 'work') {
       // 切回操作台时保持滚动位置；无需重绘
     }
@@ -4457,14 +4487,17 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
              + 人物素材（只存照片 + 名字）
              + 批量裂变（人像线 · 换人物 / 产品线 · 换产品）
      ========================================================= */
-  const PMT_TPL = `竖屏9:16，手机前置手持自拍近景，脸部占画面约2/3，真实手机拍摄质感，轻微手持晃动和轻微噪点，无美颜滤镜。{{场景_地点与陈设}}，{{光线}}。{{人物_年龄身份}}，{{人物_发型}}，{{人物_妆容}}{{#人物_配饰}}，{{人物_配饰}}{{/人物_配饰}}，身穿{{人物_服装}}。涂之前是{{#前态理由}}{{前态理由}}的{{/前态理由}}素颜、皮肤偏干偏暗：双眼下方各有两条清晰可见的弧形细纹（不笑也看得见，笑起来更深），眼下皮肤略微松弛、有轻微浮起的小眼袋，没有黑眼圈；两颊干燥、肤色暗沉发黄不均，鼻翼和两颊毛孔可见，嘴角两侧有淡淡法令纹，额头有浅浅抬头纹。她右手拿着一支{{产品_瓶型}}：{{产品_包装}}，{{产品_开启状态}}。全程一镜到底，不切镜头、不跳帧、不变速，每个手部动作都有完整中间过程，手不凭空出现、不瞬移。
+  // 固定皮肤质感：模板里唯一固定的部分（抹前素颜皮肤 / 抹完后的皮肤）；人物、场景、产品全都是不固定的槽位
+  const SKIN_BEFORE = '皮肤偏干偏暗：双眼下方各有两条清晰可见的弧形细纹（不笑也看得见，笑起来更深），眼下皮肤略微松弛、有轻微浮起的小眼袋，没有黑眼圈；两颊干燥、肤色暗沉发黄不均，鼻翼和两颊毛孔可见，嘴角两侧有淡淡法令纹，额头有浅浅抬头纹';
+  const SKIN_AFTER = '双眼下方平滑紧致、笑起来也看不到眼下细纹，眼周饱满透亮';
+  const PMT_TPL = `竖屏9:16，手机前置手持自拍近景，脸部占画面约2/3，真实手机拍摄质感，轻微手持晃动和轻微噪点，无美颜滤镜。{{#场景_地点与陈设}}{{场景_地点与陈设}}，{{/场景_地点与陈设}}{{#光线}}{{光线}}。{{/光线}}{{#人物_年龄身份}}{{人物_年龄身份}}，{{/人物_年龄身份}}{{#人物_发型}}{{人物_发型}}，{{/人物_发型}}{{#人物_妆容}}{{人物_妆容}}{{/人物_妆容}}{{#人物_配饰}}，{{人物_配饰}}{{/人物_配饰}}{{#人物_服装}}，身穿{{人物_服装}}{{/人物_服装}}。涂之前是{{#前态理由}}{{前态理由}}的{{/前态理由}}素颜、{{皮肤_抹前}}。她右手拿着一支{{产品_瓶型}}：{{产品_包装}}，{{产品_开启状态}}。全程一镜到底，不切镜头、不跳帧、不变速，每个手部动作都有完整中间过程，手不凭空出现、不瞬移。
 【0–1秒】她睁开眼睛看向镜头，右手把{{产品_简称}}举到右脸旁竖直展示{{#口播_开场}}，口播"{{口播_开场}}"{{/口播_开场}}。
 【1–2秒】她{{出料_触发}}——喷头口挤出一小条弯弯的白色乳霜小卷，约1厘米长，乳白不透明、像炼乳一样柔滑有厚度、表面带湿润光泽，保持弯曲形状落定在右颧骨上，不摊开不流淌；瓶子继续竖在右脸旁，左手食指指尖轻轻点一下这坨白色乳霜，嘴角带笑{{#口播_点名}}，口播"{{口播_点名}}"{{/口播_点名}}。此时她双眼下方的两条弧形细纹、眼周干燥和暗沉清清楚楚。
 【2–3.5秒】她的食指指尖轻轻点两下这坨白色乳霜，笑着看镜头。
 【3.5–7秒】她的食指指尖从白点上抬起来离开，手掌顺势自然抬起、五指并拢轻贴到右脸颊上（这个抬手贴脸的过程完整可见、不瞬移、不消失），接着指腹由内向外画小圈把白乳霜抹开，再向斜下方抹到右脸颊，连续抹三下{{#口播_数数}}，边抹边慢慢数"{{口播_数数}}"{{/口播_数数}}；乳霜化成透明水光薄膜，没有白色条痕、没有残留；左手放下，右颧骨和右脸颊一片水光透亮，抹过的右眼下方两条细纹开始变浅，没涂到的左眼下细纹和左脸暗沉仍然清晰，左右有了对比。
 【7–8.5秒】左手食指和中指指尖轻轻拍按右眼下方和颧骨两下，再顺着右脸颊向上抹两下，指尖每抹一下，右眼下的两条弧形细纹就淡一分，最后被抚平到几乎看不见，右眼周变得饱满紧致、透亮；手放下，微微侧脸，左脸的细纹和暗沉原样保留。
 【8.5–10秒】她正脸面对镜头，抿唇微笑，停住展示半脸对比：右脸水光紧致、右眼下平滑，左脸依旧偏干暗沉、细纹清晰。
-【10–12.5秒】她微微抬起下巴，闭上眼睛抿唇，全脸水光透亮；随即睁开眼睛笑起来，双眼下方平滑紧致、笑起来也看不到眼下细纹，眼周饱满透亮，和开头干燥暗沉、眼下带纹的样子判若两人。
+【10–12.5秒】她微微抬起下巴，闭上眼睛抿唇，全脸水光透亮；随即睁开眼睛笑起来，{{皮肤_抹后}}，和开头干燥暗沉、眼下带纹的样子判若两人。
 【12.5–15秒】右手把{{产品_瓶型}}竖直举在右脸旁，左手食指朝瓶子点一指，露齿微笑{{#口播_收尾}}，口播"{{口播_收尾}}"{{/口播_收尾}}，画面稳住停留约1秒。
 全程动作连贯，手指数量正常，{{产品_瓶型}}的形状不变、{{产品_局部特征}}清晰、瓶身白色文字稳定不乱码，乳液是白色乳霜小卷不是水雾，皮肤水光但不油腻，只涂右半张脸、止于额头中线—鼻梁—人中—下巴中线，左脸全程不碰，开头眼下有两条清晰细纹、涂开后被抚平消失，前后肤质变化明显，背景始终是{{背景总锁}}，正常速度不加速，画面底部留字幕位，底部角落保留"内容由 AI 生成"小字。`;
 
@@ -4477,11 +4510,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     '写字楼': '玻璃幕墙线条扭曲，窗外城市贴图重复，办公家具变形，背景出现多余的人'
   };
   const NEG_SCENE_KEYS = ['车内', '夜晚', '咖啡店', '居家', '写字楼'];
-  const PMT_SLOT_KEYS = ['名称', '场景_地点与陈设', '光线', '人物_年龄身份', '人物_发型', '人物_妆容', '人物_配饰', '人物_服装', '前态理由', '产品_瓶型', '产品_包装', '产品_开启状态', '出料_触发', '产品_简称', '产品_局部特征', '口播_开场', '口播_点名', '口播_数数', '口播_收尾', '背景总锁'];
+  const PMT_SLOT_KEYS = ['名称', '皮肤_抹前', '皮肤_抹后', '场景_地点与陈设', '光线', '人物_年龄身份', '人物_发型', '人物_妆容', '人物_配饰', '人物_服装', '前态理由', '产品_瓶型', '产品_包装', '产品_开启状态', '出料_触发', '产品_简称', '产品_局部特征', '口播_开场', '口播_点名', '口播_数数', '口播_收尾', '背景总锁'];
   const PMT_GROUPS = [
-    { title: '人物（换人只改这一组）', slots: [['人物_年龄身份', '年龄 + 气质，例：26岁左右的精致美女'], ['人物_发型', '长度 + 卷直 + 怎么别 / 刘海'], ['人物_妆容', '妆感 + 唇色'], ['人物_配饰', '一件就够，可留空'], ['人物_服装', '颜色 + 材质 + 领型'], ['前态理由', '熬夜 / 加班 / 晒后 / 换季 / 晨起，可留空']] },
-    { title: '场景 · 光线 · 背景总锁', slots: [['场景_地点与陈设', '近景物件 + 背景物件 + 窗外/远处动态'], ['光线', '必须从她右脸那侧来'], ['背景总锁', '总锁里「背景始终是…」那一句']], neg: true },
-    { title: '产品 6 槽（产品线裂变会逐项替换）', slots: [['产品_瓶型', '形状 + 材质 + 颜色'], ['产品_包装', '瓶身颜色/渐变 + 正面文字（引号原样）'], ['产品_开启状态', '此刻盖子/喷头长什么样'], ['出料_触发', '把【什么】贴近右颧骨 + 怎么出料'], ['产品_简称', '2–4 字，后文指代'], ['产品_局部特征', '总锁里「XX 清晰」的部件']] },
+    { title: '固定 · 皮肤质感（模板里唯一固定的部分：抹前素颜 / 抹完后）', textarea: true, slots: [['皮肤_抹前', '抹之前素颜皮肤长什么样（细纹、眼袋、干燥暗黄、毛孔……）'], ['皮肤_抹后', '抹完之后皮肤变成什么样（细纹抚平、紧致透亮……）']] },
+    { title: '人物（不固定：裂变时按人物参考图自动填）', slots: [['人物_年龄身份', '年龄 + 气质，例：26岁左右的精致美女'], ['人物_发型', '长度 + 卷直 + 怎么别 / 刘海'], ['人物_妆容', '妆感 + 唇色'], ['人物_配饰', '一件就够，可留空'], ['人物_服装', '颜色 + 材质 + 领型'], ['前态理由', '熬夜 / 加班 / 晒后 / 换季 / 晨起，可留空']] },
+    { title: '场景 · 光线 · 背景总锁（不固定：场景裂变时逐条替换）', slots: [['场景_地点与陈设', '近景物件 + 背景物件 + 窗外/远处动态'], ['光线', '必须从她右脸那侧来'], ['背景总锁', '总锁里「背景始终是…」那一句']], neg: true },
+    { title: '产品 6 槽（不固定：按产品库里的产品图自动填）', slots: [['产品_瓶型', '形状 + 材质 + 颜色'], ['产品_包装', '瓶身颜色/渐变 + 正面文字（引号原样）'], ['产品_开启状态', '此刻盖子/喷头长什么样'], ['出料_触发', '把【什么】贴近右颧骨 + 怎么出料'], ['产品_简称', '2–4 字，后文指代'], ['产品_局部特征', '总锁里「XX 清晰」的部件']] },
     { title: '口播（4 槽可全留空 = 纯演示无人声）', slots: [['口播_开场', '0–1 秒，例：你看'], ['口播_点名', '1–2.5 秒，例：我这个'], ['口播_数数', '4–6.5 秒，例：一、二、三'], ['口播_收尾', '12.6–14.2 秒，例：看，还用我多说吗？']] }
   ];
   const PERSON_PRESETS = [
@@ -4557,13 +4591,30 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 
   let pmtList = [], persons = [], pmtEd = null, pmtEdVideoUrl = '', pmtEdFrameUrls = [], personUrls = {};
   let pmtLoaded = false;
-  const fis = { mode: 'person', tmplId: '', selPersons: new Set(), selProds: new Set(), seenP: new Set(), seenPr: new Set(), results: [], busy: false, progress: '' };
+  const SCENE_QUICK = ['轿车车内', '咖啡店', '居家', '写字楼', '高铁商务座', '海边公路'];
+  const fis = { mode: 'scene', tmplId: '', personId: '', prodId: '', scene: '', variantCount: 3, selProds: new Set(), seenP: new Set(), seenPr: new Set(), results: [], busy: false, progress: '' };
 
-  function pmtBlankConfig(name) { const c = { 名称: name || '新提示词素材', 负面词场景: [] }; PMT_SLOT_KEYS.forEach(k => { if (k !== '名称') c[k] = ''; }); return c; }
+  function pmtBlankConfig(name) { const c = { 名称: name || '新提示词素材', 负面词场景: [] }; PMT_SLOT_KEYS.forEach(k => { if (k !== '名称') c[k] = ''; }); c['皮肤_抹前'] = SKIN_BEFORE; c['皮肤_抹后'] = SKIN_AFTER; return c; }
   function pmtConfig(src) {
     const c = pmtBlankConfig((src && src.名称) || '新提示词素材');
     if (src) { PMT_SLOT_KEYS.forEach(k => { if (src[k] != null) c[k] = src[k]; }); c.负面词场景 = Array.isArray(src.负面词场景) ? src.负面词场景.slice() : []; }
+    if (!String(c['皮肤_抹前'] || '').trim()) c['皮肤_抹前'] = SKIN_BEFORE;
+    if (!String(c['皮肤_抹后'] || '').trim()) c['皮肤_抹后'] = SKIN_AFTER;
     return c;
+  }
+  // 首帧图片提示词：按槽位生成「0–1 秒」的静态首帧描述，交给亦画 banana3 出图
+  function pmtRenderImg(cfg) {
+    const c = pmtConfig(cfg);
+    const g = k => String(c[k] == null ? '' : c[k]).trim();
+    const parts = ['竖屏9:16，手机前置手持自拍近景，脸部占画面约2/3，真实手机拍摄质感，轻微手持晃动和轻微噪点，无美颜滤镜。'];
+    if (g('场景_地点与陈设')) parts.push(`场景：${g('场景_地点与陈设')}${g('光线') ? '，' + g('光线') : ''}。`);
+    const who = [g('人物_年龄身份'), g('人物_发型'), g('人物_妆容'), g('人物_配饰'), g('人物_服装') ? '身穿' + g('人物_服装') : ''].filter(Boolean).join('，');
+    if (who) parts.push(`人物：${who}。`);
+    parts.push(`素颜状态、${g('皮肤_抹前') || SKIN_BEFORE}。`);
+    if (g('产品_瓶型') || g('产品_包装')) parts.push(`她右手拿着一支${g('产品_瓶型')}：${g('产品_包装')}${g('产品_开启状态') ? '，' + g('产品_开启状态') : ''}，把产品举在右脸旁看向镜头、嘴角带笑，产品瓶身文字清晰可读。`);
+    if (g('背景总锁')) parts.push(`背景始终是${g('背景总锁')}。`);
+    parts.push('画面底部留字幕位，底部角落保留"内容由 AI 生成"小字。');
+    return parts.join('');
   }
   function pmtRenderMain(cfg) {
     const c = pmtConfig(cfg);
@@ -4615,7 +4666,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const now = Date.now();
     for (let i = 0; i < PMT_SEEDS.length; i++) {
       const cfg = pmtConfig(PMT_SEEDS[i]);
-      const rec = { id: 'pmt-seed-' + i, name: cfg.名称, config: cfg, main: pmtRenderMain(cfg), negative: pmtRenderNeg(cfg), video: null, frames: [], seeded: true, createdAt: now - (i + 1) * 1000, updatedAt: now - i };
+      const rec = { id: 'pmt-seed-' + i, name: cfg.名称, config: cfg, main: pmtRenderMain(cfg), imgPrompt: pmtRenderImg(cfg), negative: pmtRenderNeg(cfg), video: null, frames: [], seeded: true, createdAt: now - (i + 1) * 1000, updatedAt: now - i };
       await pmtIdbPut(rec);
     }
   }
@@ -4627,7 +4678,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     pmtLoaded = true;
     if (!state.pmtId || !pmtList.some(a => a.id === state.pmtId)) state.pmtId = (pmtList[0] || {}).id || '';
     selectPmt(state.pmtId);
-    renderPmtList(); renderFission();
+    renderPmtList(); renderPmtPick(); renderFission();
   }
   function selectPmt(id) {
     const rec = pmtList.find(a => a.id === id) || null;
@@ -4645,6 +4696,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     pmtEdFrameUrls = [];
     if (pmtEdVideoUrl) { try { URL.revokeObjectURL(pmtEdVideoUrl); } catch (e) { } pmtEdVideoUrl = ''; }
   }
+  function renderPmtPick() {
+    const box = $('#pmtPick'); if (!box) return;
+    const cnt = $('#pmtCountNav'); if (cnt) cnt.textContent = pmtList.length || '';
+    if (!pmtList.length) { box.innerHTML = '<span class="hint">还没有提示词模板：到左侧「05 模板」新建一条。</span>'; return; }
+    const cur = pmtEd && pmtEd.id;
+    box.innerHTML = pmtList.map(a => `<button type="button" class="pk-asset${a.id === cur ? ' on' : ''}" data-pmt-pick="${esc(a.id)}" title="点一下直接用这条模板（模板内容在左侧 05 模板 里调整）"><b>${esc(a.name || '未命名')}</b>${a.video && a.video.blob ? '<span class="tag-soft wchip">参考视频 ✓</span>' : ''}</button>`).join('');
+  }
   function renderPmtList() {
     const box = $('#pmtList'); if (!box) return;
     box.innerHTML = pmtList.map(a => {
@@ -4655,19 +4713,24 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         ${a.id === state.pmtId ? '<span class="tag-soft">当前推荐</span>' : ''}
         <button class="x" data-pmt-del="${esc(a.id)}" title="删除这条素材">×</button>
       </div>`;
-    }).join('') || '<span class="hint">还没有提示词素材，点「＋ 新建提示词」建一条。</span>';
+    }).join('') || '<span class="hint">还没有提示词素材，点「＋ 新建模板」建一条。</span>';
+    const cnt = $('#pmtCountNav'); if (cnt) cnt.textContent = pmtList.length || '';
+    renderPmtPick();
   }
   function renderPmtEditor() {
     const box = $('#pmtEditor'); if (!box) return;
-    if (!pmtEd) { pmtReleaseUrls(); box.innerHTML = '<div class="hint">还没有提示词素材，点上方「＋ 新建提示词」创建一条（默认会带 15 秒涂抹主模板）。</div>'; return; }
+    if (!pmtEd) { pmtReleaseUrls(); box.innerHTML = '<div class="hint">还没有提示词模板，点上方「＋ 新建模板」创建一条（默认只带固定皮肤质感：抹前 / 抹后，人物、场景、产品留空）。</div>'; return; }
     const c = pmtEd.config || (pmtEd.config = pmtConfig({}));
     if (pmtEd.main == null) pmtEd.main = pmtRenderMain(c);
+    if (pmtEd.imgPrompt == null) pmtEd.imgPrompt = pmtRenderImg(c);
     if (pmtEd.negative == null) pmtEd.negative = pmtRenderNeg(c);
     pmtReleaseUrls();
     if (pmtEd.video && pmtEd.video.blob) { try { pmtEdVideoUrl = URL.createObjectURL(pmtEd.video.blob); } catch (e) { } }
     pmtEdFrameUrls = (pmtEd.frames || []).map(f => { try { return f && f.blob ? URL.createObjectURL(f.blob) : ''; } catch (e) { return ''; } });
     const opt = list => list.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join('');
-    const groups = PMT_GROUPS.map(g => `<div class="pk-grp"><h4>${esc(g.title)}</h4>${g.slots.map(([k, ph]) => `<div class="pk-f"><label>${esc(k)}</label><input class="inp" data-pk="${esc(k)}" value="${esc(c[k] || '')}" placeholder="${esc(ph || '')}" autocomplete="off" spellcheck="false"></div>`).join('')}${g.neg ? `<div class="pk-negs"><span class="hint">负面词场景追加：</span>${NEG_SCENE_KEYS.map(k => `<label class="pk-ck"><input type="checkbox" data-pk-neg="${k}" ${(c.负面词场景 || []).includes(k) ? 'checked' : ''}>${k}</label>`).join('')}</div>` : ''}</div>`).join('');
+    const groups = PMT_GROUPS.map(g => `<div class="pk-grp"><h4>${esc(g.title)}</h4>${g.slots.map(([k, ph]) => g.textarea
+      ? `<div class="pk-f"><label>${esc(k)}</label><textarea class="inp" data-pk="${esc(k)}" rows="2" placeholder="${esc(ph || '')}" spellcheck="false">${esc(c[k] || '')}</textarea></div>`
+      : `<div class="pk-f"><label>${esc(k)}</label><input class="inp" data-pk="${esc(k)}" value="${esc(c[k] || '')}" placeholder="${esc(ph || '')}" autocomplete="off" spellcheck="false"></div>`).join('')}${g.neg ? `<div class="pk-negs"><span class="hint">负面词场景追加：</span>${NEG_SCENE_KEYS.map(k => `<label class="pk-ck"><input type="checkbox" data-pk-neg="${k}" ${(c.负面词场景 || []).includes(k) ? 'checked' : ''}>${k}</label>`).join('')}</div>` : ''}</div>`).join('');
     const hasVid = !!(pmtEd.video && pmtEd.video.blob);
     const vidHtml = `<div class="pk-vid">
       <div class="row between">
@@ -4692,7 +4755,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       <div class="pk-form">${groups}</div>
       ${vidHtml}
       <div class="pk-out">
-        <div class="pk-out-head"><span>推荐主提示词（由槽位自动生成；直接改也可以，改槽位会按槽位重算）</span><button class="tlink" data-pk-act="copy-main">复制主提示词</button></div>
+        <div class="pk-out-head"><span>首帧图片提示词（按槽位自动生成，给亦画 banana3 出图用）</span><button class="tlink" data-pk-act="copy-img">复制首帧提示词</button></div>
+        <textarea class="inp" id="pmtImg" rows="4" spellcheck="false">${esc(pmtEd.imgPrompt || '')}</textarea>
+        <div class="pk-out-head"><span>视频主提示词（15 秒完整动作，由槽位自动生成；直接改也可以，改槽位会按槽位重算）</span><button class="tlink" data-pk-act="copy-main">复制视频主提示词</button></div>
         <textarea class="inp" id="pmtMain" rows="10" spellcheck="false">${esc(pmtEd.main || '')}</textarea>
         <div class="pk-out-head"><span>负面词（通用 + 勾选的场景追加）</span><button class="tlink" data-pk-act="copy-neg">复制负面词</button></div>
         <textarea class="inp" id="pmtNeg" rows="3" spellcheck="false">${esc(pmtEd.negative || '')}</textarea>
@@ -4702,11 +4767,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!pmtEd) return;
     pmtEd.name = (pmtEd.config.名称 || pmtEd.name || '未命名').trim();
     pmtEd.main = pmtRenderMain(pmtEd.config);
+    pmtEd.imgPrompt = pmtRenderImg(pmtEd.config);
     pmtEd.negative = pmtRenderNeg(pmtEd.config);
     const m = $('#pmtMain'); if (m) m.value = pmtEd.main;
+    const im = $('#pmtImg'); if (im) im.value = pmtEd.imgPrompt;
     const n = $('#pmtNeg'); if (n) n.value = pmtEd.negative;
     pmtEd.updatedAt = Date.now();
     persistPmtSoon();
+    renderPmtPick();
   }
   function applyPmtPreset(kind, preset) {
     if (!pmtEd || !preset) return;
@@ -4719,13 +4787,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     toast('已套用预设：' + (preset.label || kind));
   }
   async function newPmt() {
-    const base = pmtEd && pmtEd.config ? pmtConfig(pmtEd.config) : pmtConfig(PMT_SEEDS[0]);
-    base.名称 = '新提示词素材';
-    const rec = { id: 'pmt' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: base.名称, config: base, main: pmtRenderMain(base), negative: pmtRenderNeg(base), video: null, frames: [], createdAt: Date.now(), updatedAt: Date.now() };
+    // 新模板只带固定皮肤质感，人物 / 场景 / 产品全部留空（不固定，由 02 里的参考图自动填）
+    const base = pmtBlankConfig('新提示词模板');
+    const rec = { id: 'pmt' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: base.名称, config: base, main: pmtRenderMain(base), imgPrompt: pmtRenderImg(base), negative: pmtRenderNeg(base), video: null, frames: [], createdAt: Date.now(), updatedAt: Date.now() };
     try { await pmtIdbPut(rec); } catch (e) { toast('保存失败：' + ((e && e.message) || e)); return; }
     pmtList.unshift(rec);
     selectPmt(rec.id);
-    toast('已新建一条提示词素材（改槽位自动保存）');
+    toast('已新建一条模板（只固定皮肤抹前/抹后，人物/场景/产品留空，改槽位自动保存）');
   }
   async function deletePmt(id) {
     try { await pmtIdbDel(id); } catch (e) { }
@@ -4738,7 +4806,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     if (!pmtEd) return;
     if (kind === 'adopt') { state.pmtId = pmtEd.id; saveSettings(); renderPmtList(); renderPmtEditor(); renderFission(); toast('已设为当前推荐提示词（裂变默认用它当模板）'); return; }
     if (kind === 'del') { deletePmt(pmtEd.id); return; }
-    if (kind === 'copy-main') { await copyText(pmtEd.main || ''); toast('已复制主提示词'); return; }
+    if (kind === 'copy-main') { await copyText(pmtEd.main || ''); toast('已复制视频主提示词'); return; }
+    if (kind === 'copy-img') { await copyText(pmtEd.imgPrompt || ''); toast('已复制首帧图片提示词'); return; }
     if (kind === 'copy-neg') { await copyText(pmtEd.negative || ''); toast('已复制负面词'); return; }
     if (kind === 'copy-all') { await copyText(`【标题】${pmtEd.name}\n【主提示词】\n${pmtEd.main || ''}\n\n【负面词】\n${pmtEd.negative || ''}`); toast('已复制主提示词 + 负面词'); return; }
   }
@@ -4766,7 +4835,6 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     renderPersons();
   }
   function fisAutoPick() {
-    persons.forEach(p => { if (!fis.seenP.has(p.id)) { fis.seenP.add(p.id); fis.selPersons.add(p.id); } });
     prods.forEach(p => { if (!fis.seenPr.has(p.id)) { fis.seenPr.add(p.id); fis.selProds.add(p.id); } });
   }
   function renderPersons() {
@@ -4777,8 +4845,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     g.innerHTML = persons.map(p => {
       let u = '';
       if (p.blob) { try { u = URL.createObjectURL(p.blob); personUrls[p.id] = u; } catch (e) { } }
-      const on = fis.selPersons.has(p.id);
-      return `<div class="pcard pk-pcard${on ? ' on' : ''}" data-person="${esc(p.id)}" title="点击勾选 / 取消（用于批量裂变）">
+      const on = (fis.personId || (persons[0] && persons[0].id)) === p.id;
+      return `<div class="pcard pk-pcard${on ? ' on' : ''}" data-person="${esc(p.id)}" title="点击设为场景裂变的固定人物（所有变体都用这一个人物参考图）">
         <div class="pic">${u ? `<img src="${u}" alt="">` : ''}<button class="rm" data-person-del="${esc(p.id)}" title="删除">×</button><span class="pk-chk">${on ? '✓' : '+'}</span></div>
         <input class="pk-pname" data-person-name="${esc(p.id)}" value="${esc(p.name || '')}" placeholder="名字" autocomplete="off" spellcheck="false">
       </div>`;
@@ -4800,14 +4868,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
   async function deletePerson(id) {
     try { await personIdbDel(id); } catch (e) { }
-    fis.selPersons.delete(id); fis.seenP.delete(id);
+    if (fis.personId === id) fis.personId = '';
     persons = persons.filter(p => p.id !== id);
     renderPersons();
     toast('已删除人物素材');
   }
   async function togglePerson(id) {
-    const on = !fis.selPersons.has(id);
-    if (on) fis.selPersons.add(id); else fis.selPersons.delete(id);
+    fis.personId = id;
     const p = persons.find(x => x.id === id); if (p) { p.updatedAt = Date.now(); }
     renderPersons();
   }
@@ -4841,6 +4908,37 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const a = (pr.angles || []).find(x => x && x.blob);
     return a ? a.blob : null;
   }
+  const SYS_SCENE = '你是短视频场景裂变助手。用户给定一个场景（例如「轿车车内」），你要在同一个场景里裂变出若干条彼此不同的画面变体：核心场景不变，只改变车内座椅的材质颜色与细节、窗外看到的景色与动态、以及人物坐在左边还是右边 / 镜头角度（正对、微侧、斜 45°、副驾视角等）。每条变体都要适合竖屏 9:16 手机前置手持自拍近景（脸部占画面约 2/3），光线必须从人物右脸那一侧照过来（方便右脸涂抹前后对比）。输出 JSON：{"variants":[{"label":"4~10字变体名，如 副驾右座·真皮菱格","variation":"一句话说明这条和其他变体差在哪（座椅 / 窗外 / 左右座角度）","场景_地点与陈设":"120~200字：地点、座位与座椅材质细节、身旁中控/物件、窗外景色与动态","光线":"30字内，从右脸那侧照过来的光线","背景总锁":"20~40字，总锁里「背景始终是…」那一句","负面词场景":["车内"]}]}。负面词场景只能从 车内、夜晚、咖啡店、居家、写字楼 里选（可多选，没有就给空数组）。全部中文，不要代码块，不要输出 JSON 以外的内容。';
+  async function aiSceneVariants(sceneText, n, tmplCfg) {
+    const user = `场景：${sceneText}\n变体数量：${n}\n模板里原来的场景（只作风格参考，可完全替换）：${(tmplCfg && tmplCfg['场景_地点与陈设']) || '（空）'}\n请输出这个场景的 ${n} 条裂变变体 JSON。`;
+    const text = await chatCompletion([{ role: 'system', content: SYS_SCENE }, { role: 'user', content: user }]);
+    const obj = parseJsonLoose(text);
+    if (!obj || !Array.isArray(obj.variants)) throw new Error('AI 返回的场景变体无法解析');
+    return obj.variants.map(v => ({
+      label: String(v.label || '').trim(),
+      variation: String(v.variation || '').trim(),
+      '场景_地点与陈设': String(v['场景_地点与陈设'] || '').trim(),
+      '光线': String(v['光线'] || '').trim(),
+      '背景总锁': String(v['背景总锁'] || '').trim(),
+      '负面词场景': (Array.isArray(v['负面词场景']) ? v['负面词场景'] : []).map(String).filter(k => NEG_SCENE_KEYS.includes(k))
+    })).filter(v => v['场景_地点与陈设']).slice(0, n);
+  }
+  function fisTmpl() { return pmtList.find(a => a.id === (fis.tmplId || state.pmtId)) || pmtList[0] || null; }
+  function fisPerson() { return persons.find(p => p.id === fis.personId) || persons[0] || null; }
+  function fisProd() { return prods.find(p => p.id === fis.prodId) || prods[0] || null; }
+  function fisYhState(r) {
+    if (!r.yh) r.yh = { imgStatus: '', imgId: '', imgResults: [], imgErr: '', vidStatus: '', vidId: '', vidResults: [], vidErr: '', imgSaved: [], vidSaved: [] };
+    return r.yh;
+  }
+  async function prodRefUrls(pr, max) {
+    const blobs = [];
+    if (!pr) return [];
+    if (pr.white && pr.white.blob) blobs.push(pr.white.blob);
+    for (const a of (pr.angles || [])) { if (a && a.blob) blobs.push(a.blob); if (blobs.length >= (max || 3)) break; }
+    const out = [];
+    for (const b of blobs.slice(0, max || 3)) { try { out.push(await blobToJpegDataURL(b, 800, 0.88)); } catch (e) { } }
+    return out;
+  }
   function renderFission() {
     const body = $('#fisBody'), outBox = $('#fisOut'); if (!body) return;
     $$('#fisMode button').forEach(b => b.classList.toggle('on', b.dataset.fmode === fis.mode));
@@ -4848,171 +4946,358 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const tmpls = pmtList;
     if (!fis.tmplId || !tmpls.some(t => t.id === fis.tmplId)) fis.tmplId = state.pmtId || (tmpls[0] && tmpls[0].id) || '';
     const tmplSel = tmpls.length
-      ? `<select class="inp slim" id="fisTmpl" title="用哪条提示词素材当裂变模板（只换人物 / 只换产品，其余槽位沿用模板）">${tmpls.map(t => `<option value="${esc(t.id)}" ${t.id === fis.tmplId ? 'selected' : ''}>模板：${esc(t.name || '未命名')}</option>`).join('')}</select>`
-      : '<span class="hint">还没有提示词素材：在上面点「＋ 新建提示词」建一条当模板。</span>';
-    let picks = '';
-    if (fis.mode === 'person') {
-      picks = persons.length
-        ? `<div class="fis-picks">${persons.map(p => `<button type="button" class="fis-pick${fis.selPersons.has(p.id) ? ' on' : ''}" data-fis-person="${esc(p.id)}">${esc(p.name || '人物')}</button>`).join('')}</div>`
-        : '<div class="hint">还没有人物照片：点上面「上传人物照片」存进来，再回来勾选。</div>';
+      ? `<select class="inp slim" id="fisTmpl" title="用哪条模板（模板内容在左侧 05 模板 里调整）">${tmpls.map(t => `<option value="${esc(t.id)}" ${t.id === fis.tmplId ? 'selected' : ''}>模板：${esc(t.name || '未命名')}</option>`).join('')}</select>`
+      : '<span class="hint">还没有模板：先到左侧「05 模板」建一条。</span>';
+    if (!fis.personId || !persons.some(p => p.id === fis.personId)) fis.personId = (persons[0] || {}).id || '';
+    if (!fis.prodId || !prods.some(p => p.id === fis.prodId)) fis.prodId = (prods[0] || {}).id || '';
+    let bar = '';
+    if (fis.mode === 'scene') {
+      const n = Math.max(1, Math.min(5, parseInt(fis.variantCount, 10) || 3));
+      const ps = persons.length
+        ? persons.map(p => `<option value="${esc(p.id)}" ${p.id === fis.personId ? 'selected' : ''}>人物（固定）：${esc(p.name || '人物')}</option>`).join('')
+        : '<option value="">还没有人物素材</option>';
+      const pr = prods.length
+        ? prods.map(p => `<option value="${esc(p.id)}" ${p.id === fis.prodId ? 'selected' : ''}>产品：${esc(p.name || '未命名')}</option>`).join('')
+        : '<option value="">用模板里的产品</option>';
+      const cnts = [2, 3, 4, 5].map(k => `<option value="${k}" ${k === n ? 'selected' : ''}>${k} 条</option>`).join('');
+      bar = `<div class="fis-bar">${tmplSel}
+          <select class="inp slim" id="fisPerson" title="人物固定：这次裂变的所有变体都用同一个人物参考图">${ps}</select>
+          <select class="inp slim" id="fisProd" title="产品：从 04 产品库选一个产品，自动填产品 6 槽，并作为出图 / 出视频的产品照片">${pr}</select>
+          <select class="inp slim" id="fisCount" title="裂变几条变体">${cnts}</select>
+        </div>
+        <div class="fis-bar"><input class="inp slim fis-scene-inp" id="fisScene" value="${esc(fis.scene || '')}" placeholder="填一个场景，例：轿车车内" autocomplete="off" spellcheck="false">
+          ${SCENE_QUICK.map(s => `<button type="button" class="fis-pick" data-fis-scene="${esc(s)}">${esc(s)}</button>`).join('')}
+          <button class="pill-btn ink" data-fis-run ${fis.busy ? 'disabled' : ''}>${fis.busy ? '裂变中… ' + esc(fis.progress || '') : `生成场景裂变提示词（${n} 条）`}</button>
+        </div>
+        <div class="hint">场景不固定：给一个场景，自动裂变出 ${n} 条同场景不同变体（座椅细节 / 窗户外景 / 左右座角度各不同）；人物固定用所选人物参考图，产品来自产品库；每条都沿用模板的固定皮肤质感（抹前 / 抹后）和 15 秒涂抹动作，出结果后可逐条「出图」和「出视频（生成图 + 产品照片）」。</div>`;
     } else {
-      picks = prods.length
+      const picks = prods.length
         ? `<div class="fis-picks">${prods.map(p => `<button type="button" class="fis-pick${fis.selProds.has(p.id) ? ' on' : ''}" data-fis-prod="${esc(p.id)}">${esc(p.name || '未命名产品')}</button>`).join('')}</div>`
         : '<div class="hint">产品库还是空的：到左侧「04 产品库」录入产品后再来勾选。</div>';
+      bar = `<div class="fis-bar">${tmplSel}
+          <button class="pill-btn ink" data-fis-run ${fis.busy ? 'disabled' : ''}>${fis.busy ? '裂变中… ' + esc(fis.progress || '') : `生成产品裂变提示词（${fis.selProds.size} 条）`}</button>
+          <span class="hint" style="flex:1;min-width:180px">产品线：勾选 N 个产品 → 出 N 条提示词；AI 看产品图填产品 6 槽，人物 / 场景 / 口播沿用模板。</span>
+        </div>${picks}`;
     }
-    const n = fis.mode === 'person' ? fis.selPersons.size : fis.selProds.size;
-    const tip = fis.mode === 'person'
-      ? '人像线：勾选 N 个人物素材 → 出 N 条提示词；AI 看人物照片填人物 6 槽，场景 / 产品 / 口播沿用模板'
-      : '产品线：勾选 N 个产品 → 出 N 条提示词；AI 看产品图填产品 6 槽，人物 / 场景 / 口播沿用模板';
-    body.innerHTML = `<div class="fis-bar">${tmplSel}
-        <button class="pill-btn ink" data-fis-run ${fis.busy ? 'disabled' : ''}>${fis.busy ? '裂变中… ' + esc(fis.progress || '') : `生成裂变提示词（${n} 条）`}</button>
-        <span class="hint" style="flex:1;min-width:180px">${tip}</span>
-      </div>${picks}`;
-    if (outBox) {
-      outBox.innerHTML = fis.results.length
-        ? `<div class="fis-bar"><b class="card-title">裂变结果 · ${fis.results.length} 条</b><span style="flex:1"></span><button class="pill-btn line" id="fisCopyAll">复制全部</button><button class="pill-btn line" id="fisDl">下载 TXT</button><button class="tlink" id="fisClear">清空</button></div>`
-          + fis.results.map((r, i) => `<div class="fis-row"><h5>${esc(r.title)}</h5><textarea class="inp" data-fis-main="${i}" rows="6" spellcheck="false">${esc(r.main)}</textarea><div class="fis-neg-row"><textarea class="inp" data-fis-neg="${i}" rows="2" spellcheck="false">${esc(r.negative)}</textarea><button class="tlink" data-fis-copy="${i}">复制这条</button></div></div>`).join('')
-        : '';
-    }
+    body.innerHTML = bar;
+    renderFisOut();
   }
-  function fisAllText() { return fis.results.map(r => `# ${r.title}\n【主提示词】\n${r.main}\n\n【负面词】\n${r.negative}`).join('\n\n'); }
+  function fisYhBox(r, i) {
+    const y = fisYhState(r);
+    const imgBusy = y.imgStatus === 'running' || y.imgStatus === 'uploading';
+    const vidBusy = y.vidStatus === 'running' || y.vidStatus === 'uploading';
+    const imgText = imgBusy ? (y.imgStatus === 'uploading' ? '提交中…' : '出图中…') : (y.imgResults.length ? '重新出图' : '出图（banana3）');
+    const vidText = vidBusy ? (y.vidStatus === 'uploading' ? '提交中…' : '视频生成中…') : (y.vidResults.length ? '重新出视频' : '出视频（生成图 + 产品照片）');
+    const canVid = !!y.imgResults.length;
+    const parts = [];
+    if (y.imgErr) parts.push('出图失败：' + y.imgErr);
+    if (y.vidErr) parts.push('视频失败：' + y.vidErr);
+    if (y.imgStatus === 'uploading') parts.push('正在上传人物 / 产品参考图…');
+    if (y.imgStatus === 'running') parts.push('图片生成中，一般 30 秒~2 分钟…');
+    if (y.vidStatus === 'uploading') parts.push('正在提交视频（生成图 + 产品照片）…');
+    if (y.vidStatus === 'running') parts.push('视频生成中，一般 1~5 分钟…');
+    if (!parts.length && y.imgResults.length) parts.push(`已出图 ${y.imgResults.length} 张`);
+    if (!parts.length && y.vidResults.length) parts.push(`视频已生成 ${y.vidResults.length} 个`);
+    let html = `<div class="yh-box"><div class="yh-line"><span class="yh-tag">亦画</span>
+        <button class="yh-btn" data-fisyh="img" data-fis-i="${i}" ${imgBusy ? 'disabled' : ''} title="用首帧图片提示词 + 人物参考图 + 产品照片，交给 banana3 出图">${imgText}</button>
+        <button class="yh-btn" data-fisyh="vid" data-fis-i="${i}" ${(vidBusy || !canVid) ? 'disabled' : ''} title="${canVid ? '把上面的生成图当首帧，再连同产品照片一起交给 seedance2.5 生视频' : '先点「出图」，再用生成图 + 产品照片出视频'}">${vidText}</button>
+        <span class="yh-st${(y.imgErr || y.vidErr) ? ' bad' : ''}">${esc(parts.join(' · '))}</span></div>`;
+    if (y.imgResults.length) html += `<div class="yh-res">${y.imgResults.map(u => `<div class="yh-item"><img src="${esc(u)}" alt="亦画生成的图片" data-fis-zoom="${esc(u)}" data-fis-i="${i}" loading="lazy"><div class="yh-vacts"><button class="yh-mini" data-fis-dl="${esc(u)}" data-fis-kind="image" data-fis-i="${i}">保存图</button></div></div>`).join('')}</div>`;
+    if (y.vidResults.length) html += `<div class="yh-res">${y.vidResults.map(u => `<div class="yh-item vid"><div class="yh-vwrap" data-fis-vplay="${esc(u)}" data-fis-i="${i}" title="点击放大预览 9:16 成片"><video src="${esc(u)}" muted loop autoplay playsinline preload="metadata"></video><span class="yh-vbig">▶ 放大预览</span></div><div class="yh-vacts"><button class="yh-mini" data-fis-vplay="${esc(u)}" data-fis-i="${i}">放大看</button><button class="yh-mini" data-fis-dl="${esc(u)}" data-fis-kind="video" data-fis-i="${i}">保存视频</button></div></div></div>`).join('')}</div>`;
+    return html + '</div>';
+  }
+  function renderFisOut() {
+    const outBox = $('#fisOut'); if (!outBox) return;
+    if (!fis.results.length) { outBox.innerHTML = ''; return; }
+    outBox.innerHTML = `<div class="fis-bar"><b class="card-title">裂变结果 · ${fis.results.length} 条</b><span style="flex:1"></span><button class="pill-btn line" id="fisCopyAll">复制全部</button><button class="pill-btn line" id="fisDl">下载 TXT</button><button class="tlink" id="fisClear">清空</button></div>`
+      + fis.results.map((r, i) => `<div class="fis-row" data-fis-row="${i}"><h5>${esc(r.title)}</h5>${r.variation ? `<div class="hint" style="margin:-2px 0 5px">变体：${esc(r.variation)}</div>` : ''}
+        <div class="fis-lbl"><span>首帧图片提示词（出图用）</span><button class="tlink" data-fis-copy="${i}">复制这条</button></div>
+        <textarea class="inp" data-fis-main="${i}" rows="2" spellcheck="false">${esc(r.img || '')}</textarea>
+        <div class="fis-lbl"><span>视频提示词（15 秒完整动作，出视频用）</span></div>
+        <textarea class="inp" data-fis-vid="${i}" rows="5" spellcheck="false">${esc(r.vid || '')}</textarea>
+        <div class="fis-lbl"><span>负面词</span></div>
+        <textarea class="inp" data-fis-neg="${i}" rows="2" spellcheck="false">${esc(r.negative || '')}</textarea>
+        ${fisYhBox(r, i)}</div>`).join('');
+  }
+  function fisAllText() { return fis.results.map(r => `# ${r.title}\n【首帧图片提示词】\n${r.img}\n\n【视频提示词】\n${r.vid}\n\n【负面词】\n${r.negative}`).join('\n\n'); }
+  async function fisTaskPost(body) {
+    const payload = JSON.stringify(body);
+    for (let a = 0; a < 2; a++) {
+      try {
+        const r = await yhFetch('/task', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload }, 240000);
+        if (!r || !r.ok) {
+          const msg = (r && r.error) || '提交失败';
+          if (a === 0 && /Failed to fetch|超时|连不上|网络|上传/.test(msg)) { await sleep(1500); continue; }
+          throw new Error(msg);
+        }
+        return r;
+      } catch (e) {
+        const msg = String((e && e.message) || e);
+        if (a === 0 && /Failed to fetch|超时|连不上|网络|上传/.test(msg)) { await sleep(1500); continue; }
+        throw e;
+      }
+    }
+    throw new Error('提交失败');
+  }
+  async function fisYhRun(i, kind) {
+    const r = fis.results[i]; if (!r) return;
+    const y = fisYhState(r);
+    if (kind === 'img') {
+      if (y.imgStatus === 'running' || y.imgStatus === 'uploading') return;
+      if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+      const prompt = (r.img || '').trim();
+      if (!prompt) { toast('请先填写首帧图片提示词'); return; }
+      y.imgErr = ''; y.imgResults = []; y.imgSaved = []; y.imgStatus = 'uploading'; renderFisOut();
+      try {
+        const images = [];
+        const person = fisPerson(); if (person && person.blob) images.push(await blobToJpegDataURL(person.blob, 900, 0.88));
+        for (const u of await prodRefUrls(fisProd(), 3)) images.push(u);
+        const res = await fisTaskPost({ kind: 'image', prompt, images, aspect: '9:16', resolution: '2k', count: 1, subType: YH_IMG_SUB });
+        y.imgId = res.recordId; y.imgStatus = 'running'; renderFisOut();
+        toast('已提交亦画出图：' + ((res.model && res.model.name) || YH_IMG_NAME) + (images.length > 1 ? `（人物图 + ${images.length - 1} 张产品图）` : ''));
+        fisPoll(r, 'img', res.recordId);
+      } catch (e) { y.imgStatus = ''; y.imgErr = String((e && e.message) || e); renderFisOut(); toast('出图提交失败：' + y.imgErr); }
+      return;
+    }
+    if (y.vidStatus === 'running' || y.vidStatus === 'uploading') return;
+    if (!state.yhOnline && !(await checkYihua(true))) { openYhModal(); toast('先连接亦画：看弹窗里的 3 步'); return; }
+    if (!y.imgResults.length) { toast('先生成图片：出图完成后再用「生成图 + 产品照片」出视频'); return; }
+    const prompt = (r.vid || '').trim();
+    if (!prompt) { toast('请先填写视频提示词'); return; }
+    y.vidErr = ''; y.vidResults = []; y.vidSaved = []; y.vidStatus = 'uploading'; renderFisOut();
+    try {
+      const images = [y.imgResults[0]];
+      for (const u of await prodRefUrls(fisProd(), 3)) images.push(u);
+      const res = await fisTaskPost({ kind: 'video', prompt, images, aspect: '9:16', resolution: '1080p', duration: 15, count: 1, subType: YH_VID_SUB });
+      y.vidId = res.recordId; y.vidStatus = 'running'; renderFisOut();
+      toast('已提交亦画视频：生成图当首帧' + (images.length > 1 ? ' + ' + (images.length - 1) + ' 张产品照片' : ''));
+      fisPoll(r, 'vid', res.recordId);
+    } catch (e) { y.vidStatus = ''; y.vidErr = String((e && e.message) || e); renderFisOut(); toast('视频提交失败：' + y.vidErr); }
+  }
+  async function fisPoll(r, kind, id) {
+    const t0 = Date.now();
+    const limit = kind === 'img' ? 15 * 60 * 1000 : 40 * 60 * 1000;
+    while (Date.now() - t0 < limit) {
+      await sleep(YH_POLL_MS);
+      if (fis.results.indexOf(r) < 0) return;
+      let res;
+      try { res = await yhFetch('/task?id=' + encodeURIComponent(id), {}, 30000); } catch (e) { continue; }
+      if (!res || !res.ok) {
+        const msg = (res && res.error) || '查询任务失败';
+        if (/登录|失效/.test(msg)) { state.yhOnline = false; refreshYhUi(); }
+        fisFinish(r, kind, [], msg); return;
+      }
+      if (res.done) {
+        if (res.results && res.results.length) fisFinish(r, kind, res.results.map(String), '');
+        else fisFinish(r, kind, [], (res.errors && res.errors.join('；')) || '生成失败（未返回结果）');
+        return;
+      }
+    }
+    fisFinish(r, kind, [], '等待超时，请到亦画任务页查看结果');
+  }
+  function fisFinish(r, kind, results, err) {
+    const y = fisYhState(r);
+    if (kind === 'img') { y.imgStatus = ''; y.imgResults = results; y.imgErr = err || ''; }
+    else { y.vidStatus = ''; y.vidResults = results; y.vidErr = err || ''; }
+    renderFisOut();
+    if (results.length) toast(kind === 'img' ? `裂变出图完成（${results.length} 张），可以点「出视频（生成图 + 产品照片）」` : '裂变视频生成完成：点「放大看」确认动作，满意再保存');
+    else if (err) toast((kind === 'img' ? '出图' : '视频') + '失败：' + err);
+  }
+  async function runFissionScene(tmpl, base, scene) {
+    const person = fisPerson();
+    if (!person || !person.blob) throw new Error('先上传并选择一个人物素材（人物固定，用这张参考照片）');
+    const prod = fisProd();
+    const n = Math.max(1, Math.min(5, parseInt(fis.variantCount, 10) || 3));
+    fis.progress = '分析人物参考图…'; renderFission();
+    let pSlots = (person.slots && Object.keys(person.slots).length) ? person.slots : null;
+    if (!pSlots) {
+      pSlots = await aiPersonSlots(person);
+      person.slots = pSlots; person.updatedAt = Date.now();
+      try { await personIdbPut(person); } catch (e) { }
+    }
+    let prodSlots = null;
+    if (prod) {
+      prodSlots = (prod.fisSlots && Object.keys(prod.fisSlots).length) ? prod.fisSlots : null;
+      if (!prodSlots) {
+        const b = prodCoverBlob(prod);
+        if (!b) throw new Error('所选产品还没有图片，请先在 04 产品库补一张角度图');
+        fis.progress = '分析产品图…'; renderFission();
+        prodSlots = await aiProductSlots(prod, b);
+        prod.fisSlots = prodSlots; prod.updatedAt = Date.now();
+        try { await prodIdbPut(prod); } catch (e) { }
+      }
+    }
+    fis.progress = `裂变「${scene}」${n} 条变体…`; renderFission();
+    const variants = await aiSceneVariants(scene, n, base);
+    if (!variants.length) throw new Error('AI 没有返回可用的场景变体');
+    return variants.map((v, i) => {
+      const cfg = pmtConfig(base);
+      if (pSlots) Object.assign(cfg, pSlots);
+      if (prodSlots) Object.assign(cfg, prodSlots);
+      cfg['场景_地点与陈设'] = v['场景_地点与陈设'] || cfg['场景_地点与陈设'] || '';
+      cfg['光线'] = v['光线'] || cfg['光线'] || '';
+      cfg['背景总锁'] = v['背景总锁'] || cfg['背景总锁'] || '';
+      if (v['负面词场景'].length) cfg['负面词场景'] = v['负面词场景'].slice();
+      const label = v.label || ('变体 ' + (i + 1));
+      cfg['名称'] = `${base['名称'] || '模板'} · ${scene} · ${label}`;
+      return { title: cfg['名称'], label, variation: v.variation || '', img: pmtRenderImg(cfg), vid: pmtRenderMain(cfg), negative: pmtRenderNeg(cfg), yh: null };
+    });
+  }
   async function runFission() {
     if (fis.busy) return;
-    const tmpl = pmtList.find(a => a.id === (fis.tmplId || state.pmtId)) || pmtList[0];
-    if (!tmpl) { toast('先在上面建一条提示词素材当模板'); return; }
+    const tmpl = fisTmpl();
+    if (!tmpl) { toast('先到左侧「05 模板」建一条模板'); return; }
     const base = pmtConfig(tmpl.config);
     const mode = fis.mode;
-    const ids = mode === 'person' ? Array.from(fis.selPersons) : Array.from(fis.selProds);
-    if (!ids.length) { toast(mode === 'person' ? '先勾选至少一个人物素材' : '先勾选至少一个产品'); return; }
+    if (mode === 'scene') {
+      const scene = (fis.scene || '').trim();
+      if (!scene) { toast('先填一个场景，例：轿车车内'); return; }
+      if (!state.ai.key) { openAiModal(); toast('需要先配置 Gemini Key 才能做场景裂变'); return; }
+      fis.busy = true; fis.results = []; renderFission();
+      try {
+        const out = await runFissionScene(tmpl, base, scene);
+        fis.results = out;
+        toast(`已生成 ${out.length} 条「${scene}」场景裂变提示词，可逐条出图 / 出视频`);
+      } catch (e) {
+        toast('场景裂变失败：' + ((e && e.message) || e));
+      } finally { fis.busy = false; fis.progress = ''; renderFission(); }
+      return;
+    }
+    const ids = Array.from(fis.selProds);
+    if (!ids.length) { toast('先勾选至少一个产品'); return; }
     fis.busy = true; fis.results = [];
     renderFission();
     const out = [];
     try {
       for (let i = 0; i < ids.length; i++) {
         fis.progress = `${i + 1}/${ids.length}`; renderFission();
-        const id = ids[i];
-        const ent = mode === 'person' ? persons.find(x => x.id === id) : prods.find(x => x.id === id);
+        const ent = prods.find(x => x.id === ids[i]);
         if (!ent) continue;
-        const label = ent.name || (mode === 'person' ? '人物' : '产品');
+        const label = ent.name || '产品';
         try {
-          let slots = null;
-          if (mode === 'person') {
-            slots = (ent.slots && Object.keys(ent.slots).length) ? ent.slots : null;
-            if (!slots) {
-              if (!state.ai.key) throw new Error('需要先配置 Gemini Key 才能看照片填人物槽位');
-              slots = await aiPersonSlots(ent);
-              ent.slots = slots; ent.updatedAt = Date.now();
-              try { await personIdbPut(ent); } catch (e) { }
-            }
-          } else {
-            slots = (ent.fisSlots && Object.keys(ent.fisSlots).length) ? ent.fisSlots : null;
-            if (!slots) {
-              if (!state.ai.key) throw new Error('需要先配置 Gemini Key 才能看产品图填产品槽位');
-              const b = prodCoverBlob(ent);
-              if (!b) throw new Error('这个产品还没有图片，先在 04 产品库补一张角度图');
-              slots = await aiProductSlots(ent, b);
-              ent.fisSlots = slots; ent.updatedAt = Date.now();
-              try { await prodIdbPut(ent); } catch (e) { }
-            }
+          let slots = (ent.fisSlots && Object.keys(ent.fisSlots).length) ? ent.fisSlots : null;
+          if (!slots) {
+            if (!state.ai.key) throw new Error('需要先配置 Gemini Key 才能看产品图填产品槽位');
+            const b = prodCoverBlob(ent);
+            if (!b) throw new Error('这个产品还没有图片，先在 04 产品库补一张角度图');
+            slots = await aiProductSlots(ent, b);
+            ent.fisSlots = slots; ent.updatedAt = Date.now();
+            try { await prodIdbPut(ent); } catch (e) { }
           }
           const cfg = Object.assign(pmtConfig(base), slots, { 名称: (base.名称 || '提示词') + ' · ' + label });
-          out.push({ title: cfg.名称, main: pmtRenderMain(cfg), negative: pmtRenderNeg(cfg) });
+          out.push({ title: cfg.名称, label, variation: '', img: pmtRenderImg(cfg), vid: pmtRenderMain(cfg), negative: pmtRenderNeg(cfg), yh: null });
         } catch (e) {
-          out.push({ title: (base.名称 || '提示词') + ' · ' + label, main: '生成失败：' + ((e && e.message) || e), negative: '' });
+          out.push({ title: (base.名称 || '提示词') + ' · ' + label, label, variation: '', img: '生成失败：' + ((e && e.message) || e), vid: '', negative: '', yh: null });
         }
       }
       fis.results = out;
-      const okN = out.filter(r => !/^生成失败/.test(r.main)).length;
+      const okN = out.filter(r => !/^生成失败/.test(r.img)).length;
       toast(okN ? `已裂变 ${okN} 条提示词${out.length > okN ? `，${out.length - okN} 条失败（看结果里的原因）` : ''}` : '没有生成成功，请看结果里的失败原因');
     } finally { fis.busy = false; fis.progress = ''; renderFission(); }
   }
 
   function bindPersonKit() {
-    const kit = $('#personKit'); if (!kit) return;
-    kit.addEventListener('click', async e => {
-      const t = e.target;
-      if (t.closest('#pmtNew')) { newPmt(); return; }
-      const delP = t.closest('[data-pmt-del]'); if (delP) { e.stopPropagation(); deletePmt(delP.dataset.pmtDel); return; }
-      const cardP = t.closest('[data-pmt]'); if (cardP) { selectPmt(cardP.dataset.pmt); return; }
-      const act = t.closest('[data-pk-act]'); if (act) { pmtAct(act.dataset.pkAct); return; }
-      const vAct = t.closest('[data-pk-vid]');
-      if (vAct && pmtEd) {
-        if (vAct.dataset.pkVid === 'del') {
-          pmtEd.video = null; pmtEd.frames = []; pmtEd.updatedAt = Date.now();
-          try { await pmtIdbPut(pmtEd); } catch (er) { }
-          renderPmtEditor(); renderPmtList(); toast('已移除参考视频');
-        } else if (vAct.dataset.pkVid === 'toggle') {
-          const v = $('#pmtVideo');
-          if (v && pmtEdVideoUrl) {
-            if (v.style.display === 'none') { v.src = pmtEdVideoUrl; v.style.display = 'block'; v.play().catch(() => { }); vAct.textContent = '收起参考视频'; }
-            else { try { v.pause(); } catch (er) { } v.style.display = 'none'; vAct.textContent = '看参考视频'; }
+    const roots = [$('#personKit'), $('#tplPage')].filter(Boolean);
+    roots.forEach(root => {
+      root.addEventListener('click', async e => {
+        const t = e.target;
+        if (t.closest('#pmtNew') || t.closest('#pmtNewTop')) { newPmt(); return; }
+        if (t.closest('#pmtGoTpl')) { go('tpl'); return; }
+        if (t.closest('#pmtBackWork')) { go('work'); return; }
+        const pick = t.closest('[data-pmt-pick]');
+        if (pick) { fis.tmplId = pick.dataset.pmtPick; selectPmt(pick.dataset.pmtPick); renderPmtPick(); renderFission(); return; }
+        const delP = t.closest('[data-pmt-del]'); if (delP) { e.stopPropagation(); deletePmt(delP.dataset.pmtDel); return; }
+        const cardP = t.closest('[data-pmt]'); if (cardP) { selectPmt(cardP.dataset.pmt); return; }
+        const act = t.closest('[data-pk-act]'); if (act) { pmtAct(act.dataset.pkAct); return; }
+        const vAct = t.closest('[data-pk-vid]');
+        if (vAct && pmtEd) {
+          if (vAct.dataset.pkVid === 'del') {
+            pmtEd.video = null; pmtEd.frames = []; pmtEd.updatedAt = Date.now();
+            try { await pmtIdbPut(pmtEd); } catch (er) { }
+            renderPmtEditor(); renderPmtList(); toast('已移除参考视频');
+          } else if (vAct.dataset.pkVid === 'toggle') {
+            const v = $('#pmtVideo');
+            if (v && pmtEdVideoUrl) {
+              if (v.style.display === 'none') { v.src = pmtEdVideoUrl; v.style.display = 'block'; v.play().catch(() => { }); vAct.textContent = '收起参考视频'; }
+              else { try { v.pause(); } catch (er) { } v.style.display = 'none'; vAct.textContent = '看参考视频'; }
+            }
           }
+          return;
         }
-        return;
-      }
-      const frame = t.closest('img[data-pk-frame]');
-      if (frame && pmtEd) {
-        const i = +frame.dataset.pkFrame; const f = (pmtEd.frames || [])[i];
-        if (f) openLightbox(pmtEdFrameUrls[i], (pmtEd.name || '提示词') + ' · 参考视频第 ' + (i + 1) + ' 帧', fmtSec(f.t) + 's', '由这条提示词做出来的成片参考帧');
-        return;
-      }
-      const pDel = t.closest('[data-person-del]'); if (pDel) { e.stopPropagation(); deletePerson(pDel.dataset.personDel); return; }
-      const pCard = t.closest('[data-person]'); if (pCard) { if (t.closest('input')) return; togglePerson(pCard.dataset.person); return; }
-      const fp = t.closest('[data-fis-person]'); if (fp) { const id = fp.dataset.fisPerson; if (fis.selPersons.has(id)) fis.selPersons.delete(id); else fis.selPersons.add(id); renderPersons(); return; }
-      const fq = t.closest('[data-fis-prod]'); if (fq) { const id = fq.dataset.fisProd; if (fis.selProds.has(id)) fis.selProds.delete(id); else fis.selProds.add(id); renderFission(); return; }
-      if (t.closest('[data-fis-run]')) { runFission(); return; }
-      const fc = t.closest('[data-fis-copy]');
-      if (fc) { const r = fis.results[+fc.dataset.fisCopy]; if (r) { await copyText(`【标题】${r.title}\n【主提示词】\n${r.main}\n\n【负面词】\n${r.negative}`); toast('已复制这条裂变提示词'); } return; }
-      if (t.closest('#fisCopyAll')) { if (!fis.results.length) return; await copyText(fisAllText()); toast(`已复制全部 ${fis.results.length} 条裂变提示词`); return; }
-      if (t.closest('#fisDl')) {
-        if (!fis.results.length) return;
-        downloadBlob(new Blob([fisAllText()], { type: 'text/plain;charset=utf-8' }), `批量裂变提示词_${fis.results.length}条.txt`);
-        return;
-      }
-      if (t.closest('#fisClear')) { fis.results = []; renderFission(); return; }
-    });
-    kit.addEventListener('change', e => {
-      const pre = e.target.closest('select[data-pre]');
-      if (pre) {
-        const kind = pre.dataset.pre;
-        const list = kind === 'person' ? PERSON_PRESETS : kind === 'scene' ? SCENE_PRESETS : kind === 'prod' ? PROD_PRESETS : LINES_PRESETS;
-        if (pmtEd && pre.value !== '') applyPmtPreset(kind, list[+pre.value]);
-        pre.value = ''; return;
-      }
-      if (e.target.id === 'fisTmpl') { fis.tmplId = e.target.value; return; }
-      if (e.target.id === 'pmtVideoFile') { const arr = Array.from(e.target.files || []); e.target.value = ''; if (arr.length) addPmtVideo(arr); return; }
-      if (e.target.id === 'personFiles') { const arr = Array.from(e.target.files || []); e.target.value = ''; if (arr.length) addPersons(arr); return; }
-      const neg = e.target.closest('input[data-pk-neg]');
-      if (neg && pmtEd) {
-        const k = neg.dataset.pkNeg; const arr = pmtEd.config.负面词场景 || (pmtEd.config.负面词场景 = []);
-        const i = arr.indexOf(k);
-        if (neg.checked && i < 0) arr.push(k);
-        if (!neg.checked && i >= 0) arr.splice(i, 1);
-        pmtRecompute(); return;
-      }
-    });
-    kit.addEventListener('input', e => {
-      const pk = e.target.closest('[data-pk]');
-      if (pk && pmtEd) {
-        const k = pk.dataset.pk; pmtEd.config[k] = pk.value;
-        if (k === '名称') { pmtEd.name = pk.value.trim() || '未命名'; renderPmtList(); }
-        pmtRecompute(); return;
-      }
-      if (e.target.id === 'pmtMain' && pmtEd) { pmtEd.main = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
-      if (e.target.id === 'pmtNeg' && pmtEd) { pmtEd.negative = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
-      const pn = e.target.closest('[data-person-name]');
-      if (pn) {
-        const p = persons.find(x => x.id === pn.dataset.personName);
-        if (p) { p.name = pn.value.trim() || '人物'; p.updatedAt = Date.now(); personIdbPut(p).catch(() => { }); renderFission(); }
-        return;
-      }
-      const fm = e.target.closest('[data-fis-main]'); if (fm) { const r = fis.results[+fm.dataset.fisMain]; if (r) r.main = fm.value; return; }
-      const fn = e.target.closest('[data-fis-neg]'); if (fn) { const r = fis.results[+fn.dataset.fisNeg]; if (r) r.negative = fn.value; return; }
+        const frame = t.closest('img[data-pk-frame]');
+        if (frame && pmtEd) {
+          const i = +frame.dataset.pkFrame; const f = (pmtEd.frames || [])[i];
+          if (f) openLightbox(pmtEdFrameUrls[i], (pmtEd.name || '提示词') + ' · 参考视频第 ' + (i + 1) + ' 帧', fmtSec(f.t) + 's', '由这条提示词做出来的成片参考帧');
+          return;
+        }
+        const pDel = t.closest('[data-person-del]'); if (pDel) { e.stopPropagation(); deletePerson(pDel.dataset.personDel); return; }
+        const pCard = t.closest('[data-person]'); if (pCard) { if (t.closest('input')) return; togglePerson(pCard.dataset.person); return; }
+        const sc = t.closest('[data-fis-scene]'); if (sc) { fis.scene = sc.dataset.fisScene || ''; renderFission(); return; }
+        const fq = t.closest('[data-fis-prod]'); if (fq) { const id = fq.dataset.fisProd; if (fis.selProds.has(id)) fis.selProds.delete(id); else fis.selProds.add(id); renderFission(); return; }
+        if (t.closest('[data-fis-run]')) { runFission(); return; }
+        const fy = t.closest('[data-fisyh]'); if (fy) { fisYhRun(+fy.dataset.fisI, fy.dataset.fisyh === 'vid' ? 'vid' : 'img'); return; }
+        const fz = t.closest('[data-fis-zoom]'); if (fz) { openLightbox(fz.dataset.fisZoom, '场景裂变 · 亦画出图', (fis.results[+fz.dataset.fisI] || {}).title || '', ''); return; }
+        const fv = t.closest('[data-fis-vplay]'); if (fv) { openVideoModal(fv.dataset.fisVplay, null); return; }
+        const fdl = t.closest('[data-fis-dl]'); if (fdl) { downloadYhFile(fdl.dataset.fisDl, fdl.dataset.fisKind === 'video' ? 'video' : 'image', null); return; }
+        const fc = t.closest('[data-fis-copy]');
+        if (fc) { const r = fis.results[+fc.dataset.fisCopy]; if (r) { await copyText(`【标题】${r.title}\n【首帧图片提示词】\n${r.img}\n\n【视频提示词】\n${r.vid}\n\n【负面词】\n${r.negative}`); toast('已复制这条裂变提示词'); } return; }
+        if (t.closest('#fisCopyAll')) { if (!fis.results.length) return; await copyText(fisAllText()); toast(`已复制全部 ${fis.results.length} 条裂变提示词`); return; }
+        if (t.closest('#fisDl')) {
+          if (!fis.results.length) return;
+          downloadBlob(new Blob([fisAllText()], { type: 'text/plain;charset=utf-8' }), `场景裂变提示词_${fis.results.length}条.txt`);
+          return;
+        }
+        if (t.closest('#fisClear')) { fis.results = []; renderFission(); return; }
+      });
+      root.addEventListener('change', e => {
+        const pre = e.target.closest('select[data-pre]');
+        if (pre) {
+          const kind = pre.dataset.pre;
+          const list = kind === 'person' ? PERSON_PRESETS : kind === 'scene' ? SCENE_PRESETS : kind === 'prod' ? PROD_PRESETS : LINES_PRESETS;
+          if (pmtEd && pre.value !== '') applyPmtPreset(kind, list[+pre.value]);
+          pre.value = ''; return;
+        }
+        if (e.target.id === 'fisTmpl') { fis.tmplId = e.target.value; renderPmtPick(); return; }
+        if (e.target.id === 'fisPerson') { fis.personId = e.target.value; return; }
+        if (e.target.id === 'fisProd') { fis.prodId = e.target.value; return; }
+        if (e.target.id === 'fisCount') { fis.variantCount = parseInt(e.target.value, 10) || 3; renderFission(); return; }
+        if (e.target.id === 'pmtVideoFile') { const arr = Array.from(e.target.files || []); e.target.value = ''; if (arr.length) addPmtVideo(arr); return; }
+        if (e.target.id === 'personFiles') { const arr = Array.from(e.target.files || []); e.target.value = ''; if (arr.length) addPersons(arr); return; }
+        const neg = e.target.closest('input[data-pk-neg]');
+        if (neg && pmtEd) {
+          const k = neg.dataset.pkNeg; const arr = pmtEd.config.负面词场景 || (pmtEd.config.负面词场景 = []);
+          const i = arr.indexOf(k);
+          if (neg.checked && i < 0) arr.push(k);
+          if (!neg.checked && i >= 0) arr.splice(i, 1);
+          pmtRecompute(); return;
+        }
+      });
+      root.addEventListener('input', e => {
+        const pk = e.target.closest('[data-pk]');
+        if (pk && pmtEd) {
+          const k = pk.dataset.pk; pmtEd.config[k] = pk.value;
+          if (k === '名称') { pmtEd.name = pk.value.trim() || '未命名'; renderPmtList(); }
+          pmtRecompute(); return;
+        }
+        if (e.target.id === 'fisScene') { fis.scene = e.target.value; return; }
+        if (e.target.id === 'pmtMain' && pmtEd) { pmtEd.main = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
+        if (e.target.id === 'pmtImg' && pmtEd) { pmtEd.imgPrompt = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
+        if (e.target.id === 'pmtNeg' && pmtEd) { pmtEd.negative = e.target.value; pmtEd.updatedAt = Date.now(); persistPmtSoon(); return; }
+        const pn = e.target.closest('[data-person-name]');
+        if (pn) {
+          const p = persons.find(x => x.id === pn.dataset.personName);
+          if (p) { p.name = pn.value.trim() || '人物'; p.updatedAt = Date.now(); personIdbPut(p).catch(() => { }); renderFission(); }
+          return;
+        }
+        const fm = e.target.closest('[data-fis-main]'); if (fm) { const r = fis.results[+fm.dataset.fisMain]; if (r) r.img = fm.value; return; }
+        const fvd = e.target.closest('[data-fis-vid]'); if (fvd) { const r = fis.results[+fvd.dataset.fisVid]; if (r) r.vid = fvd.value; return; }
+        const fn = e.target.closest('[data-fis-neg]'); if (fn) { const r = fis.results[+fn.dataset.fisNeg]; if (r) r.negative = fn.value; return; }
+      });
     });
     const fisMode = $('#fisMode');
     if (fisMode) fisMode.addEventListener('click', e => {
       const b = e.target.closest('button[data-fmode]'); if (!b) return;
-      fis.mode = b.dataset.fmode === 'product' ? 'product' : 'person';
+      fis.mode = b.dataset.fmode === 'product' ? 'product' : 'scene';
       renderFission();
     });
   }
@@ -5463,7 +5748,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     refreshHome().catch(() => { });
     // 入口：默认停在 01 读档（选择项目）；刷新后不会把用户丢在一个还没打开存档的空操作台
     go('arch');
-    setInterval(() => { if (!document.hidden) checkYihua(); }, 30000);
+    setInterval(() => {
+      if (document.hidden) return;
+      checkYihua().then(() => { if (!state.yhBridgeUp && state.hubUp) autoConnectYihua(); });
+    }, 30000);
     // 离开/刷新前把还没落盘的改动立刻存档
     window.addEventListener('beforeunload', () => {
       if (state.currentProjectId && archHasContent() && archTimer) { clearTimeout(archTimer); archTimer = null; archiveNow().catch(() => { }); }
