@@ -1223,7 +1223,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <h3 id="yhTitle">亦画连接</h3>
     <p>工作台通过本机桥接调用你的亦画账号：banana3 出图 → seedance2.5稳定版 出视频。生成的图片 / 视频不会自动进存档，在操作台点「存入存档」确认后才会进左侧「成片存档」。</p>
     <div class="yh-steps">
-      <div><b>①</b><span>点下面 <code>一键启动亦画桥接</code>：本机服务会直接帮你启动，并弹出一个独立的 Edge 窗口；打开工作台时若桥接没在跑也会自动启动。</span></div>
+      <div><b>①</b><span>需要连亦画时，手动点下面 <code>一键启动亦画桥接</code>：本机服务会帮你启动，并弹出一个独立的 Edge 窗口。<b>不会自动连接</b>——不点就一直保持未连接。</span></div>
       <div><b>②</b><span>在那个 Edge 窗口里用钉钉扫码登录亦画；只需登录一次，窗口别关。</span></div>
       <div><b>③</b><span>回到这里点「重新检测」，显示「亦画已连接」就可以在提示词卡片下面点「亦画出图 / 亦画出视频」。</span></div>
     </div>
@@ -3163,21 +3163,20 @@ window.__SEED_PRODS__ = [{"id": "pd-mps-toner", "ver": 1, "name": "美白水 · 
     return state.hubUp;
   }
   let yhStarting = false;
-  async function startYihuaBridge(opts) {
+  async function startYihuaBridge() {
     if (yhStarting) return;
     yhStarting = true;
-    const auto = !!(opts && opts.auto);
     const btn = $('#yhStart');
     const oldTxt = btn ? btn.textContent : '';
     if (!state.hubUp) await checkHub();
     if (!state.hubUp) {
       yhStarting = false; refreshYhUi();
-      if (!auto) toast('本机服务没在运行：双击工作台同目录的 start-hub.cmd（只需一次，以后开机自动运行）');
+      toast('本机服务没在运行：双击工作台同目录的 start-hub.cmd（只需一次，只需启动本机服务，不会自动连接亦画）');
       return;
     }
     if (btn) { btn.disabled = true; btn.textContent = '正在启动亦画桥接…'; }
     try {
-      toast((auto ? '正在自动启动亦画桥接' : '正在启动亦画桥接') + '（会弹出独立 Edge 登录窗口）…');
+      toast('正在启动亦画桥接（会弹出独立 Edge 登录窗口）…');
       const j = await hubFetch('/api/yihua/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }, 50000);
       if (!j || !j.ok) throw new Error((j && j.error) || '启动失败');
       await sleep(500);
@@ -3187,20 +3186,12 @@ window.__SEED_PRODS__ = [{"id": "pd-mps-toner", "ver": 1, "name": "美白水 · 
       else if (state.yhBridgeUp) toast('桥接已启动：请在弹出的 Edge 窗口里用钉钉登录亦画，再点「重新检测」');
       else toast('桥接还没就绪：稍等几秒点「重新检测」');
     } catch (e) {
-      toast((auto ? '自动' : '') + '启动失败：' + ((e && e.message) || e));
+      toast('启动失败：' + ((e && e.message) || e));
     } finally {
       yhStarting = false;
       if (btn) { btn.disabled = false; btn.textContent = oldTxt || '一键启动亦画桥接'; }
       refreshYhUi();
     }
-  }
-  async function autoConnectYihua() {
-    try {
-      await checkHub();
-      refreshYhUi();
-      if (state.yhBridgeUp || !state.hubUp) return;
-      await startYihuaBridge({ auto: true });
-    } catch (e) { refreshYhUi(); }
   }
 
   async function checkYihua(force) {
@@ -3220,12 +3211,12 @@ window.__SEED_PRODS__ = [{"id": "pd-mps-toner", "ver": 1, "name": "美白水 · 
       pill.classList.remove('on', 'off');
       if (state.yhOnline) { pill.classList.add('on'); label.textContent = '亦画 已连接'; pill.title = '亦画已连接' + (state.yhUser && state.yhUser.name ? ' · ' + state.yhUser.name : ''); }
       else if (state.yhBridgeUp) { pill.classList.add('off'); label.textContent = '亦画 待登录'; pill.title = '桥接已启动，请在独立浏览器窗口里登录亦画'; }
-      else { pill.classList.add('off'); label.textContent = '亦画 未启动'; pill.title = state.hubUp ? '本机服务已连接：点这里直接启动并连接亦画' : '点击查看如何连接亦画'; }
+      else { pill.classList.add('off'); label.textContent = '亦画 未连接'; pill.title = '未连接亦画：点这里手动连接（不会自动连接）'; }
     }
     const hs = $('#hubState');
     if (hs) {
-      if (state.hubUp) { hs.textContent = '本机服务：已连接（127.0.0.1:8770）· 本页可以直接启动 / 连接亦画，不用再找 .cmd 文件'; hs.className = 'ai-result ok'; }
-      else { hs.textContent = '本机服务：未启动 · 双击工作台同目录的 start-hub.cmd（只需一次，以后开机自动运行），之后本页就能一键连接亦画'; hs.className = 'ai-result bad'; }
+      if (state.hubUp) { hs.textContent = '本机服务：已连接（127.0.0.1:8770）· 需要连亦画时点下面「一键启动亦画桥接」（手动触发，不会自动连接）'; hs.className = 'ai-result ok'; }
+      else { hs.textContent = '本机服务：未启动 · 双击工作台同目录的 start-hub.cmd（只需启动本机服务，不会自动连接亦画），之后就能一键手动连接亦画'; hs.className = 'ai-result bad'; }
     }
     const r = $('#yhResult');
     if (r) {
@@ -3237,10 +3228,10 @@ window.__SEED_PRODS__ = [{"id": "pd-mps-toner", "ver": 1, "name": "美白水 · 
         r.textContent = '桥接已启动，但亦画还没登录：请在弹出的独立 Edge 窗口里用钉钉扫码登录，然后点「重新检测」。';
         r.className = 'ai-result bad';
       } else if (state.hubUp) {
-        r.textContent = '本机服务已连接：点下面「一键启动亦画桥接」即可，会自动弹出独立的 Edge 登录窗口。';
+        r.textContent = '本机服务已连接，但亦画还没连接：要连接请点下面「一键启动亦画桥接」（手动触发，不会自动连接），会弹出独立的 Edge 登录窗口。';
         r.className = 'ai-result bad';
       } else {
-        r.textContent = '亦画桥接还没启动：先双击工作台同目录的 start-hub.cmd 启动本机服务（只需一次，以后开机自动运行），再回来点「一键启动亦画桥接」。';
+        r.textContent = '亦画还没连接：先双击工作台同目录的 start-hub.cmd 启动本机服务（只启动本机服务，不会自动连亦画），再回来点「一键启动亦画桥接」。';
         r.className = 'ai-result bad';
       }
     }
@@ -6396,7 +6387,9 @@ window.__SEED_PRODS__ = [{"id": "pd-mps-toner", "ver": 1, "name": "美白水 · 
     refreshAiUi();
     refreshYhUi();
     checkAiConnection();
-    checkYihua().then(() => autoConnectYihua());
+    // 亦画只手动连接：这里只读一次状态刷新 UI，绝不自动启动桥接
+    checkHub().then(refreshYhUi);
+    checkYihua();
     refreshLib(true);
     seedBuiltinProds().then(added => refreshProdLib().then(() => {
       if (added && $('#fisBody')) { fisAutoPick(); renderFission(); }
@@ -6406,9 +6399,11 @@ window.__SEED_PRODS__ = [{"id": "pd-mps-toner", "ver": 1, "name": "美白水 · 
     refreshHome().catch(() => { });
     // 入口：默认停在 01 读档（选择项目）；刷新后不会把用户丢在一个还没打开存档的空操作台
     go('arch');
+    // 每 30 秒只读刷新一次状态，绝不自动启动 / 自动连接亦画（要连由用户手动点）
     setInterval(() => {
       if (document.hidden) return;
-      checkYihua().then(() => { if (!state.yhBridgeUp && state.hubUp) autoConnectYihua(); });
+      checkHub().then(refreshYhUi);
+      checkYihua();
     }, 30000);
     // 离开/刷新前把还没落盘的改动立刻存档
     window.addEventListener('beforeunload', () => {
