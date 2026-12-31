@@ -726,9 +726,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     <section class="view on" id="homePage" aria-hidden="false">
       <div class="home-main">
         <section class="home-hero">
-          <p class="eyebrow">读档 · 拆产品和人像关键帧 · 提示词 · 成片</p>
+          <p class="eyebrow">读档 · 拆产品和人像关键帧 · 读台词 · 摘产品 · 成片</p>
           <h1>把素材，拆成产品与人像关键帧。</h1>
-          <p class="home-lead">上传产拍或人像素材：一次拆出产品关键帧和人像关键帧；再到操作台选「替换产品」或「替换人像」，自动写好图片 / 视频提示词。每次拆解都会自动存档在这台电脑的浏览器里：刷新、关页面再打开都不会丢，从下面选择存档继续做。</p>
+          <p class="home-lead">上传视频后自动拆出产品关键帧和人像关键帧；操作台分成「产拍素材」和「人像素材」两页：产拍页能直接读出台词、摘出产品，再到 02 选「替换产品」；人像页选模板 + 配人物 + 给场景批量裂变，对应 02 的「替换人像」；两页都会自动写好图片 / 视频提示词并直接出图出视频。每次拆解都会自动存档在这台电脑的浏览器里：刷新、关页面再打开都不会丢，从下面选择存档继续做。</p>
           <div class="home-actions">
             <button class="pill-btn ink" id="homeNew">＋ 新建拆解项目</button>
             <button class="pill-btn line" id="homeContinue" style="display:none">继续上次</button>
@@ -740,7 +740,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
           <div class="home-empty" id="homeEmpty">
             <div class="big">◫</div>
             <b>还没有存档</b>
-            点上面「新建拆解项目」开始：上传视频 → 拆出产品和人像关键帧 → 选「替换产品 / 替换人像」上传参考图 → 生成提示词；关键帧、参考图和提示词都会自动保存。
+            点上面「新建拆解项目」开始：上传视频 → 拆出产品和人像关键帧 → 产拍页读出台词、摘出产品并选「替换产品」；或人像页选模板、配人物、给场景裂变；关键帧、参考图、台词和提示词都会自动保存。
           </div>
         </section>
       </div>
@@ -752,8 +752,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         <header class="top">
           <span class="mini-brand">操作台</span>
           <div class="mode-ovals" id="s2Mode" role="tablist" aria-label="素材类型">
-            <button type="button" class="on" data-mode="product" title="产拍素材：上传产拍视频 → 拆产品关键帧 → 替换产品 → 提示词 → 出图出视频">产拍素材</button>
-            <button type="button" data-mode="person" title="人像素材：提示词模板 + 人物照片 + 场景裂变 → 直接出图出视频">人像素材</button>
+            <button type="button" class="on" aria-pressed="true" data-mode="product" title="产拍素材：上传产拍视频 → 拆产品关键帧 → 读台词 / 摘产品 → 替换产品 → 提示词 → 出图出视频">产拍素材</button>
+            <button type="button" aria-pressed="false" data-mode="person" title="人像素材：提示词模板 + 人物照片 + 场景裂变 → 直接出图出视频">人像素材</button>
           </div>
           <nav class="pillnav" id="stepNav" aria-label="步骤">
             <a href="#s1" class="on"><i>01</i>素材</a>
@@ -1604,6 +1604,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     videos: [],         // 视频记录
     productImgs: [],    // 产品参考图
     anchorCN: '', globalNote: '', anchorAuto: true,
+    // 两个页面各自的锚点备份：切页只切换、不互相覆盖、不重复调 AI（anchorCN / anchorAuto 始终是当前页面的那份）
+    anchorProdCN: '', anchorProdAuto: true, anchorPersonCN: '', anchorPersonAuto: true,
     ai: defaultAi(), aiOnline: false, aiStatus: '',
     aiSeg: 'gemini',
     yhOnline: false, yhBridgeUp: false, yhUser: null, yhChecked: false, yhBusy: false,
@@ -1621,16 +1623,27 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   };
 
   /* ---------- 持久化（仅文本类设置） ---------- */
+  // 两页锚点各自一份：当前页用 anchorCN / anchorAuto，另一页备份在 anchorProd* / anchorPerson*
+  function anchorSlots() {
+    const p = isPersonMode();
+    return {
+      productCN: p ? (state.anchorProdCN || '') : (state.anchorCN || ''),
+      productAuto: (p ? state.anchorProdAuto : state.anchorAuto) !== false,
+      personCN: p ? (state.anchorCN || '') : (state.anchorPersonCN || ''),
+      personAuto: (p ? state.anchorAuto : state.anchorPersonAuto) !== false
+    };
+  }
   function saveSettings() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({
+      localStorage.setItem(LS_KEY, JSON.stringify(Object.assign({
         projectName: state.projectName, anchorCN: state.anchorCN,
         globalNote: state.globalNote, anchorAuto: state.anchorAuto, ai: state.ai, sensitivity: state.sensitivity,
         replaceMode: state.replaceMode === 'person' ? 'person' : 'product',
+        anchors: anchorSlots(),
         modelVer: 4,
         pmtId: state.pmtId || '',
         yhCfg: state.yhCfg
-      }));
+      })));
     } catch (e) { /* 忽略隐私模式异常 */ }
   }
   const saveSettingsDebounced = debounce(saveSettings, 250);
@@ -1644,6 +1657,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         state.globalNote = o.globalNote != null ? o.globalNote : '';
         state.anchorAuto = o.anchorAuto !== false;
         state.replaceMode = o.replaceMode === 'person' ? 'person' : 'product';
+        // 两页锚点：旧存档没有 anchors 字段时，把当前锚点归到当前模式那一页
+        const an = o.anchors || {};
+        const person = state.replaceMode === 'person';
+        state.anchorProdCN = an.productCN != null ? String(an.productCN) : (person ? '' : state.anchorCN);
+        state.anchorProdAuto = an.productAuto != null ? an.productAuto !== false : (person ? true : state.anchorAuto);
+        state.anchorPersonCN = an.personCN != null ? String(an.personCN) : (person ? state.anchorCN : '');
+        state.anchorPersonAuto = an.personAuto != null ? an.personAuto !== false : (person ? state.anchorAuto : true);
         state.pmtId = o.pmtId || '';
         // 提示词生成固定走 Gemini：只沿用之前保存的 Gemini Key 与 Gemini 模型，接口地址固定官方
         state.ai = defaultAi();
@@ -1661,6 +1681,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       }
     } catch (e) { /* ignore */ }
     state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true; state.replaceMode = 'product';
+    state.anchorProdCN = ''; state.anchorProdAuto = true; state.anchorPersonCN = ''; state.anchorPersonAuto = true;
   }
 
   /* =========================================================
@@ -1958,8 +1979,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function removeVideo(id) {
     const v = state.videos.find(x => x.id === id); if (!v) return;
     if (state.busy) { toast('正在生成中，请稍候'); return; }
+    const shotIds = new Set(state.shots.filter(s => s.videoId === id).map(s => s.id));
     state.shots.filter(s => s.videoId === id).forEach(s => { try { URL.revokeObjectURL(s.url); } catch (e) { } });
     state.shots = state.shots.filter(s => s.videoId !== id);
+    // 摘出的产品裁图保留（图片已在本地），只清掉指向已删除镜头的 sId，避免悬空引用
+    (state.extracted || []).forEach(ex => (ex.picks || []).forEach(p => { if (shotIds.has(p.sId)) p.sId = ''; }));
     try { URL.revokeObjectURL(v.objectUrl); } catch (e) { }
     state.videos = state.videos.filter(x => x.id !== id);
     if (state.script && state.script.length) state.script = state.script.filter(l => l.vid !== id);
@@ -2120,7 +2144,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const person = mode === 'person';
     state.replaceMode = person ? 'person' : 'product';
     const seg = $('#s2Mode');
-    if (seg) seg.querySelectorAll('button[data-mode]').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'person') === person));
+    if (seg) seg.querySelectorAll('button[data-mode]').forEach(b => {
+      const on = (b.dataset.mode === 'person') === person;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     // 02 两个页面：产拍素材页（m-prod） / 人像素材页（m-person）；人像页默认干净只留模板 + 人物 + 场景裂变
     const vw = $('#viewWork');
     if (vw) { vw.classList.toggle('m-person', person); vw.classList.toggle('m-prod', !person); }
@@ -2171,21 +2198,44 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     refreshAiUi();
     renderProducts();
   }
+  // 切页时把当前锚点收回当前页面、取出目标页面的锚点（两页互不覆盖，也不重复调 AI）
+  function stashAnchor() {
+    if (isPersonMode()) { state.anchorPersonCN = state.anchorCN || ''; state.anchorPersonAuto = state.anchorAuto !== false; }
+    else { state.anchorProdCN = state.anchorCN || ''; state.anchorProdAuto = state.anchorAuto !== false; }
+  }
+  function loadAnchorFor(mode) {
+    const person = mode === 'person';
+    state.anchorCN = (person ? state.anchorPersonCN : state.anchorProdCN) || '';
+    state.anchorAuto = (person ? state.anchorPersonAuto : state.anchorProdAuto) !== false;
+    const a = $('#anchorCN'); if (a) a.value = state.anchorCN;
+  }
+  function exitPersonAdv(silent) {
+    const vw = $('#viewWork'); if (!vw || !vw.classList.contains('adv')) return false;
+    vw.classList.remove('adv');
+    const advBtn = $('#btnPersonAdv'); if (advBtn) advBtn.textContent = '拆镜换人（旧流程）';
+    if (!silent) toast('已收起「拆镜换人（旧流程）」');
+    return true;
+  }
   async function switchReplaceMode(mode) {
     const next = mode === 'person' ? 'person' : 'product';
-    if (next === state.replaceMode) return;
-    // 自动识别出来的锚点是「产品锚点 / 人像锚点」通用文本：换模式后清掉，避免把产品描述当人像锚点（或反之）用；手写的不动
-    if (state.anchorAuto && anchorCN()) {
-      state.anchorCN = ''; state.anchorAuto = true;
-      const a = $('#anchorCN'); if (a) a.value = '';
-    }
+    const vw = $('#viewWork');
+    const wasAdv = !!(vw && vw.classList.contains('adv'));
+    if (wasAdv) exitPersonAdv(true);
+    if (next === state.replaceMode && !wasAdv) return;
+    stashAnchor();
     applyReplaceMode(next);
-    // 已有参考图且 Gemini 在线：按新模式自动重写锚点（手写锚点不会被覆盖）
-    if (state.aiOnline && state.productImgs.length) { try { await ensureAnchorAuto(); } catch (e) { } }
-    const hasP = state.shots.some(s => s.gen || (s.img && s.img.trim()));
+    loadAnchorFor(next);
+    saveSettings(); updateAnchorTag(); scheduleArchive();
+    // 目标页还没有锚点、但已有参考图且 Gemini 在线：按目标页补识别一次（已识别过的页不会重复调）
+    if (state.aiOnline && state.productImgs.length && !anchorCN() && state.anchorAuto !== false) {
+      try { await ensureAnchorAuto(); updateAnchorTag(); } catch (e) { }
+    }
     if (next === 'person') toast('已切到「人像素材」：选模板 + 配人物 + 给场景，裂变出图 / 出视频。');
-    else if (hasP) toast('已切到「产拍素材」：已有提示词点第 03 步「全部重新生成」会按替换产品重写。');
-    else toast('已切到「产拍素材」：上传产拍视频 → 拆关键帧 → 读台词 / 摘产品 → 上传替换产品自动生成提示词。');
+    else {
+      const hasP = state.shots.some(s => s.gen || (s.img && s.img.trim()));
+      if (hasP) toast('已切到「产拍素材」：已有提示词点第 03 步「全部重新生成」会按替换产品重写。');
+      else toast('已切到「产拍素材」：上传产拍视频 → 拆关键帧 → 读台词 / 摘产品 → 上传替换产品自动生成提示词。');
+    }
   }
   function effTitle(s) { return (s.title || '').trim() || defaultTitle(s); }
   function hasPrompt(s) { return !!(s.img && s.img.trim()) || s.gen; }
@@ -2312,7 +2362,13 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     const genTip = $('#genTip');
     if (genTip) {
       const keeps = state.shots.filter(s => s.state === 'keep').length;
-      genTip.textContent = keeps ? `当前 ${keeps} 个保留镜头` : '';
+      const nLines = (state.script || []).filter(l => l && l.text).length;
+      const nEx = (state.extracted || []).filter(x => x && (x.picks || []).length).length;
+      const bits = [];
+      if (keeps) bits.push(`当前 ${keeps} 个保留镜头`);
+      if (nLines) bits.push(`台词 ${nLines} 句`);
+      if (nEx) bits.push(`摘出产品 ${nEx} 款`);
+      genTip.textContent = bits.join(' · ');
     }
   }
 
@@ -2390,7 +2446,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       for (const p of state.productImgs.slice(0, 4)) content.push({ type: 'image_url', image_url: { url: await blobToJpegDataURL(p.blob, 1024, 0.88) } });
       const text = await chatCompletion([{ role: 'system', content: person ? SYS_PERSON_ANCHOR : SYS_ANCHOR }, { role: 'user', content }]);
       const obj = parseJsonLoose(text);
-      if (obj && obj.anchorCN) {
+      // 识别期间若已切走页面，结果不要落到另一页的锚点上
+      if (obj && obj.anchorCN && isPersonMode() === person) {
         state.anchorCN = String(obj.anchorCN).trim();
         state.anchorAuto = true;
         const a = $('#anchorCN');
@@ -2522,10 +2579,12 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
      产品：Gemini 在关键帧里定位产品边框 → 前端从原始关键帧按框裁出产品图 → 存入 04 产品库 / 设为替换产品
      ========================================================= */
   function lineOf(s) { return (s && s.line ? String(s.line).trim() : ''); }
-  // 把台词接到视频提示词末尾：已有原文则不重复；没有视频提示词时只写口播台词
+  // 把台词接到视频提示词末尾：已有「口播台词：“…”」就替换成最新台词（改台词后不会新旧两句并存）；没有才追加
   function withDialogue(vid, line) {
     const v = String(vid || '').trim(), l = String(line || '').trim();
     if (!l) return v;
+    const re = /口播台词\s*[：:]\s*[“"][^”"]*[”"]/;
+    if (re.test(v)) return v.replace(re, '口播台词：“' + l + '”');
     if (v.indexOf(l) >= 0) return v;
     return (v ? v.replace(/[\s；;。，,]+$/, '') + '。\n' : '') + '口播台词：“' + l + '”';
   }
@@ -2542,8 +2601,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function setExBusy(b) {
     state.exBusy = !!b;
     const b1 = $('#btnReadLines'), b2 = $('#btnExtractProd');
-    if (b1) b1.disabled = !!b;
-    if (b2) b2.disabled = !!b;
+    if (b1) { b1.disabled = !!b; b1.textContent = b ? '读台词中…' : '① 读台词'; }
+    if (b2) { b2.disabled = !!b; b2.textContent = b ? '摘产品中…' : '② 摘产品'; }
   }
   function pickEven(arr, n) {
     const a = arr || [];
@@ -2601,7 +2660,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
         exStatus(`正在读取台词：${v.name}（听音轨 + 看画面字幕）…`);
         const shots = state.shots.filter(s => s.videoId === v.id);
         const pick = pickEven(shots, 10);
-        const head = `下面是视频「${v.name}」（时长 ${fmtDur(v.duration)}，${v.w}×${v.h}）的音轨与 ${pick.length} 张按时间抽取的关键帧：图1~图${pick.length} 分别取 ${pick.map(s => fmtSec(s.mid) + 's').join('、')}。请按时间顺序提取台词。`;
+        const longVid = (v.duration || 0) > 122;
+        const head = `下面是视频「${v.name}」（时长 ${fmtDur(v.duration)}，${v.w}×${v.h}）的音轨与 ${pick.length} 张按时间抽取的关键帧：图1~图${pick.length} 分别取 ${pick.map(s => fmtSec(s.mid) + 's').join('、')}。请按时间顺序提取台词。` + (longVid ? '（音轨只截取了前 120 秒；120 秒之后的台词请只根据后面关键帧上的画面字幕提取，并在 note 里注明）' : '');
         const wav = await fileAudioWavDataUrl(v.file, 120);
         if (wav) audioN++;
         const content = [{ type: 'text', text: head }];
@@ -2799,6 +2859,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   }
   function useExtractedAsRef(idx) {
     const ex = (state.extracted || [])[idx]; if (!ex) return;
+    if (ex.used) { toast('这款产品已经设为 02 替换产品参考图了（可在 02 产品参考图里移除后重新添加）'); return; }
     let n = 0;
     for (const p of ex.picks) {
       state.productImgs.push({
@@ -3438,7 +3499,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       id: pid, name, defaultName: state.archDefaultName || '',
       createdAt: state.archCreatedAt || Date.now(), updatedAt: Date.now(),
       projectName: state.projectName || '', anchorCN: state.anchorCN || '', globalNote: state.globalNote || '',
-      anchorAuto: state.anchorAuto !== false, sensitivity: state.sensitivity || 'mid', schema: 1,
+      anchorAuto: state.anchorAuto !== false, anchors: anchorSlots(), sensitivity: state.sensitivity || 'mid', schema: 1,
       replaceMode: isPersonMode() ? 'person' : 'product',
       videos: state.videos.filter(v => v.file).map(v => ({ id: v.id, name: v.name, file: v.file, w: v.w || 0, h: v.h || 0, duration: v.duration || 0, thumb: v.thumb || '', shotCount: v.shotCount || 0 })),
       shots: state.shots.filter(s => s.blob).map(s => ({
@@ -3499,6 +3560,8 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     releaseCurrentUrls();
     state.currentProjectId = ''; state.archName = ''; state.archDefaultName = ''; state.archCreatedAt = 0; state.archUpdatedAt = 0;
     state.projectName = ''; state.anchorCN = ''; state.globalNote = ''; state.anchorAuto = true;
+    state.anchorProdCN = ''; state.anchorProdAuto = true; state.anchorPersonCN = ''; state.anchorPersonAuto = true;
+    exitPersonAdv(true);
     state.shots = []; state.videos = []; state.productImgs = []; state.busy = false; state.yhBusy = false; state.texture = null;
     state.script = []; releaseExtracted(); exStatus('');
     const setV = (sel, v) => { const el = $(sel); if (el) el.value = v; };
@@ -3524,9 +3587,18 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     releaseCurrentUrls();
     state.currentProjectId = rec.id;
     state.archName = rec.name || ''; state.archDefaultName = rec.defaultName || ''; state.archCreatedAt = rec.createdAt || Date.now(); state.archUpdatedAt = rec.updatedAt || 0;
-    state.projectName = rec.projectName || ''; state.anchorCN = rec.anchorCN || ''; state.globalNote = rec.globalNote || '';
-    state.anchorAuto = rec.anchorAuto !== false; state.sensitivity = rec.sensitivity || 'mid';
+    state.projectName = rec.projectName || ''; state.globalNote = rec.globalNote || '';
+    state.sensitivity = rec.sensitivity || 'mid';
     state.replaceMode = rec.replaceMode === 'person' ? 'person' : 'product';
+    // 两页锚点各自恢复；旧存档只有一份锚点，归到存档当时的模式页
+    {
+      const an = rec.anchors || {}, isP = state.replaceMode === 'person', oldAuto = rec.anchorAuto !== false;
+      state.anchorProdCN = an.productCN != null ? String(an.productCN) : (isP ? '' : (rec.anchorCN || ''));
+      state.anchorProdAuto = an.productAuto != null ? an.productAuto !== false : (isP ? true : oldAuto);
+      state.anchorPersonCN = an.personCN != null ? String(an.personCN) : (isP ? (rec.anchorCN || '') : '');
+      state.anchorPersonAuto = an.personAuto != null ? an.personAuto !== false : (isP ? oldAuto : true);
+      loadAnchorFor(state.replaceMode);
+    }
     state.videos = (rec.videos || []).map(v => ({
       id: v.id, name: v.name, file: v.file, objectUrl: v.file ? URL.createObjectURL(v.file) : '',
       duration: v.duration || 0, w: v.w || 0, h: v.h || 0, thumb: v.thumb || '', status: 'done', progress: 100, shotCount: v.shotCount || 0, error: ''
@@ -5840,7 +5912,9 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       const adv = !vw.classList.contains('adv');
       vw.classList.toggle('adv', adv);
       personAdvBtn.textContent = adv ? '收起旧流程' : '拆镜换人（旧流程）';
+      refreshAiUi();
       if (adv) toast('已展开「拆镜换人」旧流程：01 拆帧 / 人像参考图 / 03 提示词 / 04 导出都可在下方用，再点右上角可收起');
+      else toast('已收起「拆镜换人（旧流程）」：回到人像素材三步（模板 / 人物 / 裂变）');
     });
 
     // 项目名 / 锚点（改动同步进当前存档；项目名同时作为存档名）
