@@ -622,24 +622,39 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 #btnPersonAdv{display:none;font-size:11px;white-space:nowrap}
 #viewWork.m-person #btnPersonAdv{display:inline-flex}
 #viewWork.m-person.adv #btnPersonAdv{color:var(--blue)}
+#stepNavPerson{display:none}
 /* 产拍素材页：隐藏人像素材区（模板 / 人物 / 场景裂变） */
 #viewWork.m-prod #personKit{display:none!important}
-/* 人像素材页：只显示人像素材（模板 / 人物 / 场景裂变 / 出图出视频），铺满整页 */
-#viewWork.m-person:not(.adv) .pillnav{display:none}
-#viewWork.m-person:not(.adv) .workspace{display:block;overflow-y:auto;padding-bottom:10px}
+/* 人像素材页：跟产拍页同一套布局——页头步骤、hero、三栏步骤面板（01 模板 / 02 人物 / 03 裂变） */
+#viewWork.m-person:not(.adv) #stepNav{display:none}
+#viewWork.m-person:not(.adv) #stepNavPerson{display:flex}
 #viewWork.m-person:not(.adv) #s1,
 #viewWork.m-person:not(.adv) #s3,
 #viewWork.m-person:not(.adv) #s4,
 #viewWork.m-person:not(.adv) #s2>.sec-head,
 #viewWork.m-person:not(.adv) #s2>.cols2{display:none!important}
-#viewWork.m-person:not(.adv) #s2{display:block;overflow:visible;min-height:0;background:transparent;border:0;box-shadow:none;border-radius:0}
-#viewWork.m-person:not(.adv) #personKit{max-width:1180px;margin:0 auto;padding:2px 2px 18px;gap:10px}
-#viewWork.m-person:not(.adv) #s2>.cols2{display:none}
-.pg-lead{padding:16px 20px;border:1px solid var(--line2);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
-.pg-lead h2{margin:2px 0 4px;font-size:clamp(19px,1.7vw,24px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
-.pg-lead .hint{margin:0;line-height:1.7}
-#viewWork.m-person.adv .pg-lead{display:none}
-@media (max-width:1180px){ #viewWork.m-person:not(.adv) #personKit{padding:2px 10px 18px} }
+#viewWork.m-person:not(.adv) #s2{grid-column:1/-1;display:flex;flex-direction:column;overflow:visible;min-height:0;background:transparent;border:0;box-shadow:none;border-radius:0}
+#viewWork.m-person:not(.adv) #personKit{flex:1;min-height:0;display:grid;grid-template-columns:346px 366px minmax(0,1fr);gap:10px;padding:0}
+#viewWork.m-person.adv #personKit{display:none!important}
+#viewWork.m-person:not(.adv) .pstep{display:flex;flex-direction:column;min-height:0;overflow-y:auto;border-radius:18px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow)}
+.pstep .sec-head{flex-wrap:wrap;row-gap:6px}
+.pstep .sec-head .tlink{margin-left:auto}
+.pstep .pbody{padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.pstep .pbody>.hint{margin:0;line-height:1.65}
+.pstep .pk-assets{margin:0}
+.pstep .pk-up{margin-left:auto}
+.pstep #fisOut:empty{display:none}
+@media (max-width:1180px){
+  #viewWork.m-person:not(.adv) #s2{height:auto}
+  #viewWork.m-person:not(.adv) #personKit{grid-template-columns:1fr 1fr;flex:none}
+  #viewWork.m-person:not(.adv) #fission{grid-column:1/-1;min-height:460px}
+  #viewWork.m-person:not(.adv) .pstep{overflow:visible;min-height:320px}
+}
+@media (max-width:760px){
+  #viewWork.m-person:not(.adv) #personKit{grid-template-columns:1fr}
+  #viewWork.m-person:not(.adv) #fission{grid-column:auto;min-height:0}
+  #viewWork.m-person:not(.adv) .pstep{min-height:0}
+}
 
 /* ===== 产拍素材 · 从视频里直接摘（台词 + 产品） ===== */
 .ex-box{margin-top:10px;padding:12px 14px 13px;border-radius:16px;flex:none}
@@ -674,6 +689,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
 .ex-pacts .pill-btn{padding:5px 11px;font-size:11px;flex:none}
 .planline.lineline{white-space:normal;color:var(--blue)}
 @media (max-width:760px){ .ex-line .ex-to{display:none} .ex-line .t{width:66px} }
+.step.flash,.pstep.flash{box-shadow:0 0 0 2px var(--blue),var(--shadow)}
 
 </style>
 </head>
@@ -744,6 +760,11 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
             <a href="#s2" id="navS2"><i>02</i>产品</a>
             <a href="#s3"><i>03</i>提示词</a>
             <a href="#s4"><i>04</i>导出</a>
+          </nav>
+          <nav class="pillnav" id="stepNavPerson" aria-label="人像素材步骤">
+            <a href="#p1" class="on"><i>01</i>模板</a>
+            <a href="#p2"><i>02</i>人物</a>
+            <a href="#fission"><i>03</i>裂变</a>
           </nav>
           <div class="top-right"><button class="tlink" id="btnPersonAdv" title="展开 / 收起：用上传视频拆镜、替换人像的旧流程">拆镜换人（旧流程）</button><span class="hint" id="topProjName" style="font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px"></span></div>
         </header>
@@ -874,46 +895,49 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
               </div>
             </div>
 
-            <!-- 人像线：推荐提示词素材 / 人物素材（照片）/ 批量裂变（人像线 + 产品线） -->
+            <!-- 人像素材页（m-person）：跟产拍页同一套布局——三栏步骤面板 01 模板 / 02 人物素材 / 03 批量裂变 -->
             <div class="person-kit" id="personKit">
-              <div class="pg-lead" data-pm-only>
-                <div>
-                  <p class="eyebrow">人像素材</p>
-                  <h2>选模板 + 配人物 + 给场景，裂变出人像素材。</h2>
-                  <p class="hint">模板只固定皮肤质感（抹前 / 抹后），人物、场景、产品都不固定：选一条模板，选 1 个人物参考照片（固定），从产品库选产品，填一个场景 → 裂变出多条同场景变体 → 直接出图 / 出视频。</p>
-                </div>
-              </div>
-              <div class="pk-sec" data-pm-only>
-                <div class="pk-head">
-                  <b>提示词模板</b>
-                  <span class="hint">只固定皮肤质感（抹前 / 抹后）；人物、场景、产品都不固定，给参考图后 AI 会结合模板自动调整。模板本身在左侧「05 模板」里随时调，这里点一下直接用。</span>
+              <section class="step pstep" id="p1" data-pm-only>
+                <div class="sec-head">
+                  <div class="sec-no">01</div>
+                  <div class="sec-txt"><h2>选提示词模板</h2></div>
                   <button class="tlink" id="pmtGoTpl" title="去 05 模板 调整模板内容（槽位 / 预设 / 参考视频）">去 05 模板 调整 →</button>
                 </div>
-                <div class="pk-assets" id="pmtPick"></div>
-              </div>
+                <div class="pbody">
+                  <p class="hint">模板只固定皮肤质感（抹前 / 抹后）；人物、场景、产品都不固定，给参考图后 AI 会结合模板自动调整。点一下直接用，模板本身在左侧「05 模板」里随时调。</p>
+                  <div class="pk-assets" id="pmtPick"></div>
+                  <div class="hint">选中后裂变的「模板」下拉会跟着走，也可以在裂变面板里换。</div>
+                </div>
+              </section>
 
-              <div class="pk-sec" data-pm-only>
-                <div class="pk-head">
-                  <b>人物素材（只存照片）</b>
-                  <span class="hint">明星 / 模特照片存这里，只记名字，不做固定槽位；批量裂变人像线时直接勾选。</span>
+              <section class="step pstep" id="p2" data-pm-only>
+                <div class="sec-head">
+                  <div class="sec-no">02</div>
+                  <div class="sec-txt"><h2>人物素材</h2></div>
                   <label class="pill-btn line pk-up" for="personFiles">＋ 上传人物照片<input id="personFiles" type="file" accept="image/*" multiple style="display:none"></label>
                 </div>
-                <div class="prod-grid pk-persons" id="personGrid"></div>
-                <div class="hint" id="emptyPerson">还没有人物素材：点右上角「上传人物照片」，可多选，文件名自动当名字；点卡片可勾选 / 取消。</div>
-              </div>
+                <div class="pbody">
+                  <p class="hint">只存照片：明星 / 模特照片存这里，只记名字，不做固定槽位；批量裂变时点卡片选 1 个作为固定人物，所有变体都用这一个人物参考图。</p>
+                  <div class="prod-grid pk-persons" id="personGrid"></div>
+                  <div class="hint" id="emptyPerson">还没有人物照片：点右上角「＋ 上传人物照片」，可多选，文件名自动当名字；点卡片可勾选 / 取消。</div>
+                </div>
+              </section>
 
-              <div class="pk-sec" id="fission">
-                <div class="pk-head">
-                  <b>批量裂变</b>
+              <section class="step pstep" id="fission" data-pm-only>
+                <div class="sec-head">
+                  <div class="sec-no">03</div>
+                  <div class="sec-txt"><h2>批量裂变 · 出图出视频</h2></div>
                   <div class="seg s2-mode" id="fisMode" role="tablist" aria-label="裂变线">
                     <button type="button" class="on" data-fmode="scene">场景裂变 · 3 条变体</button>
                     <button type="button" data-fmode="product">产品线 · 换产品</button>
                   </div>
-                  <span class="hint">场景不固定：给一个场景（例：轿车车内）→ 裂变 3 条同场景不同变体（座椅、窗外、左右座角度）；人物固定用参考图人物；结果可直接出图，再「生成图 + 产品照片」出视频。</span>
                 </div>
-                <div id="fisBody"></div>
-                <div id="fisOut"></div>
-              </div>
+                <div class="pbody">
+                  <p class="hint" id="fisLead">场景不固定：给一个场景（例：轿车车内）→ 裂变 3 条同场景不同变体（座椅、窗外、左右座角度）；人物固定用参考图人物；结果可直接出图，再「生成图 + 产品照片」出视频。</p>
+                  <div id="fisBody"></div>
+                  <div id="fisOut"></div>
+                </div>
+              </section>
             </div>
           </section>
 
@@ -2159,7 +2183,7 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
     // 已有参考图且 Gemini 在线：按新模式自动重写锚点（手写锚点不会被覆盖）
     if (state.aiOnline && state.productImgs.length) { try { await ensureAnchorAuto(); } catch (e) { } }
     const hasP = state.shots.some(s => s.gen || (s.img && s.img.trim()));
-    if (next === 'person') toast('已切到「人像素材」：选模板 + 配人物 + 给场景，裂变出人像素材；要按上传视频拆镜换人，点右上角「拆镜换人（旧流程）」。');
+    if (next === 'person') toast('已切到「人像素材」：选模板 + 配人物 + 给场景，裂变出图 / 出视频。');
     else if (hasP) toast('已切到「产拍素材」：已有提示词点第 03 步「全部重新生成」会按替换产品重写。');
     else toast('已切到「产拍素材」：上传产拍视频 → 拆关键帧 → 读台词 / 摘产品 → 上传替换产品自动生成提示词。');
   }
@@ -5399,6 +5423,10 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
   function renderFission() {
     const body = $('#fisBody'), outBox = $('#fisOut'); if (!body) return;
     $$('#fisMode button').forEach(b => b.classList.toggle('on', b.dataset.fmode === fis.mode));
+    const fisLead = $('#fisLead');
+    if (fisLead) fisLead.textContent = fis.mode === 'product'
+      ? '产品线：勾选 04 产品库里的产品 → 每个产品出 1 条（产品 6 槽换成该产品，并用产品照片当参考），人物 / 场景 / 口播沿用模板；结果同样可直接出图 / 出视频。'
+      : '场景不固定：给一个场景（例：轿车车内）→ 裂变 3 条同场景不同变体（座椅、窗外、左右座角度）；人物固定用参考图人物；结果可直接出图，再「生成图 + 产品照片」出视频。';
     fisAutoPick();
     const tmpls = pmtList;
     if (!fis.tmplId || !tmpls.some(t => t.id === fis.tmplId)) fis.tmplId = state.pmtId || (tmpls[0] && tmpls[0].id) || '';
@@ -6221,6 +6249,14 @@ html[data-theme="dark"] .toast{background:#f5f5f7;color:#1d1d1f}
       e.preventDefault();
       const sec = document.querySelector(a.getAttribute('href'));
       links.forEach(x => x.classList.toggle('on', x === a));
+      if (sec) { sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash'); setTimeout(() => sec.classList.remove('flash'), 1000); }
+    }));
+    // 人像素材页的步骤导航（01 模板 / 02 人物 / 03 裂变）：点击高亮对应面板
+    const pLinks = $$('#stepNavPerson a');
+    pLinks.forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const sec = document.querySelector(a.getAttribute('href'));
+      pLinks.forEach(x => x.classList.toggle('on', x === a));
       if (sec) { sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash'); setTimeout(() => sec.classList.remove('flash'), 1000); }
     }));
     const onScroll = () => {
